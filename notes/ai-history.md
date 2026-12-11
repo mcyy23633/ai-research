@@ -44,6 +44,20 @@ print(reply("你好"))
 print(reply("你的名字是？"))
 ```
 
+### 數學函式
+
+這個時期還沒有深度學習的數學，核心是感知器的線性分類：
+
+$$ y = \begin{cases} 1 & \mathbf{w} \cdot \mathbf{x} + b > 0 \\ 0 & \text{否則} \end{cases} $$
+
+其中 $\mathbf{w}$ 是權重，$\mathbf{x}$ 是輸入，$b$ 是偏置。圖靈測試本身沒有公式，它是一個用對話來判斷智慧的實驗設計。
+
+### 學術論文參考
+
+- Turing, A. M. (1950). Computing Machinery and Intelligence. *Mind*, 59(236), 433–460.
+- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (1955). A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.
+- Rosenblatt, F. (1958). The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. *Psychological Review*, 65(6), 386–408.
+
 ## 2. 1960–1980：第一次熱潮與第一次寒冬
 
 ![1960–1980：第一次熱潮與第一次寒冬](images/02-1960-1980.webp)
@@ -88,6 +102,22 @@ def diagnose(symptoms):
 
 print(diagnose(["發燒", "咳嗽"]))
 ```
+
+### 數學函式
+
+專家系統靠邏輯規則和機率推理，常用的是貝氏定理：
+
+$$ P(A|B) = \frac{P(B|A)P(A)}{P(B)} $$
+
+規則本身可以寫成命題邏輯，例如 $p \land q \rightarrow r$，意思是「如果 p 且 q 成立，則推論 r」。MYCIN 還用了確定性因子（Certainty Factor）來表示一條規則有多可信，範圍在 -1 到 1 之間。
+
+### 學術論文參考
+
+- Weizenbaum, J. (1966). ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine. *Communications of the ACM*, 9(1), 36–45.
+- Winograd, T. (1972). *Understanding Natural Language*. Academic Press.（SHRDLU）
+- Shortliffe, E. H. (1976). *Computer-Based Medical Consultations: MYCIN*. Elsevier.
+- Buchanan, B. G., & Shortliffe, E. H. (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project*. Addison-Wesley.
+- Lighthill, J. (1973). Artificial Intelligence: A General Survey. *Science Research Council, UK*.（萊特希爾報告）
 
 ## 3. 1986–2011：神經網路慢慢回來
 
@@ -134,6 +164,25 @@ for _ in range(10):
 print("w:", w, "b:", b)
 print([1 if np.dot(w, xi) + b > 0 else 0 for xi in X])
 ```
+
+### 數學函式
+
+反向傳播的關鍵是梯度下降和損失函數。常用的激活函數和更新規則：
+
+$$ \sigma(z) = \frac{1}{1 + e^{-z}} $$
+
+$$ L = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 $$
+
+$$ w \leftarrow w - \eta \frac{\partial L}{\partial w} $$
+
+其中 $\sigma$ 是 sigmoid 函數，$L$ 是均方誤差，$\eta$ 是學習率。卷積運算則是把一個小濾波器滑過整張圖片，抓出邊緣、紋理等特徵。
+
+### 學術論文參考
+
+- Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning Representations by Back-Propagating Errors. *Nature*, 323, 533–536.
+- LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-Based Learning Applied to Document Recognition. *Proceedings of the IEEE*, 86(11), 2278–2324.（LeNet-5）
+- Cortes, C., & Vapnik, V. (1995). Support-Vector Networks. *Machine Learning*, 20, 273–297.
+- Campbell, M., Hoane, A. J., & Hsu, F. (2002). Deep Blue. *Artificial Intelligence*, 134(1–2), 57–83.
 
 ## 4. 2012–2016：深度學習爆發
 
@@ -184,6 +233,31 @@ model = SimpleCNN()
 print(model)
 ```
 
+### 數學函式
+
+深度學習常用的函數：
+
+$$ \text{ReLU}(x) = \max(0, x) $$
+
+$$ \text{softmax}(z_i) = \frac{e^{z_i}}{\sum_j e^{z_j}} $$
+
+$$ L = -\sum_i y_i \log \hat{y}_i $$
+
+ResNet 的殘差連接：
+
+$$ y = F(x) + x $$
+
+GAN 的對抗目標：
+
+$$ \min_G \max_D V(D, G) = \mathbb{E}_{x}[\log D(x)] + \mathbb{E}_{z}[\log(1 - D(G(z)))] $$
+
+### 學術論文參考
+
+- Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet Classification with Deep Convolutional Neural Networks. *Advances in Neural Information Processing Systems*, 25.（AlexNet）
+- Goodfellow, I. J., et al. (2014). Generative Adversarial Nets. *Advances in Neural Information Processing Systems*, 27.（GAN）
+- He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition*, 770–778.（ResNet）
+- Silver, D., et al. (2016). Mastering the Game of Go with Deep Neural Networks and Tree Search. *Nature*, 529, 484–489.（AlphaGo）
+
 ## 5. 2017–2022：語言模型時代
 
 ### Transformer（2017）
@@ -227,6 +301,21 @@ def self_attention(x, Wq, Wk, Wv):
 # print(generator("AI 的未來是", max_length=30))
 ```
 
+### 數學函式
+
+Transformer 的核心公式是縮放點積注意力：
+
+$$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V $$
+
+其中 $Q$、$K$、$V$ 分別是查詢、鍵、值矩陣，$d_k$ 是鍵的維度，除以 $\sqrt{d_k}$ 是為了避免點積太大、梯度消失。語言模型的規模定律大致是：損失隨參數量 $N$ 增加而下降，$L(N) \propto N^{-\alpha}$。
+
+### 學術論文參考
+
+- Vaswani, A., et al. (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems*, 30.（Transformer）
+- Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding. *Proceedings of NAACL-HLT*, 4171–4186.
+- Brown, T. B., et al. (2020). Language Models Are Few-Shot Learners. *Advances in Neural Information Processing Systems*, 33, 1877–1901.（GPT-3）
+- Ouyang, L., et al. (2022). Training Language Models to Follow Instructions with Human Feedback. *Advances in Neural Information Processing Systems*, 35, 27730–27744.（InstructGPT / RLHF）
+
 ## 6. 2023–現在：多模態、Agent 與邊緣 AI
 
 ### 多模態和推理
@@ -268,11 +357,31 @@ TOOLS = {"calculator": calculator}
 def agent(user_input):
     if "算" in user_input:
         expression = user_input.split("算")[-1].strip()
-        return f"工具 calculator 的結果：{TOOLS[chr(39) + chr(39) if False else chr(39) + chr(39)]}"
+        return f"工具 calculator 的結果：{TOOLS['calculator'](expression)}"
     return "我沒有找到適合的工具，先直接回答你。"
 
 print(agent("幫我算 12 * 8 + 5"))
 ```
+
+### 數學函式
+
+RAG 檢索常用餘弦相似度來找最相關的文件：
+
+$$ \text{sim}(a, b) = \frac{a \cdot b}{\|a\| \|b\|} $$
+
+模型量化的基本想法是把浮點權重 $w$ 換成整數再還原：
+
+$$ w_q = \text{round}(w / s) \times s $$
+
+其中 $s$ 是縮放因子。RLHF 則是先學一個獎勵模型 $r(x, y)$，再用強化學習讓語言模型產生獎勵更高的回答。
+
+### 學術論文參考
+
+- OpenAI (2023). GPT-4 Technical Report. arXiv:2303.08774.
+- Touvron, H., et al. (2023). LLaMA: Open and Efficient Foundation Language Models. arXiv:2302.13971.
+- Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems*, 33, 9459–9474.（RAG）
+- DeepSeek-AI (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948.
+- NVIDIA (2025). NVIDIA Jetson AGX Thor Developer Kit — 產品說明與技術文件，見 NVIDIA 官網 Jetson 頁面。（邊緣 AI 硬體，非學術論文）
 
 ## 一句話總結
 
