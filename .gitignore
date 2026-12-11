@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# 環境與秘密
+.env
+*.log
+
+# 資料與模型（大檔案不要進版控）
+data/*.zip
+data/*.tar.gz
+*.pt
+*.pth
+*.onnx
+*.ckpt
