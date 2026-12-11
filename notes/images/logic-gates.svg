@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+  <rect width="900" height="660" fill="#ffffff"/>
+  <text x="450" y="42" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a2a4a">Digital Logic — Basic Gates</text>
+  <text x="450" y="70" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#555555">1 = high voltage / true, 0 = low voltage / false</text>
+
+  <!-- AND -->
+  <text x="225" y="120" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a3a8a">AND</text>
+  <text x="225" y="145" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#333333">Y = A · B</text>
+  <path d="M180,170 L220,170 A45,45 0 0 1 220,260 L180,260 Z" fill="#e8eefc" stroke="#1a3a8a" stroke-width="2"/>
+  <line x1="130" y1="195" x2="180" y2="195" stroke="#222222" stroke-width="2"/>
+  <line x1="130" y1="235" x2="180" y2="235" stroke="#222222" stroke-width="2"/>
+  <line x1="265" y1="215" x2="315" y2="215" stroke="#222222" stroke-width="2"/>
+  <text x="118" y="200" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">A</text>
+  <text x="118" y="240" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">B</text>
+  <text x="325" y="220" font-family="sans-serif" font-size="16" fill="#222222">Y</text>
+  <text x="225" y="295" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#555555">1 only if A = 1 AND B = 1</text>
+
+  <!-- OR -->
+  <text x="675" y="120" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a7a3a">OR</text>
+  <text x="675" y="145" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#333333">Y = A + B</text>
+  <path d="M630,170 C660,190 690,200 720,215 C690,230 660,240 630,260 C645,235 645,195 630,170 Z" fill="#e6f7ec" stroke="#1a7a3a" stroke-width="2"/>
+  <line x1="580" y1="195" x2="640" y2="195" stroke="#222222" stroke-width="2"/>
+  <line x1="580" y1="235" x2="640" y2="235" stroke="#222222" stroke-width="2"/>
+  <line x1="720" y1="215" x2="770" y2="215" stroke="#222222" stroke-width="2"/>
+  <text x="568" y="200" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">A</text>
+  <text x="568" y="240" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">B</text>
+  <text x="780" y="220" font-family="sans-serif" font-size="16" fill="#222222">Y</text>
+  <text x="675" y="295" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#555555">1 if A = 1 OR B = 1</text>
+
+  <!-- NOT -->
+  <text x="225" y="360" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#a83232">NOT</text>
+  <text x="225" y="385" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#333333">Y = ¬A</text>
+  <polygon points="180,410 180,500 255,455" fill="#fdecea" stroke="#a83232" stroke-width="2"/>
+  <circle cx="262" cy="455" r="7" fill="#ffffff" stroke="#a83232" stroke-width="2"/>
+  <line x1="130" y1="455" x2="180" y2="455" stroke="#222222" stroke-width="2"/>
+  <line x1="269" y1="455" x2="315" y2="455" stroke="#222222" stroke-width="2"/>
+  <text x="118" y="460" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">A</text>
+  <text x="325" y="460" font-family="sans-serif" font-size="16" fill="#222222">Y</text>
+  <text x="225" y="535" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#555555">inverts the input: 1 becomes 0</text>
+
+  <!-- XOR -->
+  <text x="675" y="360" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#6a2a8a">XOR</text>
+  <text x="675" y="385" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#333333">Y = A XOR B</text>
+  <path d="M615,410 C640,435 640,475 615,500" fill="none" stroke="#6a2a8a" stroke-width="2"/>
+  <path d="M630,410 C660,430 690,440 720,455 C690,470 660,480 630,500 C645,475 645,435 630,410 Z" fill="#f3e8fc" stroke="#6a2a8a" stroke-width="2"/>
+  <line x1="565" y1="435" x2="632" y2="435" stroke="#222222" stroke-width="2"/>
+  <line x1="565" y1="475" x2="632" y2="475" stroke="#222222" stroke-width="2"/>
+  <line x1="720" y1="455" x2="770" y2="455" stroke="#222222" stroke-width="2"/>
+  <text x="553" y="440" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">A</text>
+  <text x="553" y="480" text-anchor="end" font-family="sans-serif" font-size="16" fill="#222222">B</text>
+  <text x="780" y="460" font-family="sans-serif" font-size="16" fill="#222222">Y</text>
+  <text x="675" y="535" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#555555">1 only if A and B are different</text>
+
+  <text x="450" y="600" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#333333">Truth tables: AND 00=0, 01=0, 10=0, 11=1 · OR 00=0, 01=1, 10=1, 11=1</text>
+  <text x="450" y="628" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#333333">NOT 0=1, 1=0 · XOR 00=0, 01=1, 10=1, 11=0</text>
+</svg>
