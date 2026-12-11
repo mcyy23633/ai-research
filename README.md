@@ -22,6 +22,7 @@ ai-research/
 │   ├── ai-history.md          # AI 進化史：故事、圖片、程式碼、數學、論文
 │   ├── circuit-digital-logic.md  # 電路與數位邏輯：圖、真值表、公式
 │   ├── learning-roadmap.md    # 學習路線圖：下一階段的計畫
+│   ├── humanoid-gen1.md       # 第一代人形人工智能半成品的建造紀錄
 │   └── images/                # 筆記用的圖
 │       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
@@ -38,6 +39,7 @@ ai-research/
 | [ai-history.md](notes/ai-history.md) | AI 進化史，6 個時期 | 已完成，第 5、6 段的圖片待補 |
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
+| [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 
 ## 寫筆記的規則
 
