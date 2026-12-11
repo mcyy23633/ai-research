@@ -10,6 +10,7 @@
 | 1 | [circuit-digital-logic.md](circuit-digital-logic.md) | 電路結構與數位邏輯結構 | 已完成 |
 | 2 | [ai-history.md](ai-history.md) | AI 的進化史 | 已完成，第 5、6 段圖片待補 |
 | 3 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
+| 4 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 
 ## 各篇筆記的內容
 
