@@ -28,6 +28,22 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 
 當時的 AI 主要靠手寫規則和邏輯推理，在棋盤遊戲、定理證明這種規則清楚的問題上表現不錯。
 
+### 範例程式碼：簡單的規則對話
+
+1950 年代的思路：用關鍵字規則回話，這是 ELIZA 的雛形，程式沒有真正理解意思，只是照規則回應。
+
+```python
+def reply(text):
+    if "你好" in text:
+        return "你好，你今天好嗎？"
+    if "名字" in text:
+        return "我是早期的對話程式，我沒有真正理解你的意思。"
+    return "可以再說清楚一點嗎？"
+
+print(reply("你好"))
+print(reply("你的名字是？"))
+```
+
 ## 2. 1960–1980：第一次熱潮與第一次寒冬
 
 ![1960–1980：第一次熱潮與第一次寒冬](images/02-1960-1980.webp)
@@ -58,6 +74,21 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 
 專家系統在特定場景真的有用，但缺點也很明顯：規則要人工一條條寫，維護成本高，遇到規則沒寫到的情況就完全不會處理，也學不到新東西。1980 年代末，專用硬體 Lisp 機器被通用電腦打敗，經費又縮水，進入第二次寒冬。
 
+### 範例程式碼：專家系統的 if-then 規則
+
+專家系統的核心就是人工寫好的規則，症狀對上規則就給出結論，對不上就無法判斷。
+
+```python
+def diagnose(symptoms):
+    if "發燒" in symptoms and "咳嗽" in symptoms:
+        return "可能是流感，建議多休息"
+    if "發燒" in symptoms and "喉嚨痛" in symptoms:
+        return "可能是感冒，建議看醫生"
+    return "症狀不在規則裡，無法判斷"
+
+print(diagnose(["發燒", "咳嗽"]))
+```
+
 ## 3. 1986–2011：神經網路慢慢回來
 
 ![1986–2011：神經網路慢慢回來](images/03-1986-2011.webp)
@@ -81,6 +112,28 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 
 - **1997 年**：IBM 深藍（Deep Blue）擊敗西洋棋世界冠軍卡斯帕羅夫，第一次有電腦在正式比賽擊敗人類棋王。
 - **2011 年**：IBM Watson 在益智問答節目 Jeopardy! 獲勝，要在幾秒內理解自然語言問題、從大量資料找答案，展示了語言理解的進步。
+
+### 範例程式碼：感知器
+
+最簡單的神經網路，用幾行程式學會 AND 邏輯，權重會在每次答錯時自己調整。
+
+```python
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([0, 0, 0, 1])  # AND
+w = np.zeros(2)
+b = 0
+
+for _ in range(10):
+    for xi, yi in zip(X, y):
+        pred = 1 if np.dot(w, xi) + b > 0 else 0
+        w += (yi - pred) * xi
+        b += yi - pred
+
+print("w:", w, "b:", b)
+print([1 if np.dot(w, xi) + b > 0 else 0 for xi in X])
+```
 
 ## 4. 2012–2016：深度學習爆發
 
@@ -106,6 +159,31 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 
 這件事的意義是：AI 不只會記規則，還能從大量對弈中學到人類棋手也說不清楚的直覺。2017 年的 AlphaGo Zero 更進一步，完全不學人類棋譜，只靠自我對弈就超越前一版。
 
+### 範例程式碼：PyTorch 簡單 CNN
+
+AlexNet 的簡化版：兩層卷積加池化，再接全連接層做分類，輸入是 32x32 的彩色圖片。
+
+```python
+import torch.nn as nn
+
+class SimpleCNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(3, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        )
+        self.classifier = nn.Sequential(
+            nn.Flatten(), nn.Linear(64 * 8 * 8, 10)
+        )
+
+    def forward(self, x):
+        return self.classifier(self.features(x))
+
+model = SimpleCNN()
+print(model)
+```
+
 ## 5. 2017–2022：語言模型時代
 
 ### Transformer（2017）
@@ -128,6 +206,26 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 上線兩個月就破億使用者，是史上成長最快的消費產品之一。AI 從此不只是研究工具，變成一般人每天會用的產品，也讓「提示詞」、「AI 寫程式」、「AI 客服」變成日常話題。
 
 2022 年 8 月，Stable Diffusion 開源，讓一般人也可以在自己的電腦上生成圖片，生成式 AI 正式進入大眾視野。
+
+### 範例程式碼：自注意力機制
+
+Transformer 的核心就是自注意力：每個字都會看其他字，決定自己要多注意誰。
+
+```python
+import torch
+import torch.nn.functional as F
+
+def self_attention(x, Wq, Wk, Wv):
+    Q, K, V = x @ Wq, x @ Wk, x @ Wv
+    scores = Q @ K.T / (K.shape[-1] ** 0.5)
+    weights = F.softmax(scores, dim=-1)
+    return weights @ V
+
+# 實際使用時，通常直接用 Hugging Face 跑現成的模型：
+# from transformers import pipeline
+# generator = pipeline("text-generation", model="gpt2")
+# print(generator("AI 的未來是", max_length=30))
+```
 
 ## 6. 2023–現在：多模態、Agent 與邊緣 AI
 
@@ -155,6 +253,26 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 - **模型小型化**：量化、蒸餾、稀疏化等技術，讓原本要在資料中心跑的模型，可以在手機、機器人、工廠設備上跑。
 
 現在的趨勢很清楚：模型不只是變大，還要變小、變快、變便宜，才能真的部署到現實世界。雲端負責最難的推理，邊緣負責即時反應，兩邊配合才是完整的 AI 系統。
+
+### 範例程式碼：簡單的 AI Agent
+
+Agent 的核心是「判斷要不要用工具」：看到需要計算的請求，就呼叫計算工具，而不是自己硬算。
+
+```python
+def calculator(expression):
+    # 範例用，實際專案不要直接用 eval
+    return eval(expression)
+
+TOOLS = {"calculator": calculator}
+
+def agent(user_input):
+    if "算" in user_input:
+        expression = user_input.split("算")[-1].strip()
+        return f"工具 calculator 的結果：{TOOLS[chr(39) + chr(39) if False else chr(39) + chr(39)]}"
+    return "我沒有找到適合的工具，先直接回答你。"
+
+print(agent("幫我算 12 * 8 + 5"))
+```
 
 ## 一句話總結
 
