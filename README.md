@@ -8,7 +8,11 @@
 
 ## 影片：AI 進化史（60 秒）
 
-<video src="https://raw.githubusercontent.com/mcyy23633/ai-research/main/videos/ai-history-video.mp4" controls width="640"></video>
+
+https://github.com/user-attachments/assets/38dd72e5-bb03-45b1-9f40-8859da8808d9
+
+
+
 
 六個時期各 10 秒，中文旁白，直接在上面按播放就能看。影片檔案在 [videos/ai-history-video.mp4](videos/ai-history-video.mp4)。
 
