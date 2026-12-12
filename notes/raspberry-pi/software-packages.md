@@ -2,6 +2,18 @@
 
 Raspberry Pi 可安裝的軟體套件清單，按用途分類。
 
+## 摘要
+
+本筆記為 Raspberry Pi 可安裝的軟體套件清單，按用途分類：程式語言與開發工具、伺服器、Python 與 GPIO 程式庫、工具類、網路、3D、視訊音訊、音樂、影片、影像、文件、辦公室、deb 套件管理與 Pi 專屬工具，共 25 則 Keep 筆記。
+
+## 關鍵字
+
+軟體套件、apt、Python、RPi.GPIO、伺服器、樹莓派
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。清單逐項載明套件名稱與用途說明，安裝方式見 setup-basics.md 的 apt 指令一節。
+
 ## 雜項、小玩意兒：
 
 cowsay，產生牛的ASCII文字圖案與對話框。
@@ -305,6 +317,18 @@ raspberrypi-ui-mods raspberrypi-net-mods，使用介面與相關元件的改進�
 pi-package，套件管理，圖形介面，修改自Gnome Package。
 
 python-sense-emu python3-sense-emu python-sense-emu-doc sense-emu-tools，Sense HAT模擬器。
+
+## 結果
+
+本筆記為清單性質，逐項載明套件名稱與用途說明，未記錄安裝或使用結果；部分套件在原文中註明已改名或被取代（如 git-core 已改名為 git、ffmpeg 為過渡套件應改用 libav-tools、openoffice.org 已被 libreoffice 取代）。
+
+## 小結
+
+本筆記可作為依用途挑選樹莓派軟體套件的分類參考，實際安裝以 apt 套件管理為準。
+
+## 參考資料
+
+- http://openoffice.org（見「辦公室」一節；檔內唯一連結）
 
 ## 研究流程圖、思維圖、時間表
 

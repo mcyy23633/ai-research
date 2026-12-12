@@ -2,6 +2,18 @@
 
 用樹莓派做語音助理：OpenAI 語音對話程式、Google 助理硬體與音頻設定。
 
+## 摘要
+
+本筆記收錄在樹莓派上製作 AI 語音助理的內容：OpenAI 語音對話程式「小龍」（speech_recognition 語音辨識、pyttsx3 語音合成、text-davinci-003 產生回覆），以及 Google 助理 SDK 的硬體、網路與音頻設定，共 6 則 Keep 筆記。
+
+## 關鍵字
+
+語音助理、OpenAI、speech_recognition、pyttsx3、Google Assistant SDK、Raspberry Pi 3B、音頻設定
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。語音助理的流程為麥克風收音、語音辨識為文字、對話模型產生回覆、語音播出；本筆記同時收錄 Google 助理 SDK 官方文件的硬體與音頻設定步驟。
+
 ## AI測試2
 
 ```python
@@ -206,6 +218,20 @@ sudo raspi-config
 轉至高級選項>音頻並選擇所需的輸出設備。
 
 https://developers.google.com/assistant/sdk/guides/library/python/embed/audio
+
+## 結果
+
+筆記記錄程式的循環流程（聆聽→辨識→聽到「你好」時打招呼回應，否則送交 OpenAI 產生回覆→語音播出），以及音頻設定的測試步驟（arecord 錄音、aplay 重播、alsamixer 調整音量）。未記錄實際辨識準確率、回應延遲或測試結果。
+
+## 小結
+
+本筆記可作為在樹莓派上搭建語音助理的硬體、音頻與程式參考；程式中的 API 金鑰已遮蔽，所用模型 text-davinci-003 為筆記原文所載。
+
+## 參考資料
+
+- ChatGPT 和 Raspberry Pi，AI 語音助手：https://www.hwlibre.com/zh-TW/chatgpt-%E5%92%8C-raspberry-pi-%E4%BD%BF%E7%94%A8-ai-%E6%A7%8B%E5%BB%BA%E5%80%8B%E4%BA%BA%E8%AA%9E%E9%9F%B3%E5%8A%A9%E6%89%8B/（見「GPT」一節）
+- Set Up Hardware and Network Access，Google Assistant SDK for devices：https://developers.google.com/assistant/sdk/guides/library/python/embed/setup（見「設置硬件和網絡訪問」一節）
+- Configure and Test the Audio，Google Assistant SDK for devices：https://developers.google.com/assistant/sdk/guides/library/python/embed/audio（見「配置和測試音頻」一節）
 
 ## 研究流程圖、思維圖、時間表
 

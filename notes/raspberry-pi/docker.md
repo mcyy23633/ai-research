@@ -2,6 +2,18 @@
 
 樹莓派上安裝 Docker、設定 daemon、私有 registry、移除。
 
+## 摘要
+
+本筆記收錄樹莓派上 Docker 的安裝與設定：移除舊版套件、官方安裝指令碼、daemon 狀態檢查、加入 docker 群組、hello-world 測試、私有 registry 設定與移除步驟，共 2 則 Keep 筆記。
+
+## 關鍵字
+
+Docker、daemon、containerd、私有 registry、hello-world、樹莓派
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。安裝方式以 Docker 官方安裝指令碼（get.docker.com）為主，另記錄私有 registry 的 daemon 設定與移除步驟。
+
 ## docker
 
 連結：https://get.docker.com/
@@ -58,6 +70,18 @@
 🍓 sudo rm -rf /var/lib/docker
 🍓 sudo rm -rf /var/lib/containerd
 ```
+
+## 結果
+
+筆記以 `docker -v`、`sudo docker ps -a` 與 `sudo docker run hello-world` 作為安裝完成的驗證方式；私有 registry 以 `docker pull` 是否成功驗證；筆記亦記錄 daemon 無法連線的錯誤訊息（"Cannot connect to the Docker daemon"）與移除步驟。未記錄效能或量測數據。
+
+## 小結
+
+本筆記提供在樹莓派上安裝、驗證 Docker，設定私有 registry 並在需要時移除的完整操作流程，可作為容器環境建置的參考。
+
+## 參考資料
+
+- Docker 官方安裝指令碼：https://get.docker.com/（見「docker」「docker-install」兩節）
 
 ## 研究流程圖、思維圖、時間表
 

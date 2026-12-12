@@ -2,6 +2,18 @@
 
 Pwnagotchi 設定、Tor 匿名代理、相關工具連結。
 
+## 摘要
+
+本筆記收錄以樹莓派進行安全研究的工具與設定：Pwnagotchi 設定檔、Tor 匿名代理架設，以及 P4wnP1、Flipper Zero 等工具連結，共 6 則 Keep 筆記。
+
+## 關鍵字
+
+Pwnagotchi、Tor、洋蔥網路、iptables、P4wnP1、Flipper Zero、Kali Linux
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。內容分為 Pwnagotchi 設定、Tor 代理架設與其他安全工具三部分，Tor 一節記錄完整的架設與驗證步驟。
+
 ## config.toml
 
 ```toml
@@ -108,6 +120,29 @@ How to run Kali Linux GUI on Windows: WSL - www.youtube.com
 連結：https://www.youtube.com/watch?v=dZwbb42pdtg&t=107s
 
 3 Levels of WiFi Hacking - www.youtube.com
+
+## 結果
+
+Tor 架設後以 ipchicken 查詢 IP 驗證，筆記記錄一次驗證未通過的情形（IP 仍為原本位址）並說明原因為 iptables 導流的介面設定；Pwnagotchi 設定檔載明名稱 Location、Waveshare 顯示器、grid 外掛與 AI 語音。未記錄滲透測試結果。
+
+## 小結
+
+本筆記彙整 Pwnagotchi、Tor 與相關安全工具的設定與連結，可作為設定參考；Tor 一節的驗證經驗顯示導流設定需與實際連線介面一致。
+
+## 參考資料
+
+- Pwnagotchi-new-guerilla-guide：https://github.com/Xyl0se/Pwnagotchi-new-guerilla-guide（見「無標題（Pwnagotchi-new-guerilla-guide）」一節）
+- P4wnP1_aloa：https://github.com/RoganDawes/P4wnP1_aloa（見「如何讓樹莓派變成駭客工具」一節）
+- P4wnP1-A.L.O.A.-Payloads，RAW HID Attacks，Backdoor：https://github.com/NightRang3r/P4wnP1-A.L.O.A.-Payloads/tree/master/RAW%20HID%20Attacks/Backdoor（見同節）
+- pizomniatool：https://github.com/theb4rt/pizomniatool（見同節）
+- Flipper Zero Raspberry Pi Backpack Kit（Tindie）：https://www.tindie.com/products/binary-6/flipper-zero-raspberry-pi-backpack-kit/（見同節）
+- Raspberry Pi Zero 2 W mini review（CNX Software）：https://cnx-software.cn/2021/11/15/raspberry-pi-zero-2-w-mini-review/（見同節）
+- 樹莓派 Raspberry Pi 架設 Tor 匿名洋蔥網路代理伺服器：https://blog.gtwang.org/iot/raspberry-pi-tor-router-onion-pi-proxy/（見「Tor 安裝與設定」一節）
+- IP 查詢（ipchicken）：https://www.ipchicken.com/（見同節）
+- 影片連結（見「如何讓樹莓派變成駭客工具」一節）：https://www.youtube.com/watch?v=cF4qeIpufm4、https://www.youtube.com/watch?v=km81ph7pZz8、https://www.youtube.com/watch?v=VJVso7q-pE0、https://www.youtube.com/watch?v=puOkriFPVtQ
+- How to run Kali Linux GUI on Windows: WSL：https://www.youtube.com/watch?v=ENaW9UG56GM（見「無標題（YouTube ENaW9UG56GM）」一節）
+- 3 Levels of WiFi Hacking：https://www.youtube.com/watch?v=dZwbb42pdtg&t=107s（見「無標題（YouTube dZwbb42pdtg）」一節）
+- 露天拍賣商品連結見「如何讓樹莓派變成駭客工具」一節內文：https://www.ruten.com.tw/item/show?21736060377091#qa&p=1
 
 ## 研究流程圖、思維圖、時間表
 

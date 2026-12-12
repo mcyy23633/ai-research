@@ -2,6 +2,18 @@
 
 Raspberry Pi 各型號規格、版本比較、RP2040 Pico、Cluster HAT。
 
+## 摘要
+
+本筆記收錄 Raspberry Pi 各型號規格與版本比較：Pi 4、Pi 3B+ 的處理器與記憶體等規格、RP2040 Pico 的雙核 MicroPython 實作，以及 Cluster HAT 叢集教學連結，共 7 則 Keep 筆記；「resbperry pi5」與「樹梅派版本比較」兩節在原文中無內文。
+
+## 關鍵字
+
+Raspberry Pi 4、Raspberry Pi 3B+、BCM2711、BCM2837B0、RP2040、Pico、Cluster HAT
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。選型時需比較處理器、記憶體、介面與用途，本筆記整理各型號規格作為選型依據。
+
 ## 無標題（ClusterHat Tutorial）
 
 連結：https://medium.com/@dhuck/the-missing-clusterhat-tutorial-45ad2241d738
@@ -55,6 +67,21 @@ USB：4個USB2.0接口
 ## resbperry pi5
 
 ## 樹梅派版本比較
+
+## 結果
+
+Pi 4 為 BCM2711 四核 Cortex-A72 1.5GHz、記憶體 1GB／2GB／4GB／8GB、雙 micro-HDMI；Pi 3B+ 為 BCM2837B0 四核 A53 1.4GHz、1GB 記憶體、40 針腳 GPIO；Pico 筆記記載雙核平行運算、超頻至 270 MHz 的康威生命遊戲（MicroPython）。未記錄實測效能數據；「resbperry pi5」與「樹梅派版本比較」兩節無內文可供整理。
+
+## 小結
+
+本筆記提供 Pi 3B+、Pi 4 與 RP2040 Pico 的規格對照，可作為依效能與用途選型的參考；Pi 5 與版本比較兩節尚無內容。
+
+## 參考資料
+
+- The Missing ClusterHat Tutorial：https://medium.com/@dhuck/the-missing-clusterhat-tutorial-45ad2241d738（見「無標題（ClusterHat Tutorial）」一節）
+- AlphaBot2（Waveshare Wiki）：https://www.waveshare.net/wiki/AlphaBot2（見「Raspberry Pi 4 規格」一節）
+- 於 Raspberry Pi Pico 實作雙核平行運算、超頻至 270 MHz 的「康威生命遊戲」— — 使用 MicroPython：https://alankrantas.medium.com/%E6%96%BC-raspberry-pi-pico-%E5%AF%A6%E4%BD%9C%E9%9B%99%E6%A0%B8%E5%B9%B3%E8%A1%8C%E9%81%8B%E7%AE%97-%E8%B6%85%E9%A0%BB%E8%87%B3-270-mhz-%E7%9A%84-%E5%BA%B7%E5%A8%81%E7%94%9F%E5%91%BD%E9%81%8A%E6%88%B2-%E4%BD%BF%E7%94%A8-micropython-225293fff32e（見「RP2040 PICO」一節）
+- mBlock Block-Based IDE：https://ide.mblock.cc/（見「RP2040 PICO」一節）
 
 ## 研究流程圖、思維圖、時間表
 

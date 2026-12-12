@@ -2,6 +2,18 @@
 
 Linux 指令分類清單與 UbuntuSkills 摘要。
 
+## 摘要
+
+本筆記為 UbuntuSkills 指令速查摘要，按文件管理、文檔編輯、文件傳輸、硬碟管理、硬碟維護、網路通訊、系統管理、系統設置、備份壓縮、設備管理 10 類整理，共 11 則 Keep 筆記。
+
+## 關鍵字
+
+Linux 指令、UbuntuSkills、速查表、文件管理、系統管理、網路
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。內容以速查表形式逐項列出指令名稱，原文出處為 Ubuntu 中文 Wiki 的 UbuntuSkills 頁面。
+
 ## 無標題（UbuntuSkills）
 
 Ubuntu 指令速查表，涵蓋安裝升級、系統資訊、開機與關機、使用者與群組、檔案與目錄操作、壓縮與解壓縮、磁碟與分割區、網路設定、程序管理、服務管理、系統日誌、權限管理、環境變數、文字處理。
@@ -352,6 +364,20 @@ Ubuntu 指令速查表，涵蓋安裝升級、系統資訊、開機與關機、�
 - [ ] rdev
 - [ ] dumpkeys
 - [ ] MAKEDEV
+
+## 結果
+
+本筆記為清單性質的速查表，逐項以核取方塊列出指令名稱（多為未勾選，僅 apachectl 一項已勾選）；未記錄指令執行結果或範例輸出。
+
+## 小結
+
+本筆記可作為 Linux 常用指令的分類速查參考，實際用法與參數以 UbuntuSkills 原文為準。
+
+## 參考資料
+
+- UbuntuSkills：https://wiki.ubuntu.org.cn/UbuntuSkills（見「無標題（UbuntuSkills）」一節「原文出處」）
+- Index of /：http://archive.canonical.com/（見同節「原文出處」）
+- Index of /ubuntu/：http://mirrors.163.com/ubuntu/（見同節「原文出處」）
 
 ## 研究流程圖、思維圖、時間表
 

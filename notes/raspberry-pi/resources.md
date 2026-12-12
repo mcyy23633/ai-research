@@ -2,6 +2,10 @@
 
 樹莓派相關的教學連結、參考資料。
 
+## 摘要
+
+本檔案為樹莓派學習的教學連結與參考資料清單，共 8 則 Keep 筆記：Node-RED 儀表板、YOLOv5／YOLOv8 樹莓派快速入門、OpenCV 安裝、Mathematica 安裝、Linux 命令大全、表情符號連結與其他待查網頁。
+
 ## emoli
 
 表情符號參考連結：
@@ -55,3 +59,16 @@ Raspbian Stretch: Install OpenCV 3 + Python on your Raspberry Pi - PyImageSearch
 連結：https://www.labno3.com/2021/03/06/installing-mathematica-on-the-raspberry-pi/#google_vignette
 
 免费使用Mathematica，如何在树莓派上安装Mathematica - Labno3 - www.labno3.com
+
+## 參考資料
+
+以下連結皆為檔內既有連結，按原小節整理：
+
+- 表情符號（見「emoli」一節）：https://zh.wikipedia.org/wiki/繪文字、https://www.emojiall.com/zh-hant、https://tw.piliapp.com/emoji/list/、https://getemoji.com/
+- Raspberry Pi 筆記(52)：安裝 Node-RED 及 Dashboard 儀表板：https://atceiling.blogspot.com/2019/07/raspberry-pi-51node-reddashboard.html
+- 樹莓派（Ultralytics 文件，含 YOLOv5 和 YOLOv8 快速入門）：https://docs.ultralytics.com/zh/guides/raspberry-pi/#quick-start-with-yolov5
+- Linux 命令大全（菜鳥教程）：http://www.runoob.com/linux/linux-command-manual.html
+- Raspbian Stretch: Install OpenCV 3 + Python on your Raspberry Pi：https://www.pyimagesearch.com/2017/09/04/raspbian-stretch-install-opencv-3-python-on-your-raspberry-pi/
+- 待查網頁（見「需要網頁」一節）：http://www.flag.com.tw/maker/FM609A、https://developers.line.me/en/、https://ifttt.com/maker_webhooks、https://developers.line.me/console/channel/[已遮蔽]/basic/
+- PCMan BBS Project：http://pcman.ptt.cc/
+- 免費使用 Mathematica，如何在樹莓派上安裝 Mathematica：https://www.labno3.com/2021/03/06/installing-mathematica-on-the-raspberry-pi/#google_vignette

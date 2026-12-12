@@ -2,6 +2,18 @@
 
 樹莓派燒錄系統之後的基本設定：SD 卡、VNC、root 權限、中文化、開機自動執行、防火牆、密碼重設。
 
+## 摘要
+
+本筆記收錄樹莓派燒錄系統之後的基本設定：SD 卡、VNC 與 SSH、root 權限、中文化與繁體輸入法、apt 套件管理、開機自動執行、防火牆與忘記密碼重設，共 22 則 Keep 筆記。
+
+## 關鍵字
+
+Raspberry Pi、Raspbian、SD 卡、VNC、SSH、root、中文化、開機自動執行、防火牆
+
+## 背景
+
+本筆記為 Google Keep 標籤 [硬體]linux-Raspberry Pi 的樹莓派學習筆記之一（2017–2024 年，94 則中的一部分），按主題整理後收錄於 ai-research notes/raspberry-pi/。內容從燒錄系統後的首次開機設定開始，涵蓋遠端連線、中文環境、權限管理與故障排除。
+
 ## 命令終端駭入如所蹤跡
 
 指令前 有個"空白"
@@ -371,6 +383,29 @@ exec /sbin/init
 最後一步是將系統恢復原狀 在你成功更改密碼後，請不要忘記將其改回原狀。方法非常簡單，在第2步修改的cmdline.txt文件中，刪除你新增的「init=/bin/sh」這部分，然後儲存檔案，再將SD卡插回樹莓派上重新開機。完成這些步驟後你應該可以透過新密碼登錄樹莓派了~
 
 轉自樹莓派實驗室：http://shumeipai.nxez.com/2017/12/12/forgot-the-password-of-raspberry-pi.html
+
+## 結果
+
+筆記記錄忘記密碼的四步驟重設流程（取出 SD 卡、編輯 cmdline.txt 加入 init=/bin/sh、以 passwd pi 重設、還原 cmdline.txt），以及 VNC 解析度、sudo 錯誤等故障排除要點；另記錄以 nano 建立並執行 Python 檔案、fswebcam 拍照與 apt 套件管理的常用指令。未記錄安裝耗時或量測數據。
+
+## 小結
+
+本筆記涵蓋樹莓派從燒錄系統到日常使用的基本設定與故障排除，可作為首次設定與問題排查的操作參考。
+
+## 參考資料
+
+- SD 卡寫入保護解除：https://www.reneelab.net/remove-memory-card-write-protection.html（見「SD卡寫入限制法/解除法」一節）
+- 樹莓派 Raspberry Pi 3 設定 SSH & VNC：https://kanchengzxdfgcv.blogspot.com/2017/11/raspberry-pi-3-ssh-vnc.html（見「樹莓派VNC」一節）
+- Raspberry Pi: 系統安裝及配置（SSH、ROOT賬號、擴張可用空間、軟體源、IP）：https://codertw.com/%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80/414216/（見「sudo錯誤」一節）
+- RPi USB Webcams：http://elinux.org/RPi_USB_Webcams（見「Raspberry Pi USB Camera」一節）
+- apt 安裝問題（Yahoo 奇摩知識+）：https://tw.answers.yahoo.com/question/index?qid=20130912000015KK00403（見「安裝指令」一節）
+- VMware Kali Linux Installation（影片）：https://www.youtube.com/watch?v=XNVuVBhrVHc（見「特殊需求」一節）
+- 新手必看 - 硬派Pi製作：https://sites.google.com/site/raspberrypidiy/home/new（見「基本」一節）
+- NOOBS 映像檔下載：https://downloads.raspberrypi.org/NOOBS_latest（見「樹莓派影像檔」一節）
+- 樹莓派自動執行 Python 程式碼：https://youyouyou.pixnet.net/blog/post/121502206-%E6%A8%B9%E8%8E%93%E6%B4%BE%E8%87%AA%E5%8B%95%E5%9F%B7%E8%A1%8CPytho%E7%A8%8B%E5%BC%8F%E7%A2%BC（見「開機自動執行檔案」一節）
+- 第 03 章 - 樹莓派的網路與防火牆系統：https://dic.vbird.tw/iot_pi/unit03.php（見「樹梅派網路-防火牆」一節）
+- 忘記樹莓派密碼（轉自樹莓派實驗室）：http://shumeipai.nxez.com/2017/12/12/forgot-the-password-of-raspberry-pi.html（見「忘記樹莓派密碼」一節）
+- 另有兩處檔內僅載明標題未載完整連結：Medium 文章「如何解決樹莓派Pi 4未接螢幕時VNC解析度無法變更問題」（見「解析度調整固定」一節）、「Python Hellow world程式範例 · raspberry pi study」（k0917158893.gitbooks.io，見「創 新python文件與使用」一節）
 
 ## 研究流程圖、思維圖、時間表
 
