@@ -15,6 +15,7 @@
 | 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
 | 7 | [raspberry-pi/README.md](raspberry-pi/README.md) | 樹莓派筆記（2017–2024） | 94 則：Docker、GPIO、Linux 指令、套件清單 |
 | 8 | [thesis/README.md](thesis/README.md) | 碩士論文筆記（2016–2024） | 91 則：YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
+| 9 | [exoskeleton-dual-mode.md](exoskeleton-dual-mode.md) | 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理 | 計畫階段 |
 
 ## 各篇筆記的內容
 
@@ -69,6 +70,13 @@
 
 下一階段可以往哪裡走的草稿，包括 YOLO 船隻辨識和 Thor 邊緣部署的方向，
 還沒有定案，方向確認後再改。
+
+### 雙模式外骨骼計畫 — exoskeleton-dual-mode.md
+
+- 同一台機器兩種模式：穿上是復健外骨骼，脫下來是自己會走路、會工作的人形 AI 助理
+- 起點是已擁有的 Hypershell Pro X（髖部助力），分五階段做到全身：下肢補齊、上半身、靈巧手、全身整合與意圖感測、獨立模式
+- XREAL One Pro 是兩種模式的視覺介面，Jetson AGX Thor 是車載 AI 運算
+- 復健外骨骼是二類醫療器材，要走臨床試驗和食藥署許可
 
 ## 圖片放在哪裡
 
