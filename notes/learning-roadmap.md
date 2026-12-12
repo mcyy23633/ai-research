@@ -7,6 +7,7 @@
 
 - 電路與數位邏輯：馮紐曼架構、邏輯閘、加法器、正反器
 - AI 進化史：從圖靈測試到 Transformer、Agent、邊緣 AI
+- 第一代人形人工智能半成品：3D 列印上半身，人臉偵測已經在跑（見 [humanoid-gen1.md](humanoid-gen1.md)）
 - 工具：GitHub 儲存庫、Python、PyTorch 的基本概念
 
 ## 下一階段的選項
