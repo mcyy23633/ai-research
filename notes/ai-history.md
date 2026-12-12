@@ -423,3 +423,97 @@ AI 的進化不是一條直線，而是「算力、資料、演算法」三個�
 - 2017 年：Transformer + 大規模預訓練，語言模型突破。
 - 2022 年：ChatGPT 讓 AI 走進大眾生活。
 - 現在：多模態、Agent、邊緣 AI，重點從「會不會」變成「好不好用、能不能部署」。
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["收集六個時期的關鍵事件與論文"] --> B["每段寫成：故事、圖片、範例程式碼、數學函式、論文參考"]
+    B --> C["1950–1956：起點：圖靈測試、達特茅斯會議、感知器"]
+    C --> D["1960–1980：第一次熱潮與第一次寒冬：ELIZA、專家系統"]
+    D --> E["1986–2011：神經網路慢慢回來：反向傳播、CNN、深藍、Watson"]
+    E --> F["2012–2016：深度學習爆發：AlexNet、GAN、ResNet、AlphaGo"]
+    F --> G["2017–2022：語言模型時代：Transformer、BERT、GPT-3、ChatGPT"]
+    G --> H["2023–現在：多模態、Agent 與邊緣 AI：GPT-4、RAG、Thor"]
+    H --> I{"算力、資料、演算法是否到位？"}
+    I -->|到位一次| J["往前跳一大步"]
+    I -->|不到位| K["進展放慢，甚至進入寒冬"]
+    J --> L["總結：重點從會不會變成好不好用、能不能部署"]
+    K --> L
+```
+
+```mermaid
+mindmap
+  root((AI 進化史))
+    1950–1956 起點
+      圖靈測試
+      達特茅斯會議
+      感知器
+      LISP
+    1960–1980 熱潮與寒冬
+      ELIZA
+      SHRDLU
+      專家系統 MYCIN XCON
+      萊特希爾報告
+    1986–2011 神經網路回歸
+      反向傳播
+      CNN LeNet-5
+      ImageNet
+      深藍 Watson
+    2012–2016 深度學習爆發
+      AlexNet
+      GAN
+      ResNet
+      AlphaGo
+    2017–2022 語言模型時代
+      Transformer
+      BERT
+      GPT-3
+      ChatGPT
+    2023–現在 多模態與邊緣 AI
+      GPT-4
+      RAG Agent
+      DeepSeek R1
+      Jetson Thor
+    關鍵條件
+      算力
+      資料
+      演算法
+```
+
+```mermaid
+timeline
+    title AI 進化史
+    section 1950–1956 起點
+      1950 : 圖靈測試
+      1956 : 達特茅斯會議
+      1957 : 感知器
+      1958 : LISP 語言
+    section 1960–1980 熱潮與寒冬
+      1966 : ELIZA
+      1968 : SHRDLU
+      1969 : 感知器限制被指出
+      1973 : 萊特希爾報告
+      1980 : XCON 幫 DEC 配置電腦訂單
+    section 1986–2011 神經網路回歸
+      1986 : 反向傳播普及
+      1997 : 深藍擊敗卡斯帕羅夫
+      1998 : LeNet-5
+      2009 : ImageNet 建立
+      2011 : Watson 贏得 Jeopardy!
+    section 2012–2016 深度學習爆發
+      2012 : AlexNet
+      2014 : GAN
+      2015 : ResNet
+      2016 : AlphaGo 擊敗李世乭
+    section 2017–2022 語言模型時代
+      2017 : Transformer
+      2018 : BERT
+      2020 : GPT-3
+      2022 : ChatGPT 上線
+    section 2023–現在 多模態與邊緣 AI
+      2023 : GPT-4 與 LLaMA
+      2024 : Sora 與 o1 推理模型
+      2025 : DeepSeek R1、Jetson AGX Thor 上市
+      2026 : Thor T3000、T2000 模組
+```
