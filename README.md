@@ -6,6 +6,12 @@
 ![語言](https://img.shields.io/badge/語言-繁體中文-green)
 ![狀態](https://img.shields.io/badge/狀態-持續更新中-orange)
 
+## 影片：AI 進化史（60 秒）
+
+<video src="https://raw.githubusercontent.com/mcyy23633/ai-research/main/videos/ai-history-video.mp4" controls width="640"></video>
+
+六個時期各 10 秒，中文旁白，直接在上面按播放就能看。影片檔案在 [videos/ai-history-video.mp4](videos/ai-history-video.mp4)。
+
 ## 這是什麼
 
 這是我研究 AI 的筆記和實驗，目標是從最底層一路做到人形人工智能：
