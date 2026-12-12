@@ -108,3 +108,63 @@ How to run Kali Linux GUI on Windows: WSL - www.youtube.com
 連結：https://www.youtube.com/watch?v=dZwbb42pdtg&t=107s
 
 3 Levels of WiFi Hacking - www.youtube.com
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["選擇安全工具方向"] --> B{"工具類型"}
+    B -->|Pwnagotchi| C["撰寫 config 設定檔"]
+    C --> D["設定顯示器與 AI"]
+    D --> E["啟用 grid 外掛"]
+    B -->|Tor 代理| F["安裝 tor 套件"]
+    F --> G["修改 torrc 設定檔"]
+    G --> H["設定 iptables 導流"]
+    H --> I["重新啟動 tor"]
+    I --> J["查詢 IP 驗證匿名"]
+    J --> K{"IP 已變成 Tor 位址"}
+    K -->|否| L["檢查 iptables 設定"]
+    L --> H
+    K -->|是| M["儲存 iptables 設定"]
+    M --> N["安裝 iptables-persistent"]
+    B -->|其他工具| O["研究 P4wnP1 與 Flipper Zero"]
+    E --> P["完成設定"]
+    N --> P
+    O --> P
+```
+
+```mermaid
+mindmap
+  root((Pwnagotchi 與安全工具))
+    Pwnagotchi 設定
+      config 設定檔
+      Waveshare 顯示器
+      AI 語音
+      grid 外掛
+    Tor 匿名代理
+      tor 套件
+      torrc 設定
+      iptables 導流
+      IP 驗證
+    持久化設定
+      iptables-persistent
+      開機自動載入
+    駭客工具
+      P4wnP1
+      Flipper Zero
+      Kali Linux
+    學習資源
+      WiFi Hacking
+      Guerilla 指南
+```
+
+```mermaid
+timeline
+    title Pwnagotchi 與安全工具研究順序
+    section 研究順序
+      階段一 : Pwnagotchi 設定檔
+      階段二 : 安裝 Tor 套件
+      階段三 : 設定 torrc 與 iptables
+      階段四 : 驗證 IP 與儲存設定
+      階段五 : 進階工具研究
+```
