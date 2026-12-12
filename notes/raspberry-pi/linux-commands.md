@@ -352,3 +352,74 @@ Ubuntu 指令速查表，涵蓋安裝升級、系統資訊、開機與關機、�
 - [ ] rdev
 - [ ] dumpkeys
 - [ ] MAKEDEV
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["遇到操作需求"] --> B{"需求類型"}
+    B -->|檔案| C["文件管理指令"]
+    B -->|文字| D["文檔編輯指令"]
+    B -->|傳輸| E["文件傳輸指令"]
+    B -->|磁碟| F["硬碟管理與維護指令"]
+    B -->|網路| G["網路通訊指令"]
+    B -->|系統| H["系統管理與設置指令"]
+    B -->|備份| I["備份壓縮指令"]
+    B -->|裝置| J["設備管理指令"]
+    C --> K["執行指令"]
+    D --> K
+    E --> K
+    F --> K
+    G --> K
+    H --> K
+    I --> K
+    J --> K
+    K --> L["確認執行結果"]
+```
+
+```mermaid
+mindmap
+  root((Linux 指令速查))
+    文件管理
+      cat 與 less
+      chmod 與 chown
+      find 與 cp
+      mv 與 rm
+    文檔編輯
+      sed 與 grep
+      sort 與 awk
+      tr 與 uniq
+    文件傳輸
+      ftp 與 scp
+    硬碟管理
+      df 與 mount
+      fdisk 與 mkfs
+      fsck 與 dd
+    網路通訊
+      ping 與 ifconfig
+      netstat 與 tcpdump
+    系統管理
+      ps 與 top
+      sudo 與 useradd
+      shutdown 與 reboot
+    系統設置
+      crontab 與 passwd
+      dmesg 與 modprobe
+    備份壓縮
+      tar 與 gzip
+      zip 與 unzip
+    設備管理
+      loadkeys 與 MAKEDEV
+```
+
+```mermaid
+timeline
+    title Linux 指令學習順序
+    section 學習順序
+      階段一 : 文件管理指令
+      階段二 : 文檔編輯與文件傳輸
+      階段三 : 硬碟管理與維護
+      階段四 : 網路通訊指令
+      階段五 : 系統管理與設置
+      階段六 : 備份壓縮與設備管理
+```
