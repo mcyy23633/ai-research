@@ -11,6 +11,7 @@
 | 2 | [ai-history.md](ai-history.md) | AI 的進化史 | 已完成，第 5、6 段圖片待補 |
 | 3 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
+| 5 | [ai-smart-glasses.md](ai-smart-glasses.md) | AI 智慧型眼鏡 | 開發中（2024-03），影片已上傳 |
 
 ## 各篇筆記的內容
 
@@ -38,6 +39,12 @@
 - 白色 3D 列印的上半身：頭加胸，戴牛仔帽，胸前有一塊平板螢幕
 - 人臉偵測已經在跑，筆電畫面上有綠框標出人臉
 - 照片已拍好待上傳；細節（是不是以 InMoov 為基礎、會動到什麼程度）待確認
+
+### AI 智慧型眼鏡 — ai-smart-glasses.md
+
+- 2024 年 3 月開發中的 AI 眼鏡，目標是取代手機
+- 插 SIM 卡獨立上網、打電話，影像辨識每秒 2–3 張
+- 想用 VR 手勢追蹤控制；螢幕的分光稜鏡還沒找到合適的
 
 ### 學習路線圖 — learning-roadmap.md
 
