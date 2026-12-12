@@ -55,6 +55,11 @@ ai-research/
 │   ├── circuit-digital-logic.md  # 電路與數位邏輯：圖、真值表、公式
 │   ├── learning-roadmap.md    # 學習路線圖：下一階段的計畫
 │   ├── humanoid-gen1.md       # 第一代人形人工智能半成品的建造紀錄
+│   ├── computer-vision/       # 電腦視覺：MATLAB、樹莓派 TensorFlow、OpenCV 筆記
+│   │   ├── README.md          # 電腦視覺筆記索引
+│   │   ├── matlab-*.md        # MATLAB 追蹤、分割
+│   │   ├── raspberry-pi-tensorflow-object-detection.md
+│   │   └── opencv/            # OpenCV 筆記 55 則
 │   └── images/                # 筆記用的圖
 │       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
@@ -77,6 +82,7 @@ ai-research/
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | [computer-vision/README.md](notes/computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | MATLAB 追蹤、分割、樹莓派 TensorFlow 物件檢測 |
+| [computer-vision/opencv/README.md](notes/computer-vision/opencv/README.md) | OpenCV 筆記 55 則（2018–2024） | 讀寫影像、特徵偵測、雙目測距、機器學習、樹莓派 |
 | [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
 | [ai-smart-glasses-2024-03.mp4](https://github.com/mcyy23633/ai-smart-glasses/blob/main/videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已搬到 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) 儲存庫 |
 
