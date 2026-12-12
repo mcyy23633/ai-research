@@ -1,6 +1,7 @@
 # 樹莓派筆記（2017–2024，Google Keep 搬遷）
 
 94 則 Google Keep 筆記（標籤 [硬體]linux-Raspberry Pi），2017–2024 年的樹莓派學習筆記：系統安裝、GPIO 與周邊、Docker、AI 語音助理、Linux 指令、軟體套件清單。
+94 則為 Google Keep 原始則數。
 
 各檔案按主題整理，原始筆記標題與日期保留在小標題裡，程式碼全文保留。
 
