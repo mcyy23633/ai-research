@@ -60,6 +60,17 @@ ai-research/
 │   │   ├── matlab-*.md        # MATLAB 追蹤、分割
 │   │   ├── raspberry-pi-tensorflow-object-detection.md
 │   │   └── opencv/            # OpenCV 筆記 55 則
+│   ├── raspberry-pi/          # 樹莓派筆記 94 則
+│   │   ├── README.md          # 樹莓派筆記索引
+│   │   ├── docker.md          # Docker 安裝
+│   │   ├── setup-basics.md    # 系統安裝、設定
+│   │   ├── hardware-specs.md  # Pi 規格、版本比較
+│   │   ├── gpio-peripherals.md # GPIO、馬達、LCD
+│   │   ├── ai-voice-assistant.md # AI 語音助理
+│   │   ├── pwnagotchi-security.md # Pwnagotchi、Tor
+│   │   ├── linux-commands.md  # Linux 指令速查
+│   │   ├── software-packages.md # 軟體套件清單
+│   │   └── resources.md       # 教學連結
 │   └── images/                # 筆記用的圖
 │       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
@@ -83,6 +94,7 @@ ai-research/
 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | [computer-vision/README.md](notes/computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | MATLAB 追蹤、分割、樹莓派 TensorFlow 物件檢測 |
 | [computer-vision/opencv/README.md](notes/computer-vision/opencv/README.md) | OpenCV 筆記 55 則（2018–2024） | 讀寫影像、特徵偵測、雙目測距、機器學習、樹莓派 |
+| [raspberry-pi/README.md](notes/raspberry-pi/README.md) | 樹莓派筆記 94 則（2017–2024） | Docker、GPIO、Linux 指令、套件清單 |
 | [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
 | [ai-smart-glasses-2024-03.mp4](https://github.com/mcyy23633/ai-smart-glasses/blob/main/videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已搬到 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) 儲存庫 |
 
