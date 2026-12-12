@@ -42,7 +42,7 @@ Raspbian Stretch: Install OpenCV 3 + Python on your Raspberry Pi - PyImageSearch
 - [ ] http://www.flag.com.tw/maker/FM609A
 - [ ] https://developers.line.me/en/
 - [ ] https://ifttt.com/maker_webhooks
-- [ ] https://developers.line.me/console/channel/1618102987/basic/
+- [ ] https://developers.line.me/console/channel/[已遮蔽]/basic/
 
 ## PTT
 
