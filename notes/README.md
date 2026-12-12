@@ -13,6 +13,7 @@
 | 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
 | 5 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
+| 7 | [raspberry-pi/README.md](raspberry-pi/README.md) | 樹莓派筆記（2017–2024） | 94 則：Docker、GPIO、Linux 指令、套件清單 |
 
 ## 各篇筆記的內容
 
@@ -52,6 +53,11 @@
 
 - 2019–2020 年部落格「DR工坊」搬遷過來的三篇：MATLAB 影像物體追蹤、顏色的圖像分割、樹莓派 TensorFlow 物件檢測
 - 是現在 YOLO、人形機器人視覺的源頭
+
+### 樹莓派 — raspberry-pi/
+
+- 2017–2024 年 Google Keep 搬遷過來的 94 則：Docker 安裝、系統設定、Pi 規格、GPIO 與周邊、AI 語音助理、Linux 指令、軟體套件清單
+- 樹莓派是人形機器人視覺與邊緣運算的起點
 
 ### 學習路線圖 — learning-roadmap.md
 
