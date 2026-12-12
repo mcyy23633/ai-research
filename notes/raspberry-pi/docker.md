@@ -58,3 +58,63 @@
 🍓 sudo rm -rf /var/lib/docker
 🍓 sudo rm -rf /var/lib/containerd
 ```
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["移除舊版 Docker"] --> B["更新套件"]
+    B --> C["安裝 Docker"]
+    C --> D["檢查 Docker 服務"]
+    D --> E{"daemon 正常運作"}
+    E -->|否| F["重新啟動 Docker 服務"]
+    F --> D
+    E -->|是| G["確認 Docker 版本"]
+    G --> H["加入 docker 群組"]
+    H --> I["執行 hello-world 測試"]
+    I --> J["設定開機自動啟動"]
+    J --> K["重開機並重新登入"]
+    K --> L{"需要私有 registry"}
+    L -->|是| M["撰寫 daemon 設定檔"]
+    M --> N["測試 docker pull"]
+    L -->|否| O["完成"]
+    N --> O
+    P["移除 Docker"] --> Q["清除容器與映像資料"]
+```
+
+```mermaid
+mindmap
+  root((Docker))
+    安裝
+      移除舊版套件
+      更新套件清單
+      官方安裝指令碼
+    驗證
+      systemctl 狀態
+      docker 版本
+      docker ps
+      hello-world 測試
+    設定
+      daemon 設定檔
+      私有 registry
+      docker pull 測試
+    管理
+      加入 docker 群組
+      開機自動啟動
+      重開機
+    移除
+      apt purge 套件
+      刪除資料目錄
+```
+
+```mermaid
+timeline
+    title Docker 安裝與設定順序
+    section 開發順序
+      階段一 : 移除舊版並更新套件
+      階段二 : 安裝 Docker
+      階段三 : 檢查 daemon 與版本
+      階段四 : 設定 daemon 與私有 registry
+      階段五 : 測試容器與開機自啟
+      階段六 : 需要時移除 Docker
+```
