@@ -305,3 +305,77 @@ raspberrypi-ui-mods raspberrypi-net-mods，使用介面與相關元件的改進�
 pi-package，套件管理，圖形介面，修改自Gnome Package。
 
 python-sense-emu python3-sense-emu python-sense-emu-doc sense-emu-tools，Sense HAT模擬器。
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["確認使用需求"] --> B["依用途分類挑選套件"]
+    B --> C["更新套件清單"]
+    C --> D["安裝套件"]
+    D --> E{"安裝成功"}
+    E -->|否| F["更新升級後重試"]
+    F --> D
+    E -->|是| G{"套件類別"}
+    G -->|開發| H["編譯器與版本控管"]
+    G -->|伺服器| I["SSH 與網頁伺服器"]
+    G -->|影音| J["播放器與影像處理"]
+    G -->|遊戲| K["遊戲與模擬器"]
+    G -->|系統| L["監控與網路工具"]
+    H --> M["開始使用"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
+
+```mermaid
+mindmap
+  root((軟體套件清單))
+    雜項小玩意
+      cowsay
+      fortune
+      cmatrix
+    遊戲
+      minecraft-pi
+      模擬器
+      西洋棋
+    伺服器
+      openssh
+      apache2
+      mysql
+      samba
+    Python
+      python3
+      RPi.GPIO
+      gpiozero
+    開發工具
+      gcc 與 git
+      Java
+      Node-RED
+    工具類
+      壓縮工具
+      終端機多工
+      網路工具
+    影音影像
+      ffmpeg
+      vlc
+      gimp
+    辦公室
+      libreoffice
+    Pi 專屬
+      raspi-config
+      rpi-update
+```
+
+```mermaid
+timeline
+    title 軟體套件整理順序
+    section 整理順序
+      階段一 : 基礎工具與編輯器
+      階段二 : Python 與開發環境
+      階段三 : 伺服器套件
+      階段四 : 影音與影像軟體
+      階段五 : 遊戲與娛樂
+      階段六 : Pi 專屬工具
+```
