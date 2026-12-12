@@ -55,3 +55,58 @@ USB：4個USB2.0接口
 ## resbperry pi5
 
 ## 樹梅派版本比較
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["確認使用需求"] --> B["比較各型號規格"]
+    B --> C{"需要高效能"}
+    C -->|是| D["選擇 Raspberry Pi 4"]
+    C -->|否| E{"需要低功耗微控制器"}
+    E -->|是| F["選擇 RP2040 Pico"]
+    E -->|否| G["選擇 Raspberry Pi 3B+"]
+    D --> H["確認記憶體與介面"]
+    G --> H
+    F --> I["MicroPython 雙核開發"]
+    H --> J{"需要叢集運算"}
+    J -->|是| K["搭配 Cluster HAT"]
+    J -->|否| L["直接使用單板"]
+    I --> L
+    K --> M["完成選型"]
+    L --> M
+```
+
+```mermaid
+mindmap
+  root((硬體規格與版本))
+    Raspberry Pi 4
+      BCM2711 四核處理器
+      1GB 至 8GB 記憶體
+      USB-C 供電
+      雙 micro-HDMI
+    Raspberry Pi 3B+
+      BCM2837B0 四核處理器
+      1GB 記憶體
+      雙頻 Wi-Fi
+      40 針腳 GPIO
+    RP2040 Pico
+      雙核平行運算
+      MicroPython
+      超頻至 270MHz
+    Cluster HAT
+      叢集教學
+    版本比較
+      各型號規格對照
+```
+
+```mermaid
+timeline
+    title 硬體規格研究順序
+    section 研究順序
+      階段一 : 整理 Pi 3B+ 規格
+      階段二 : 整理 Pi 4 規格
+      階段三 : 研究 RP2040 Pico
+      階段四 : 研究 Cluster HAT 叢集
+      階段五 : 各版本比較與選型
+```
