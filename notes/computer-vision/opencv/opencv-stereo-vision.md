@@ -1,0 +1,254 @@
+# OpenCV 雙目視覺：測距、標定、深度圖
+
+## 雙攝影測距（2019-06-05）
+
+https://blog.csdn.net/hunzhangzui9837/article/details/82858935
+
+## 雙目拍照（2020-03-06）
+
+```python
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+import cv2
+import time
+AUTO = True  # 自動拍照，手動s键拍照
+INTERVAL = 2 # 自動拍照間隔
+cv2.namedWindow("left")
+cv2.namedWindow("right")
+cv2.moveWindow("left", 0, 0)
+cv2.moveWindow("right", 640, 0)
+left_camera = cv2.VideoCapture(0)
+#cv2.waitKey(50)
+#left_camera.set(cv2.CV_CAP_PROP_FRAME_WIDTH,320)
+#left_camera.set(cv2.CV_CAP_PROP_FRAME_HEIGHT,240)
+right_camera = cv2.VideoCapture(3)
+#right_camera.set(cv2.CV_CAP_PROP_FRAME_WIDTH,320)
+#right_camera.set(cv2.CV_CAP_PROP_FRAME_HEIGHT,240)
+counter = 0
+utc = time.time()
+pattern = (12, 8) # 棋盤格尺寸
+folder = "./snapshot/" # 拍照文件目錄
+def shot(pos, frame):
+    global counter
+    path = folder + pos + "_" + str(counter) + ".jpg"
+    cv2.imwrite(path, frame)
+    print("snapshot saved into: " + path)
+while True:
+    ret, left_frame = left_camera.read()
+    ret, right_frame = right_camera.read()
+    cv2.imshow("left", left_frame)
+    cv2.imshow("right", right_frame)
+    now = time.time()
+    if AUTO and now - utc >= INTERVAL:
+        shot("left", left_frame)
+        shot("right", right_frame)
+        counter += 1
+        utc = now
+    key = cv2.waitKey(1)
+    if key == ord("q"):
+        break
+    elif key == ord("s"):
+        shot("left", left_frame)
+        shot("right", right_frame)
+        counter += 1
+left_camera.release()
+right_camera.release()
+cv2.destroyWindow("left")
+cv2.destroyWindow("right")
+```
+
+## 同時兩個攝影頭攝取照片（編輯 2022-01-14）
+
+```python
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Oct  4 13:05:50 2018
+@author: DR
+"""
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+import cv2
+import time
+AUTO = True  # 自動拍照，或者手動s键拍照
+INTERVAL = 2 # 自动拍照间隔
+cv2.namedWindow("left")
+cv2.namedWindow("right")
+cv2.moveWindow("left", 0, 0)
+cv2.moveWindow("right", 400, 0)
+left_camera = cv2.VideoCapture(0)
+#cv2.waitKey(50)
+#left_camera.set(cv2.CV_CAP_PROP_FRAME_WIDTH,320)
+#left_camera.set(cv2.CV_CAP_PROP_FRAME_HEIGHT,240)
+right_camera = cv2.VideoCapture(3)
+#right_camera.set(cv2.CV_CAP_PROP_FRAME_WIDTH,320)
+#right_camera.set(cv2.CV_CAP_PROP_FRAME_HEIGHT,240)
+counter = 0
+utc = time.time()
+pattern = (12, 8) # 棋盘格尺寸
+folder = "./snapshot/" # 拍照文件目录
+def shot(pos, frame):
+    global counter
+    path = folder + pos + "_" + str(counter) + ".jpg"
+    cv2.imwrite(path, frame)
+    print("snapshot saved into: " + path)
+while True:
+    ret, left_frame = left_camera.read()
+    ret, right_frame = right_camera.read()
+    cv2.imshow("left", left_frame)
+    cv2.imshow("right", right_frame)
+    now = time.time()
+    if AUTO and now - utc >= INTERVAL:
+        shot("left", left_frame)
+        shot("right", right_frame)
+        counter += 1
+        utc = now
+    key = cv2.waitKey(1)
+    if key == ord("q"):
+        break
+    elif key == ord("s"):
+        shot("left", left_frame)
+        shot("right", right_frame)
+        counter += 1
+left_camera.release()
+right_camera.release()
+cv2.destroyWindow("left")
+cv2.destroyWindow("right")
+```
+
+## 應用標定數據（2018-09-26）
+
+```python
+# filename: camera_configs.py
+import cv2
+import numpy as np
+
+left_camera_matrix = np.array([[824.93564, 0., 251.64723],
+                               [0., 825.93598, 286.58058],
+                               [0., 0., 1.]])
+left_distortion = np.array([[0.23233, -0.99375, 0.00160, 0.00145, 0.00000]])
+
+right_camera_matrix = np.array([[853.66485, 0., 217.00856],
+                                [0., 852.95574, 269.37140],
+                                [0., 0., 1.]])
+right_distortion = np.array([[0.30829, -1.61541, 0.01495, -0.00758, 0.00000]])
+
+om = np.array([0.01911, 0.03125, -0.00960]) # 旋转关系向量
+R = cv2.Rodrigues(om)[0]  # 使用Rodrigues变换将om变换为R
+T = np.array([-70.59612, -2.60704, 18.87635]) # 平移关系向量
+
+size = (640, 480) # 圖像尺寸
+
+# 立體更正
+R1, R2, P1, P2, Q, validPixROI1, validPixROI2 = cv2.stereoRectify(left_camera_matrix, left_distortion,right_camera_matrix, right_distortion, size, R,T)
+# 計算更正map
+left_map1, left_map2 = cv2.initUndistortRectifyMap(left_camera_matrix, left_distortion, R1, P1, size, cv2.CV_16SC2)
+right_map1, right_map2 = cv2.initUndistortRectifyMap(right_camera_matrix, right_distortion, R2, P2, size, cv2.CV_16SC2)
+```
+
+## 轉換深度圖（2018-12-14）
+
+```python
+import numpy as np
+import cv2
+import camera_configs
+
+cv2.namedWindow("left")
+cv2.namedWindow("right")
+cv2.namedWindow("depth")
+cv2.moveWindow("left", 0, 0)
+cv2.moveWindow("right", 600, 0)
+cv2.createTrackbar("num", "depth", 0, 10, lambda x: None)
+cv2.createTrackbar("blockSize", "depth", 5, 255, lambda x: None)
+camera1 = cv2.VideoCapture(0)
+camera2 = cv2.VideoCapture(1)
+
+# 設定按鍵事件，顯示目前距離
+def callbackFunc(e, x, y, f, p):
+    if e == cv2.EVENT_LBUTTONDOWN:
+        print threeD[y][x]
+
+cv2.setMouseCallback("depth", callbackFunc, None)
+
+while True:
+    ret1, frame1 = camera1.read()
+    ret2, frame2 = camera2.read()
+
+    if not ret1 or not ret2:
+        break
+
+    # 根据更正map对图片进行重构
+    img1_rectified = cv2.remap(frame1, camera_configs.left_map1, camera_configs.left_map2, cv2.INTER_LINEAR)
+    img2_rectified = cv2.remap(frame2, camera_configs.right_map1, camera_configs.right_map2, cv2.INTER_LINEAR)
+
+    # 将图片置为灰度图，为StereoBM作准备
+    imgL = cv2.cvtColor(img1_rectified, cv2.COLOR_BGR2GRAY)
+    imgR = cv2.cvtColor(img2_rectified, cv2.COLOR_BGR2GRAY)
+
+    # 两个trackbar用来调节不同的参数查看效果
+    num = cv2.getTrackbarPos("num", "depth")
+    blockSize = cv2.getTrackbarPos("blockSize", "depth")
+    if blockSize % 2 == 0:
+        blockSize += 1
+    if blockSize < 5:
+        blockSize = 5
+
+    # 根据Block Maching方法生成差异图（opencv里也提供了SGBM/Semi-Global Block Matching算法，有兴趣可以试试）
+    stereo = cv2.StereoBM_create(numDisparities=16*num, blockSize=blockSize)
+    disparity = stereo.compute(imgL, imgR)
+
+    disp = cv2.normalize(disparity, disparity, alpha=0, beta=255, norm_type=cv2.NORM_MINMAX, dtype=cv2.CV_8U)
+    # 将图片扩展至3d空间中，其z方向的值则为当前的距离
+    threeD = cv2.reprojectImageTo3D(disparity.astype(np.float32)/16., camera_configs.Q)
+
+    cv2.imshow("left", img1_rectified)
+    cv2.imshow("right", img2_rectified)
+    cv2.imshow("depth", disp)
+
+    key = cv2.waitKey(1)
+    if key == ord("q"):
+        break
+    elif key == ord("s"):
+        cv2.imwrite("./snapshot/BM_left.jpg", imgL)
+        cv2.imwrite("./snapshot/BM_right.jpg", imgR)
+        cv2.imwrite("./snapshot/BM_depth.jpg", disp)
+
+camera1.release()
+camera2.release()
+cv2.destroyAllWindows()
+```
+
+## 獲得相機到物體或者目標的距離（2018-09-20，編輯 2018-11-19）
+
+☐ 用相似三角形計算物體或者目標到相機的距離
+☐ 我們將使用相似三角形來計算 相機到一個已知的物體或者目標的距離。
+☐ 寬度為 W 的目標或者物體。然後我們將這個目標放在距離我們的相機為 D 的位置。我們用相機對物體進行拍照並且測量物體的像素寬度 P 。這樣我們就得出了相機焦距的公式：
+☐ F = (P x D) / W
+☐ 離相機距離 D = 24 英寸的地方放一張標準的 8.5 x 11 英寸的 A4 紙（橫着放；W = 11）並且拍下一張照片。我測量出照片中 A4 紙的像素寬度為 P = 249 像素。
+☐ 因此我的焦距 F 是：
+☐ F = (248px x 24in) / 11in = 543.45
+☐ 相機移動靠近或者離遠物體或者目標時，用相似三角形來計算出物體離相機的距離：
+☐ D’ = (W x F) / P
+☐ 假設我將相機移到距離目標 3 英尺的地方並且拍下上述的 A4 紙。通過自動的圖形處理我可以獲得圖片中 A4 紙的像素距離為 170 像素。將這個代入公式得：
+☐ 約 36 英寸，合 3 英尺。
+☐ D’ = (11in x 543.45) / 170 = 35 英寸
+
+## MATLAB測量（2018-10-04）
+
+（無文字內容；原筆記附一張 MATLAB 相機標定工具的桌面截圖，畫面中有棋盤格影像與偵測結果視窗）
+
+## 雙眼測距離（2018-10-08）
+
+☐ 雙眼測距離
+☐ 輸入兩眼距離
+☐ 把讀出的校正數據輸入openCV
+
+## 攝影機（2018-09-26）
+
+☐ 單一校正
+☐ 安裝meTleb
+☐ 套用攝影
+
+## 課題（2018-09-14）
+
+☐ 兩隻眼睛判斷距離 Python opCV
+☐ 網路找範例
