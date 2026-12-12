@@ -2,6 +2,17 @@
 
 AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現在的樣子。這篇把每一階段寫詳細一點，重點是：當時為什麼紅、後來為什麼卡住、又靠什麼突破。
 
+## 摘要
+
+本篇以六個時期梳理 AI 從 1950 年至今的發展：1. 1950–1956 起點（圖靈測試、達特茅斯會議、感知器）；2. 1960–1980 第一次熱潮與第一次寒冬（ELIZA、SHRDLU、專家系統）；3. 1986–2011 神經網路慢慢回來（反向傳播、CNN、ImageNet、深藍、Watson）；4. 2012–2016 深度學習爆發（AlexNet、GAN、ResNet、AlphaGo）；5. 2017–2022 語言模型時代（Transformer、BERT、GPT-3、ChatGPT）；6. 2023–現在多模態、Agent 與邊緣 AI（GPT-4、LLaMA、RAG、Agent、Thor 邊緣 AI、人形機器人量產）。每段結構相同：故事 → 圖片和描述 → 範例程式碼 → 數學函式 → 學術論文參考；文末一句話總結為：AI 的進化是「算力、資料、演算法」三個條件輪流到位，每到位一次就往前跳一大步。
+
+## 關鍵字
+
+AI 進化史、圖靈測試、感知器、專家系統、反向傳播、卷積神經網路、深度學習、Transformer、大語言模型、RAG、AI Agent、邊緣 AI、VLA、人形機器人
+
+## 背景
+
+本篇為 ai-research 的 AI 發展史筆記，目的在於把 AI 每一階段「當時為什麼紅、後來為什麼卡住、又靠什麼突破」寫清楚，而不只是列出事件與年份。內容涵蓋 1950 年圖靈測試至 2026 年 12 月的人形機器人量產；其中 2025–2026 年新進展的日期與事實以各廠商公告與報導為準（見第六期「學術論文參考」）。本篇另有 60 秒影片版，六個時期各 10 秒，中文旁白，見「影片版」一節。
 
 ## 本篇內容
 
@@ -439,6 +450,21 @@ $$ w_q = \text{round}(w / s) \times s $$
 - GR00T N1: An Open Foundation Model for Generalist Humanoid Robots. arXiv:2503.14734.（NVIDIA，2025，人形機器人基礎模型）
 - VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models. arXiv:2610.21306.（浙江大學，2026，機械手臂 VLA 模型）
 - 2025–2026 年新進展的來源：OpenAI GPT-5（2025-08-07）、Google Gemini 3（2025-11-18）、Anthropic Claude Opus 4（2025-05-22）、Meta Llama 4（2025-04-05）、xAI Grok 4（2025-07-09）、Figure 03 與 Helix 02、1X NEO 預購（2025-10-28）、NVIDIA GR00T 2（2026-11-09）、NVIDIA Alpamayo 2 Edge（2026-11-10 / 機器人版 2026-12-03）、Tesla Optimus Gen 3（2026-12-01）、Epoch AI 人形機器人生產統計（2026-12-02）、中國第 63 號出口管制公告（2026-11-30）、Wandercraft Atalante FDA 核准（2026-04-08）、OpenAI GPT-6.3 Astra（2026-12-11），以上日期與事實以各廠商公告與報導為準。
+- 上段總述句逐條拆列如下（來源與日期皆為正文已提及者，未新增；各條來源皆為各廠商公告與報導）：
+  - OpenAI GPT-5（2025-08-07）
+  - Google Gemini 3（2025-11-18）
+  - Anthropic Claude Opus 4（2025-05-22）
+  - Meta Llama 4（2025-04-05）
+  - xAI Grok 4（2025-07-09）
+  - Figure 03（2025-10-09）與 Helix 02（2026-01-27）
+  - 1X NEO 預購（2025-10-28）
+  - NVIDIA GR00T 2（2026-11-09）
+  - NVIDIA Alpamayo 2 Edge（2026-11-10；機器人導航版 2026-12-03）
+  - Tesla Optimus Gen 3（2026-12-01）
+  - Epoch AI 人形機器人生產統計（2026-12-02）
+  - 中國第 63 號出口管制公告（2026-11-30）
+  - Wandercraft Atalante FDA 核准（2026-04-08）
+  - OpenAI GPT-6.3 Astra（2026-12-11）
 
 ## 一句話總結
 
@@ -543,8 +569,14 @@ timeline
       2023 : GPT-4 與 LLaMA
       2024 : Sora 與 o1 推理模型
       2025 : DeepSeek R1、GR00T N1、GPT-5
+      2025-04-05 : Llama 4
+      2025-05-22 : Claude Opus 4 與 Sonnet 4
+      2025-07-09 : Grok 4
            : Gemini 3、Figure 03、1X NEO 預購
       2026 : Helix 02、Thor T3000、T2000 模組
+      2026-04-08 : Atalante 外骨骼獲 FDA 核准
            : GR00T 2、Alpamayo 2 Edge
+      2026-10-16 : VLA-Delta
+      2026-11-30 : 中國第 63 號出口管制公告
            : Optimus Gen 3、39,020 台人形機器人
 ```
