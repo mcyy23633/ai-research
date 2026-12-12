@@ -12,7 +12,7 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 | 3. 1986–2011 | 神經網路慢慢回來 | 反向傳播、CNN、ImageNet、深藍、Watson |
 | 4. 2012–2016 | 深度學習爆發 | AlexNet、GAN、ResNet、AlphaGo |
 | 5. 2017–2022 | 語言模型時代 | Transformer、BERT、GPT-3、ChatGPT |
-| 6. 2023–現在 | 多模態、Agent 與邊緣 AI | GPT-4、LLaMA、RAG、Agent、Thor 邊緣 AI |
+| 6. 2023–現在 | 多模態、Agent 與邊緣 AI | GPT-4、LLaMA、RAG、Agent、Thor 邊緣 AI、人形機器人量產 |
 
 每一段的結構都一樣：故事 → 圖片和描述 → 範例程式碼 → 數學函式 → 學術論文參考。
 
@@ -354,6 +354,11 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **2023 年**：LLaMA 開源，讓研究者和開發者可以在自己的機器上跑大語言模型，不再只能用閉源 API。
 - **2024 年**：Sora 可以生成影片，o1 系列開始強調「先想再回答」的推理能力，AI 不只是快，還要想得對。
 - **2025 年 1 月**：DeepSeek R1 用相對低的成本達到接近頂級模型的推理能力，讓大家重新思考「一定要越大越好嗎」。
+- **2025 年 4 月 5 日**：Meta 發表 Llama 4（Scout、Maverick），第一代用混合專家（MoE）架構、原生多模態的 Llama，權重開放下載；Scout 號稱 1000 萬 token 上下文。
+- **2025 年 5 月 22 日**：Anthropic 發表 Claude Opus 4 和 Sonnet 4，強調長時間、多步驟的 Agent 任務，Opus 4 在 SWE-bench 拿到 72.5%。
+- **2025 年 7 月 9 日**：xAI 發表 Grok 4，主打推理能力，另外有 Grok 4 Heavy 多智能體版本。
+- **2025 年 8 月 7 日**：OpenAI 發表 GPT-5，統一系統加路由器，依問題難度自動決定要快答還是慢慢想，上下文 40 萬 token。
+- **2025 年 11 月 18 日**：Google 發表 Gemini 3 Pro，發表當天就直接進 Google 搜尋的 AI Mode，主打推理、多模態和 Agent 能力；11 月 24 日 Anthropic 的 Claude Opus 4.5 在 SWE-bench 拿到 80.9%。
 
 ### AI Agent 和 RAG
 
@@ -369,9 +374,27 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 
 - **2025 年 8 月**：NVIDIA Jetson AGX Thor 全面上市，主打在邊緣裝置上跑大型模型，給人形機器人、倉儲物流、工業視覺用。
 - **2026 年 7 月**：NVIDIA 推出 Thor 系列的 T3000、T2000 模組，算力、記憶體和功耗更適合量產的機器人和邊緣裝置。
+- **2026 年 12 月 3 日**：NVIDIA 把 Alpamayo 2 Edge 擴展到機器人導航，約 26 億參數的 VLA 模型看著鏡頭、讀著指令就能規劃路徑，在 Jetson Thor 上即時跑，Unitree G1 是示範平台之一（權重限非商業學術研究）。
 - **模型小型化**：量化、蒸餾、稀疏化等技術，讓原本要在資料中心跑的模型，可以在手機、機器人、工廠設備上跑。
 
 現在的趨勢很清楚：模型不只是變大，還要變小、變快、變便宜，才能真的部署到現實世界。雲端負責最難的推理，邊緣負責即時反應，兩邊配合才是完整的 AI 系統。
+
+### 人形機器人走向量產
+
+2025–2026 年，AI 從螢幕走進身體：人形機器人不再只是展示品，開始有了量產線、訂單和真實工作場景，背後的推手是 VLA 模型——看得懂語言指令、看得到環境、直接輸出動作。
+
+- **2025 年 2 月 20 日**：Figure AI 發表 Helix，端到端的 VLA 模型，讓機器人看示範影片就能學新任務；2026 年 1 月 27 日推出 Helix 02，統一控制全身，連走路、平衡都放進同一個網路。
+- **2025 年 3 月 18 日**：NVIDIA 發表 GR00T N1，全球第一個開源的人形機器人基礎模型，VLA 雙系統架構，22 億參數，權重、程式碼和資料都公開。
+- **2025 年 10 月 9 日**：Figure 03 發表，家用取向的人形機器人，觸覺指尖、手掌鏡頭、無線充電，目標是進家庭做家事。
+- **2025 年 10 月 28 日**：1X 的家用機器人 NEO 開放預購，2 萬美元或每月 499 美元訂閱，是第一台真正賣給一般家庭的人形機器人；1X 宣稱五天內預購就把第一年 1 萬台產能訂滿。
+- **2026 年 4 月 8 日**：法國 Wandercraft 的 Atalante 外骨骼獲美國 FDA 核准用於中風復健，復健機器人從實驗室走進臨床常規。
+- **2026 年 6 月**：Figure 03 在 BMW 美國 Spartanburg 工廠示範零件排序，在真實產線上連續工作；同年 4 月，Figure 的 BotQ 工廠產能從一天一台提升到一小時一台。
+- **2026 年 10 月 16 日**：浙江大學發表 VLA-Delta，20 億參數的機械手臂 VLA 模型，學「東西狀態怎麼變」而不是只學動作，在 LIBERO 測試拿到 98.4% 平均成功率。
+- **2026 年 11 月 9 日**：NVIDIA 在 CoRL 發表 GR00T 2「世界動作模型」，看人類示範影片就能學新任務，50 個沒見過的任務、每個只看一次示範就平均 71% 成功率，五次示範到 95%；輕量版 GR00T 2 Turbo 可以在 Jetson Thor 上跑。
+- **2026 年 11 月 10 日**：NVIDIA 發表 Alpamayo 2 Edge，20 億參數的推理型 VLA 模型，給自駕車用，在 DRIVE Thor 上 160–190 毫秒就能從影像算出軌跡。
+- **2026 年 11 月 30 日**：中國公布第 63 號公告，對高性能有腿機器人、高扭力關節和相關軟體技術實施出口管制，12 月 29 日生效；成品雙足人形機器人大致不在管制範圍內，但關節和軟體技術在內。
+- **2026 年 12 月 1–2 日**：Tesla Optimus Gen 3 在 Humanoids Summit 首次公開展示，37 個關節、新一代 22 自由度靈巧手；10 月起已在 Fremont 量產線上小批量生產，目標 2027 年底對外交付。
+- **2026 年 12 月 2 日**：Epoch AI 統計，四大廠商到 2026 年第三季累計已造出至少 39,020 台人形機器人，是 2025 年底的 3.5 倍；其中 97% 來自中國的智元（AgiBot）和宇樹（Unitree）。各家自報數字的下限，特斯拉的 20 台還是 2024 年 10 月的舊數字。
 
 ### 範例程式碼：簡單的 AI Agent
 
@@ -412,6 +435,9 @@ $$ w_q = \text{round}(w / s) \times s $$
 - Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems*, 33, 9459–9474.（RAG）
 - DeepSeek-AI (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948.
 - NVIDIA (2025). NVIDIA Jetson AGX Thor Developer Kit — 產品說明與技術文件，見 NVIDIA 官網 Jetson 頁面。（邊緣 AI 硬體，非學術論文）
+- GR00T N1: An Open Foundation Model for Generalist Humanoid Robots. arXiv:2503.14734.（NVIDIA，2025，人形機器人基礎模型）
+- VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models. arXiv:2610.21306.（浙江大學，2026，機械手臂 VLA 模型）
+- 2025–2026 年新進展的來源：OpenAI GPT-5（2025-08-07）、Google Gemini 3（2025-11-18）、Anthropic Claude Opus 4（2025-05-22）、Meta Llama 4（2025-04-05）、xAI Grok 4（2025-07-09）、Figure 03 與 Helix 02、1X NEO 預購（2025-10-28）、NVIDIA GR00T 2（2026-11-09）、NVIDIA Alpamayo 2 Edge（2026-11-10 / 機器人版 2026-12-03）、Tesla Optimus Gen 3（2026-12-01）、Epoch AI 人形機器人生產統計（2026-12-02）、中國第 63 號出口管制公告（2026-11-30）、Wandercraft Atalante FDA 核准（2026-04-08），以上日期與事實以各廠商公告與報導為準。
 
 ## 一句話總結
 
@@ -423,6 +449,7 @@ AI 的進化不是一條直線，而是「算力、資料、演算法」三個�
 - 2017 年：Transformer + 大規模預訓練，語言模型突破。
 - 2022 年：ChatGPT 讓 AI 走進大眾生活。
 - 現在：多模態、Agent、邊緣 AI，重點從「會不會」變成「好不好用、能不能部署」。
+- 2025–2026 年：人形機器人開始量產，VLA 模型讓機器人看得懂指令、動得了手；AI 從螢幕走進現實世界，連出口管制都開始管機器人了。
 
 ## 研究流程圖、思維圖、時間表
 
@@ -514,6 +541,9 @@ timeline
     section 2023–現在 多模態與邊緣 AI
       2023 : GPT-4 與 LLaMA
       2024 : Sora 與 o1 推理模型
-      2025 : DeepSeek R1、Jetson AGX Thor 上市
-      2026 : Thor T3000、T2000 模組
+      2025 : DeepSeek R1、GR00T N1、GPT-5
+           : Gemini 3、Figure 03、1X NEO 預購
+      2026 : Helix 02、Thor T3000、T2000 模組
+           : GR00T 2、Alpamayo 2 Edge
+           : Optimus Gen 3、39,020 台人形機器人
 ```
