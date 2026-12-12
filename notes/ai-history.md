@@ -19,6 +19,10 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 
 ## 影片版
 
+
+https://github.com/user-attachments/assets/15c039d8-47cb-41f6-a0e1-6163db2a0948
+
+
 這篇筆記有 60 秒的影片版，六個時期各 10 秒，中文旁白：[觀看 AI 進化史影片](../videos/ai-history-video.mp4)
 
 ## 1. 1950–1956：起點
