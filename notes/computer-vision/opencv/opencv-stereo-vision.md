@@ -252,3 +252,62 @@ cv2.destroyAllWindows()
 
 ☐ 兩隻眼睛判斷距離 Python opCV
 ☐ 網路找範例
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["雙攝影頭同時取像"] --> B["拍攝棋盤格標定照片"]
+    B --> C["相機標定取得內外參數"]
+    C --> D["立體更正 stereoRectify"]
+    D --> E["生成更正 map"]
+    E --> F["remap 重構左右影像"]
+    F --> G["StereoBM 計算視差圖"]
+    G --> H["reprojectImageTo3D 轉深度"]
+    H --> I["點選深度圖顯示距離"]
+    A --> J["單相機相似三角形測距"]
+    J --> K["焦距 F 等於 P 乘 D 除以 W"]
+```
+
+```mermaid
+mindmap
+  root((OpenCV 雙目視覺))
+    雙目拍照
+      左右攝影頭
+      自動或手動拍攝
+      棋盤格 12x8
+    相機標定
+      內參矩陣
+      畸變係數
+      旋轉與平移
+    立體更正
+      stereoRectify
+      initUndistortRectifyMap
+      remap
+    深度圖
+      StereoBM
+      視差圖
+      三維重投影
+    測距
+      相似三角形
+      焦距公式
+      雙眼測距
+```
+
+```mermaid
+timeline
+    title OpenCV 雙目視覺
+    section 2018 年
+      2018-09-14 : 課題：兩隻眼睛判斷距離
+      2018-09-20 : 相似三角形測距
+      2018-09-26 : 標定數據與攝影機
+      2018-10-04 : MATLAB 測量
+      2018-10-08 : 雙眼測距離
+      2018-12-14 : 轉換深度圖
+    section 2019 年
+      2019-06-05 : 雙攝影測距
+    section 2020 年
+      2020-03-06 : 雙目拍照
+    section 2022 年
+      2022-01-14 : 雙攝影頭筆記編輯
+```

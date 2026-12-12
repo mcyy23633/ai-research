@@ -80,3 +80,55 @@ http://atceiling.blogspot.com/2017/02/raspberry-pi-opencv.html
 ```bash
 sudo apt-get install libopencv-dev
 ```
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["安裝研究數據基礎"] --> B["安裝 Anaconda 與環境"]
+    B --> C["安裝 OpenCV"]
+    C --> D["測試攝影機"]
+    D --> E["拍攝黑白方塊圖"]
+    E --> F["USB 攝影頭拍攝與拍照"]
+    F --> G["樹莓派官方攝影頭"]
+    G --> H["TensorFlow 物件檢測"]
+    H --> I["網頁版影像辨識"]
+```
+
+```mermaid
+mindmap
+  root((OpenCV 與樹莓派))
+    安裝
+      OpenCV 函式庫
+      Anaconda 環境
+      libopencv-dev
+    攝影機
+      USB 免驅動鏡頭
+      官方攝影頭 IMX219
+      ffmpeg 錄影
+      fswebcam 拍照
+    研究流程
+      環境設定
+      測試攝影機
+      拍攝黑白方塊圖
+    物件檢測
+      TensorFlow API
+      網頁版影像辨識
+      Teachable Machine
+```
+
+```mermaid
+timeline
+    title OpenCV 與樹莓派
+    section 2018 年
+      2018-06-11 : 樹莓派安裝 OpenCV
+      2018-06-13 : 安裝 OpenCV
+      2018-10-01 : 研究流程
+    section 2019 年
+      2019-06-12 : USB 攝影頭
+    section 2020 年
+      2020-04-05 : TensorFlow 物件檢測教學
+      2020-05-16 : 攝影鏡頭規格
+    section 2024 年
+      2024-05-02 : 網頁版影像辨識
+```

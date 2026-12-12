@@ -79,3 +79,47 @@ rectangle('Position',[stats(area_index).BoundingBox],'LineWidth',2,'LineStyle','
 
 - 臉部定位是第一代人形機器人人臉偵測的傳統方法版，現在用深度學習做同一件事。
 - YCbCr 膚色閾值這種手工特徵，後來都被學出來的特徵取代了，但思路沒變：先把目標從背景分出來。
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["讀取彩色照片"] --> B["RGB 轉 YCbCr"]
+    B --> C["二值化：膚色閾值"]
+    C --> D["形態學處理：侵蝕、膨脹、填補孔洞"]
+    D --> E["regionprops 連通區域提取"]
+    E --> F["最大面積區域即臉部"]
+    F --> G["取中心點，畫紅色虛線框"]
+```
+
+```mermaid
+mindmap
+  root((MATLAB 顏色圖像分割))
+    色彩空間
+      RGB
+      YCbCr
+      亮度與色度分離
+    膚色二值化
+      Y 0-256
+      Cb 100-127
+      Cr 138-170
+    形態學處理
+      侵蝕 3x3
+      膨脹 8x8
+      填補孔洞
+    連通區域
+      regionprops
+      最大面積
+      中心點定位
+    應用
+      臉部定位
+      人形機器人人臉偵測
+```
+
+```mermaid
+timeline
+    title MATLAB 顏色圖像分割
+    section 2019 年
+      2019-05-09 : 部落格原文發表
+      2019-05-09 : RGB 轉 YCbCr 膚色分割範例
+```

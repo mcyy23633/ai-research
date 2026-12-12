@@ -106,3 +106,52 @@ python3 Object_detection_picamera.py --usbcam
 - 這是 2020 年在邊緣裝置上跑物件檢測的紀錄，跟現在的 YOLO、Jetson Thor 路線是同一件事。
 - 當年 SSDLite 在 Pi 3 上只有 1 FPS 以上，現在 Thor 上的即時推理完全是另一個量級。
 - 人形機器人的眼睛要會的東西，就是從這裡開始的。
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["更新 Raspberry Pi"] --> B["安裝 TensorFlow"]
+    B --> C["安裝 OpenCV"]
+    C --> D["編譯安裝 Protobuf"]
+    D --> E["設置目錄與 PYTHONPATH"]
+    E --> F["下載 SSDLite-MobileNet 模型"]
+    F --> G["下載檢測腳本"]
+    G --> H{"使用 USB 攝影機"}
+    H -- 是 --> I["執行腳本加 usbcam 參數"]
+    H -- 否 --> J["執行 Pi Camera 腳本"]
+    I --> K["即時畫面框出物體"]
+    J --> K
+```
+
+```mermaid
+mindmap
+  root((Raspberry Pi TensorFlow 物件檢測))
+    環境準備
+      系統更新
+      TensorFlow
+      OpenCV
+      Protobuf
+    模型
+      SSDLite-MobileNet
+      輕量快速
+      準確度較低
+    檢測執行
+      Pi Camera
+      USB 攝影機
+      即時畫面
+    硬體注意
+      Pi 3 約 1 FPS 以上
+      長時間運作需散熱
+    關連
+      邊緣裝置物件檢測
+      YOLO 與 Jetson Thor
+```
+
+```mermaid
+timeline
+    title Raspberry Pi TensorFlow 物件檢測
+    section 2020 年
+      2020-04-06 : 部落格原文發表
+      2020-04-06 : SSDLite-MobileNet 即時檢測教學
+```

@@ -303,3 +303,66 @@ cv2.waitKey(0)
 ## Canny 視窗（2018-06-20）
 
 ☐ cv.imshow("Canny",dst)  新增一個叫Canny的外掛程式
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["讀取影像"] --> B["轉灰階"]
+    B --> C{"選擇偵測方法"}
+    C --> D["Harris 角點偵測"]
+    C --> E["Haar 人臉與眼睛偵測"]
+    C --> F["Hough 圓環偵測"]
+    C --> G["SimpleBlobDetector"]
+    C --> H["Mean Shift 與 CamShift 追蹤"]
+    D --> I["標記結果並顯示"]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+```
+
+```mermaid
+mindmap
+  root((OpenCV 特徵偵測))
+    角點偵測
+      Harris
+      Sobel 視窗
+    人臉偵測
+      Haar 分類器
+      眼睛偵測
+      Adaboost
+    圓環偵測
+      Hough 梯度法
+      圓心與半徑
+    Blob 偵測
+      顏色過濾
+      面積過濾
+      圓度與凸度
+    追蹤
+      Mean Shift
+      CamShift
+      反投影直方圖
+    影像品質
+      五大模糊
+      Canny 邊緣
+```
+
+```mermaid
+timeline
+    title OpenCV 特徵偵測
+    section 2018 年
+      2018-06-20 : Canny 視窗
+      2018-11-12 : 常見的五大模糊
+    section 2019 年
+      2019-04-25 : 顏色、大小、形狀過濾 blob
+      2019-04-28 : Harris 角點偵測
+      2019-05-02 : 偵測顏色圓形物體
+      2019-05-04 : Mean Shift 與 CamShift
+      2019-05-09 : Haar 人臉偵測
+      2019-06-11 : 侵蝕與膨脹
+    section 2023 年
+      2023-03-17 : Hough 圓環偵測編輯
+    section 2024 年
+      2024-04-01 : 五大模糊編輯
+```
