@@ -48,6 +48,8 @@ ai-research/
 │   └── images/                # 筆記用的圖
 │       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
+├── videos/
+│   └── ai-history-video.mp4   # AI 進化史 60 秒影片（中文旁白）
 ├── experiments/
 │   └── README.md              # 實驗規則：一個實驗一個資料夾
 └── data/
@@ -62,6 +64,7 @@ ai-research/
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
+| [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
 
 ## 進行中
 
