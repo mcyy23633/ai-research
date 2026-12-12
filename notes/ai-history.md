@@ -15,7 +15,6 @@ AI 不是突然出現的，而是經過好幾波熱潮和低谷，才走到現�
 | 6. 2023–現在 | 多模態、Agent 與邊緣 AI | GPT-4、LLaMA、RAG、Agent、Thor 邊緣 AI |
 
 每一段的結構都一樣：故事 → 圖片和描述 → 範例程式碼 → 數學函式 → 學術論文參考。
-第 5、6 段的圖片還沒補，文字、程式碼、數學和論文都已經有了。
 
 ## 影片版
 
@@ -283,6 +282,10 @@ $$ \min_G \max_D V(D, G) = \mathbb{E}_{x}[\log D(x)] + \mathbb{E}_{z}[\log(1 - D
 
 ## 5. 2017–2022：語言模型時代
 
+![2017–2022：語言模型時代](images/05-2017-2022.webp)
+
+*圖 5 說明：夜晚的辦公室，一位研究者對著顯示聊天視窗的螢幕，牆上浮現發著光的 Transformer 注意力網路，字與字之間以線條相連，象徵語言模型靠注意力機制理解整段文字。*
+
 ### Transformer（2017）
 
 2017 年，Google 的論文〈Attention Is All You Need〉提出 Transformer 架構，用自注意力機制（Self-Attention）取代循環結構，讓模型可以一次看完整段文字、平行訓練。
@@ -340,6 +343,10 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - Ouyang, L., et al. (2022). Training Language Models to Follow Instructions with Human Feedback. *Advances in Neural Information Processing Systems*, 35, 27730–27744.（InstructGPT / RLHF）
 
 ## 6. 2023–現在：多模態、Agent 與邊緣 AI
+
+![2023–現在：多模態、Agent 與邊緣 AI](images/06-2023-now.webp)
+
+*圖 6 說明：明亮的機器人實驗室裡，一台白色人形機器人站在工作台邊，周圍浮現多模態輸入、AI Agent 流程和邊緣推論的面板，桌上放著邊緣 AI 運算模組，象徵 AI 從雲端走進現實裝置。*
 
 ### 多模態和推理
 
