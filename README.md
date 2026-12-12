@@ -56,7 +56,7 @@ ai-research/
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
 ├── videos/
 │   ├── ai-history-video.mp4   # AI 進化史 60 秒影片（中文旁白）
-│   └── ai-smart-glasses-2024-03.mp4   # AI 智慧型眼鏡 49 秒展示影片（2024-03）
+│   └── ai-smart-glasses-2024-03.mp4   # 已搬到 ai-smart-glasses 儲存庫
 ├── experiments/
 │   └── README.md              # 實驗規則：一個實驗一個資料夾
 └── data/
@@ -71,9 +71,9 @@ ai-research/
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
-| [ai-smart-glasses.md](notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 開發中（2024-03），影片已上傳 |
+| [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
-| [ai-smart-glasses-2024-03.mp4](videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已上傳 |
+| [ai-smart-glasses-2024-03.mp4](https://github.com/mcyy23633/ai-smart-glasses/blob/main/videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已搬到 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) 儲存庫 |
 
 ## 進行中
 
