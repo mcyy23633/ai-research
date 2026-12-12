@@ -672,3 +672,13 @@ https://colab.research.google.com/drive/1MVmczupG2n_Er7gkOkRuA0pza4xvncgk?usp=sh
 - [ ] screw [skruː] v. 擰緊；扭歪
 - [ ] hypothetical [ˌhaɪpəˈθetɪkl] adj. 假設的；假定的
 - [ ] stupid [ˈstjuːpɪd] adj. 愚蠢的
+
+## 模型比較圖
+
+### （無標題）COCO AP / 推論時間比較圖記事
+
+- 原始標題：（空白）
+- 標籤：LV.3 [YOLOv4]
+- 日期：建立 2021年4月30日
+- 圖片：1 張（COCO AP 與推論時間比較圖：YOLOv3（粉紅星號）、RetinaNet-50（紫色）、RetinaNet-101（橘色）曲線；附方法對照表：SSD321 28.0/61、DSSD321 28.0/85、R-FCN 29.9/85、SSD513 31.2/125、DSSD513 33.2/156、FPN FRCN 36.2/172、RetinaNet-50-500 32.5/73、RetinaNet-101-500 34.4/90、RetinaNet-101-800 37.8/198、YOLOv3-320 28.2/22、YOLOv3-416 31.0/29、YOLOv3-608 33.0/51；圖帶 blog.csdn.net/chengyq116 浮水印）
+- 內容：無標題、無內文，僅有上述 1 張圖片。
