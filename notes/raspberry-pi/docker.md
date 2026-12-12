@@ -43,10 +43,10 @@
 ```
 # 新增 "daemmon.json" 檔案：
 🍓 sudo nano /etc/docker/daemon.json
-{ "insecure-registries" : [ "123.192.211.135:80" ] }
+{ "insecure-registries" : [ "[已遮蔽]" ] }
 # 安裝完畢後，再試試看 docker pull 是否成功
 🍓 docker pull registry.gitlab.com
-🍓 docker pull 123.192.211.135:80/tensorflow_arm:1.0
+🍓 docker pull [已遮蔽]/tensorflow_arm:1.0
 # 錯誤：
 "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?"
 # 使用者：
