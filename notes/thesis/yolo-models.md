@@ -2,6 +2,18 @@
 
 碩士論文的 YOLO 模型架構、評估指標、資料增強腳本筆記。
 
+## 摘要
+
+本筆記收錄碩士論文研究中的 YOLO 模型相關內容：類神經網路架構（卷積層、池化層、Grid Cell、Anchor Box、FPN、Residual Network）、YOLOv3／YOLOv4 模型架構（YOLOv4 為 CSPDarknet53 骨幹、SPP＋PAN 頸部、YOLO HEAD）、評估指標（mAP、IoU）與資料增強腳本，並附 YOLO9000 論文連結與常用術語表。評估結果見「結果」一節。
+
+## 關鍵字
+
+YOLO、YOLOv3、YOLOv4、CSPDarknet53、mAP、IoU、資料增強、船舶偵測
+
+## 背景
+
+本筆記為碩士論文「基於YOLO模型之自動船舶監測系統」（國立高雄科技大學海事資訊科技系，指導教授蒲鈺琪；見 thesis-writing.md）的模型研究部分。研究以 YOLO 物件偵測模型辨識港邊攝影機拍攝的船舶影像，辨識結果再對照 AIS 資料確認船舶資訊（見 thesis-writing.md「實驗結果」一則）。
+
 ## 模型架構
 
 ### 類神經網路架構
@@ -682,6 +694,19 @@ https://colab.research.google.com/drive/1MVmczupG2n_Er7gkOkRuA0pza4xvncgk?usp=sh
 - 日期：建立 2021年4月30日
 - 圖片：1 張（COCO AP 與推論時間比較圖：YOLOv3（粉紅星號）、RetinaNet-50（紫色）、RetinaNet-101（橘色）曲線；附方法對照表：SSD321 28.0/61、DSSD321 28.0/85、R-FCN 29.9/85、SSD513 31.2/125、DSSD513 33.2/156、FPN FRCN 36.2/172、RetinaNet-50-500 32.5/73、RetinaNet-101-500 34.4/90、RetinaNet-101-800 37.8/198、YOLOv3-320 28.2/22、YOLOv3-416 31.0/29、YOLOv3-608 33.0/51；圖帶 blog.csdn.net/chengyq116 浮水印）
 - 內容：無標題、無內文，僅有上述 1 張圖片。
+
+## 結果
+
+評估指標一節的終端機輸出：6 類船舶（ore carrier、container ship、bulk cargo carrier、general cargo ship、fishing boat、passenger ship）的 AP 分別為 53.47%、52.18%、53.63%、49.56%、45.87%、41.86%；conf_thresh = 0.25 時 precision = 0.48、recall = 0.81、F1-score = 0.61，average IoU = 40.78%，mean average precision（mAP@0.50）= 0.494280（49.43%），detections_count = 3339，unique_truth_count = 1249，Total Detection Time: 106 Seconds。
+
+## 小結
+
+本筆記整理 YOLOv3／YOLOv4 的模型架構、評估指標計算方式與資料增強腳本，評估結果為 mAP@0.50 約 49.43%；模型比較圖與術語表附於文末，完整論文本文與實驗結果見 thesis-writing.md。
+
+## 原文出處
+
+- YOLO9000 原文：https://arxiv.org/abs/1612.08242（見「（無標題）YOLO9000 連結筆記」一則）
+- YOLOv4 與 Scaled-YOLOv4 原文見 thesis-writing.md「參考論文文獻」一則（arXiv:2004.10934、arXiv:2011.08036）。
 
 ## 研究流程圖、思維圖、時間表
 

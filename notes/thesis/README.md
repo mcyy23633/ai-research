@@ -12,6 +12,8 @@
 
 樹莓派上的 TensorFlow 物件檢測教學已收錄在電腦視覺筆記：[raspberry-pi-tensorflow-object-detection.md](../computer-vision/raspberry-pi-tensorflow-object-detection.md)，這裡不再重複。
 
+計數基準：共 91 則為 Google Keep 原始則數；索引表所列為各檔案內的筆記標題與日期。
+
 ## 索引
 
 | 標題 | 日期 | 來源標籤 | 檔案 |

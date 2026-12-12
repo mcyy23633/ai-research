@@ -2,6 +2,14 @@
 
 碩士論文的 AIS（船舶自動識別系統）與船隻資料筆記。
 
+## 摘要
+
+本筆記收錄碩士論文研究中的 AIS（船舶自動識別系統）與船隻資料：AIS 的定義與功能、研究背景、AIS 樞紐分析、資料來源、QGIS 地圖分析，以及 AIS 地圖網站、技術文章與解碼器等工具連結。研究以高雄港務局提供的 AIS 資料與高雄科技大學 AIS 接收器的資料交叉比對，結合 QGIS 地圖與港邊攝影機影像，驗證 YOLO 船舶辨識結果。
+
+## 關鍵字
+
+AIS、船舶自動識別系統、QGIS、高雄港、船舶監測、MMSI
+
 ## AIS 是什麼
 
 ### 船舶自動識別系統（AIS）
@@ -209,6 +217,21 @@ http://www.itu.int/ITU-R/go/patents/en
 - 連結：https://www.ofdc.org.tw:8181/web/app/display.xhtml?id=6#CurrentImplementationStatus
 
 除上述連結外無其他文字。
+
+## 結果
+
+「資料來源」一則的表 1 整理 26 筆船舶進出港紀錄（10:07–13:20，含領航船與貨船，附 MMSI、船名）；「AIS樞紐分析」一則以 QGIS 將 AIS 資料繪製地圖，比對船舶路徑與航線，並將船隻出入港時間整理成表。YOLO 辨識結果與 AIS 資料的對照見 thesis-writing.md「實驗結果」一則。
+
+## 小結
+
+本筆記整理 AIS 系統的定義、功能與研究所需的資料來源；AIS 資料經 QGIS 製圖與交叉比對後，可用於確認 YOLO 辨識到的船舶資訊。完整實驗結果與結論見 thesis-writing.md。
+
+## 參考資料
+
+- AIS 地圖網站：https://mpbais.motcmpb.gov.tw/ 、https://www.vesselfinder.com/ 、https://www.marinetraffic.com/zh/ais/home/centerx:-12.0/centery:25.0/zoom:4 、http://www.shipxy.com/
+- AIS 技術文章：https://blog.csdn.net/sunriver2000/article/details/82662090 、http://notebookofnavigation.blogspot.com/2016/03/ais.html 、https://kknews.cc/news/mngnpb9.html 、https://kh.twport.com.tw/chinese/cp.aspx?n=30527070C41167D1 、https://arundaleais.github.io/docs/ais/ais_decoder.html 、https://gpsd.gitlab.io/gpsd/AIVDM.html 、https://www.navcen.uscg.gov/?pageName=AISMessagesA
+- ITU：http://www.itu.int/ITU-R/go/patents/en
+- ARGOS 漁船系統：https://www.ofdc.org.tw:8181/web/app/display.xhtml?id=6#CurrentImplementationStatus
 
 ## 研究流程圖、思維圖、時間表
 
