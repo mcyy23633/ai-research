@@ -682,3 +682,77 @@ https://colab.research.google.com/drive/1MVmczupG2n_Er7gkOkRuA0pza4xvncgk?usp=sh
 - 日期：建立 2021年4月30日
 - 圖片：1 張（COCO AP 與推論時間比較圖：YOLOv3（粉紅星號）、RetinaNet-50（紫色）、RetinaNet-101（橘色）曲線；附方法對照表：SSD321 28.0/61、DSSD321 28.0/85、R-FCN 29.9/85、SSD513 31.2/125、DSSD513 33.2/156、FPN FRCN 36.2/172、RetinaNet-50-500 32.5/73、RetinaNet-101-500 34.4/90、RetinaNet-101-800 37.8/198、YOLOv3-320 28.2/22、YOLOv3-416 31.0/29、YOLOv3-608 33.0/51；圖帶 blog.csdn.net/chengyq116 浮水印）
 - 內容：無標題、無內文，僅有上述 1 張圖片。
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["架設 YOLO 環境"] --> B["拍攝大量船舶照片"]
+    B --> C["影像標註 Labeling"]
+    C --> D["資料增強 Augmentation"]
+    D --> E["製作訓練集"]
+    E --> F["YOLO 深度學習網路訓練"]
+    F --> G["輸出船舶辨識模型"]
+    G --> H["測試船舶影像"]
+    H --> I["計算 mAP 與 IoU"]
+    I --> J["mAP 約 49.43%"]
+```
+
+```mermaid
+mindmap
+  root((YOLO 模型筆記))
+    模型架構
+      卷積神經網路
+      Grid Cell 輸出
+      Anchor Box
+      Loss function
+      FPN
+      Residual Network
+      YOLOv4 架構
+        CSPDarknet53
+        SPP 加 PAN
+        YOLO HEAD
+    YOLOv4 的貢獻與技巧
+      Bag-of-Freebies
+      Bag-of-Specials
+      資料增強
+      注意力機制
+    評估指標
+      mAP
+      IoU
+      Precision
+      Recall
+    資料增強腳本
+      幾何變換
+      色彩調整
+      濾波與邊緣
+    術語表
+      常用術語 70 項
+    模型比較圖
+      COCO AP 與推論時間
+```
+
+```mermaid
+timeline
+    title YOLO 模型筆記時間線
+    section 2021年4月
+        2021-04-18 : 關於 YOLO 網路筆記
+        2021-04-20 : 類神經網路架構筆記
+        2021-04-20 : YOLOv4 貢獻筆記
+        2021-04-30 : YOLOv3 架構筆記
+        2021-04-30 : 常用術語筆記
+        2021-04-30 : COCO 模型比較圖筆記
+    section 2021年5月
+        2021-05-01 : mAP 筆記
+        2021-05-07 : YOLO 流程筆記
+        2021-05-07 : 計算 mAP 筆記
+    section 2021年12月
+        2021-12-08 : YOLOv4 架構三部分筆記
+        2021-12-08 : Bag-of-Freebies 與 Bag-of-Specials 筆記
+        2021-12-08 : 資料增強腳本筆記
+        2021-12-09 : MAP 與 IOU 筆記
+    section 2022年
+        2022-02-12 : k-means bounding box priors 筆記編輯
+    section 2024年
+        2024-01-05 : Colab 連結筆記
+```

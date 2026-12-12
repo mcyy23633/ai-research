@@ -65,3 +65,52 @@ https://www.tensorflow.org/install/source_rpi?hl=zh-cn
 ```
 https://brohrer.mcknote.com/zh-Hant/
 ```
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["選擇平台"] --> B["Windows GPU 環境"]
+    A --> C["樹莓派"]
+    B --> D["安裝 Anaconda"]
+    D --> E["安裝 TensorFlow-GPU"]
+    E --> F["安裝 CUDA 與 cuDNN"]
+    C --> G["編譯 TensorFlow 原始碼"]
+    F --> H["啟動物件偵測 API"]
+    G --> H
+    H --> I["樹莓派相機偵測"]
+    H --> J["USB 相機偵測"]
+```
+
+```mermaid
+mindmap
+  root((TensorFlow 筆記))
+    環境安裝
+      Windows GPU 環境
+        Anaconda
+        TensorFlow-GPU
+        CUDA
+        cuDNN
+      樹莓派編譯原始碼
+    物件偵測 API
+      樹莓派相機偵測
+      USB 相機偵測
+    相關網站
+      TensorFlow 官方教學
+      資料科學與機器學習
+```
+
+```mermaid
+timeline
+    title TensorFlow 筆記時間線
+    section 2018年
+        2018-11-19 : 相關網站筆記建立
+    section 2020年4月
+        2020-04-04 : 樹莓派編譯 TensorFlow 原始碼筆記
+        2020-04-06 : 物件偵測 API 啟動方式筆記
+        2020-04-07 : Windows TensorFlow-GPU 環境筆記
+    section 2020年5月
+        2020-05-22 : 資料科學與機器學習網站筆記
+    section 2024年
+        2024-04-01 : 相關網站筆記編輯
+```
