@@ -80,11 +80,10 @@ ai-research/
 │   │   ├── thesis-writing.md  # 論文本文、架構、研究所歷程
 │   │   └── ai-theory.md       # 本地端模型、AI 模型網站
 │   └── images/                # 筆記用的圖
-│       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
+│       ├── 01-1950s.webp ~ 06-2023-now.webp   # AI 進化史第 1–6 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
 ├── videos/
-│   ├── ai-history-video.mp4   # AI 進化史 60 秒影片（中文旁白）
-│   └── ai-smart-glasses-2024-03.mp4   # 已搬到 ai-smart-glasses 儲存庫
+│   └── ai-history-video.mp4   # AI 進化史 60 秒影片（中文旁白）
 ├── experiments/
 │   └── README.md              # 實驗規則：一個實驗一個資料夾
 └── data/
@@ -95,7 +94,7 @@ ai-research/
 
 | 筆記 | 內容 | 狀態 |
 | --- | --- | --- |
-| [ai-history.md](notes/ai-history.md) | AI 進化史，6 個時期 | 已完成，第 5、6 段的圖片待補 |
+| [ai-history.md](notes/ai-history.md) | AI 進化史，6 個時期 | 已完成，第 5、6 段的圖片已補 |
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
@@ -110,7 +109,7 @@ ai-research/
 
 ## 進行中
 
-- [ ] AI 進化史第 5、6 段的插圖（2017–2022 語言模型時代、2023–現在的多模態／Agent／邊緣 AI）
+- [x] AI 進化史第 5、6 段的插圖（2017–2022 語言模型時代、2023–現在的多模態／Agent／邊緣 AI）
 - [ ] 第一代人形機器人：確認是不是以 InMoov 為基礎、會動到什麼程度，照片待上傳
 - [ ] 第一個實驗候選：YOLO 船隻辨識 baseline
 - [ ] 雙模式外骨骼計畫：五階段做到全身，復健外骨骼加獨立人形 AI 助理

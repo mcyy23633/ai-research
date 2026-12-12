@@ -8,7 +8,7 @@
 | 順序 | 筆記 | 內容 | 狀態 |
 | --- | --- | --- | --- |
 | 1 | [circuit-digital-logic.md](circuit-digital-logic.md) | 電路結構與數位邏輯結構 | 已完成 |
-| 2 | [ai-history.md](ai-history.md) | AI 的進化史 | 已完成，第 5、6 段圖片待補 |
+| 2 | [ai-history.md](ai-history.md) | AI 的進化史 | 已完成 |
 | 3 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
 | 5 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
@@ -35,8 +35,8 @@
 | 2. 1960–1980 | 熱潮與寒冬、專家系統 | 有 | if-then 規則 | 貝氏定理 | 有 |
 | 3. 1986–2011 | 神經網路回來 | 有 | 感知器 | sigmoid、梯度下降 | 有 |
 | 4. 2012–2016 | 深度學習爆發 | 有 | PyTorch CNN | ReLU、softmax、ResNet、GAN | 有 |
-| 5. 2017–2022 | 語言模型時代 | 待補 | 自注意力 | 注意力公式 | 有 |
-| 6. 2023–現在 | 多模態、Agent、邊緣 AI | 待補 | AI Agent | 餘弦相似度、量化 | 有 |
+| 5. 2017–2022 | 語言模型時代 | 有 | 自注意力 | 注意力公式 | 有 |
+| 6. 2023–現在 | 多模態、Agent、邊緣 AI | 有 | AI Agent | 餘弦相似度、量化 | 有 |
 
 ### 第一代人形人工智能 — humanoid-gen1.md
 
@@ -82,7 +82,7 @@
 
 圖片都在 `images/` 裡：
 
-- `01-1950s.webp`、`02-1960-1980.webp`、`03-1986-2011.webp`、`04-2012-2016.webp`：AI 進化史第 1–4 段的插圖
+- `01-1950s.webp`、`02-1960-1980.webp`、`03-1986-2011.webp`、`04-2012-2016.webp`、`05-2017-2022.webp`、`06-2023-now.webp`：AI 進化史第 1–6 段的插圖
 - `circuit-structure.svg`、`logic-gates.svg`、`half-adder.svg`、`full-adder.svg`、`d-flip-flop.svg`：電路圖
 - `gen1-01-workshop.jpg`、`gen1-02-torso.jpg`、`gen1-03-head-electronics.jpg`：第一代人形機器人的照片，待上傳
 
