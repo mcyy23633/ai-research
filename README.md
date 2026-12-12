@@ -71,6 +71,13 @@ ai-research/
 │   │   ├── linux-commands.md  # Linux 指令速查
 │   │   ├── software-packages.md # 軟體套件清單
 │   │   └── resources.md       # 教學連結
+│   ├── thesis/              # 碩士論文筆記 91 則
+│   │   ├── README.md          # 碩士論文筆記索引
+│   │   ├── yolo-models.md     # YOLO 模型、評估指標、資料增強
+│   │   ├── ais-data.md        # AIS 資料、船隻資料
+│   │   ├── tensorflow.md      # TensorFlow 筆記
+│   │   ├── thesis-writing.md  # 論文本文、架構、研究所歷程
+│   │   └── ai-theory.md       # 本地端模型、AI 模型網站
 │   └── images/                # 筆記用的圖
 │       ├── 01-1950s.webp ~ 04-2012-2016.webp   # AI 進化史第 1–4 段的插圖
 │       └── *.svg               # 電路圖（向量圖，文字和符號不會糊）
@@ -95,6 +102,7 @@ ai-research/
 | [computer-vision/README.md](notes/computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | MATLAB 追蹤、分割、樹莓派 TensorFlow 物件檢測 |
 | [computer-vision/opencv/README.md](notes/computer-vision/opencv/README.md) | OpenCV 筆記 55 則（2018–2024） | 讀寫影像、特徵偵測、雙目測距、機器學習、樹莓派 |
 | [raspberry-pi/README.md](notes/raspberry-pi/README.md) | 樹莓派筆記 94 則（2017–2024） | Docker、GPIO、Linux 指令、套件清單 |
+| [thesis/README.md](notes/thesis/README.md) | 碩士論文筆記 91 則（2016–2024） | YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
 | [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
 | [ai-smart-glasses-2024-03.mp4](https://github.com/mcyy23633/ai-smart-glasses/blob/main/videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已搬到 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) 儲存庫 |
 
