@@ -6,6 +6,18 @@
 在 Raspberry Pi 上裝 TensorFlow 物件檢測 API，用 SSDLite-MobileNet 模型跑即時物件檢測。
 當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。
 
+## 摘要
+
+本筆記記錄 2020-04-06 發表於部落格「DR工坊」的 Raspberry Pi 4 TensorFlow 物件檢測 API 安裝教學：在 Raspberry Pi 上安裝 TensorFlow 與 OpenCV、編譯 Protobuf、設置 PYTHONPATH，下載 SSDLite-MobileNet 模型跑即時物件檢測；當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。
+
+## 關鍵字
+
+Raspberry Pi、TensorFlow、物件檢測 API、SSDLite-MobileNet、OpenCV、Protobuf、邊緣裝置
+
+## 背景
+
+本筆記為部落格「DR工坊」2020-04-06 的文章搬遷（見文首原文連結），原文主要翻譯自 EdjeElectronics 的教學，步驟和圖片出處以該專案為準。這是 2020 年在邊緣裝置上跑物件檢測的紀錄，跟現在的 YOLO、Jetson Thor 路線是同一件事（見「跟現在的關係」一節）。
+
 ## 1. 更新 Raspberry Pi
 
 ```bash
@@ -106,6 +118,21 @@ python3 Object_detection_picamera.py --usbcam
 - 這是 2020 年在邊緣裝置上跑物件檢測的紀錄，跟現在的 YOLO、Jetson Thor 路線是同一件事。
 - 當年 SSDLite 在 Pi 3 上只有 1 FPS 以上，現在 Thor 上的即時推理完全是另一個量級。
 - 人形機器人的眼睛要會的東西，就是從這裡開始的。
+
+## 結果
+
+按教學步驟可在 Raspberry Pi 上跑起 SSDLite-MobileNet 即時物件檢測：檢測腳本初始化最多約 30 秒，之後開一個視窗顯示相機即時畫面，畫面裡的物體會被框起來；當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。注意：長時間跑（超過 5 分鐘）一定要在 Pi 的主 CPU 上裝散熱器，不然過熱會關機。
+
+## 小結
+
+本筆記記錄從系統更新、TensorFlow 與 OpenCV 安裝、Protobuf 編譯、PYTHONPATH 設置到模型與檢測腳本下載的完整流程，步驟見第 1–6 節；當年 SSDLite 在 Pi 3 上只有 1 FPS 以上，現在 Thor 上的即時推理完全是另一個量級（見「跟現在的關係」）。
+
+## 參考資料
+
+- 部落格原文：對象檢測API安裝教學（2020-04-06），https://mcyy23633.blogspot.com/2020/04/raspberry-pi-4pythonopencvtensorflowapi.html
+- EdjeElectronics：TensorFlow-Object-Detection-on-the-Raspberry-Pi，https://github.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi
+- SSDLite-MobileNet 模型：http://download.tensorflow.org/models/object_detection/ssdlite_mobilenet_v2_coco_2018_05_09.tar.gz
+- 檢測腳本：https://raw.githubusercontent.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi/master/Object_detection_picamera.py
 
 ## 研究流程圖、思維圖、時間表
 

@@ -1,5 +1,17 @@
 # OpenCV 機器學習：SVM 手寫辨識、人臉辨識、CNN
 
+## 摘要
+
+本筆記收錄 2018–2020 年的 5 則 OpenCV 機器學習筆記（Google Keep 搬遷，標籤 LV.2 [OpenCV]）：以 SVM 實作手寫數字辨識（`digits.png`、deskew 矯正、HOG 特徵、線性核 C=2.67、gamma=5.383）、Eigenface／Fisherface 人臉辨識，以及卷積神經網絡（CNN）的概念說明。
+
+## 關鍵字
+
+SVM、手寫辨識、HOG、deskew、Eigenface、Fisherface、CNN、digits.png
+
+## 背景
+
+本筆記為 Google Keep 搬遷的 OpenCV 機器學習筆記（2018–2020，標籤 LV.2 [OpenCV]）。在影像處理與特徵擷取之後，機器學習把影像特徵交給分類器做辨識：SVM 以 HOG 特徵辨識手寫數字，CNN 則讓演算法自己擷取影像特徵進行模型訓練（見 opencv-basics.md「影像處理領域的三個層次」一則與本檔「卷積神經網絡」一則）。
+
 ## SVM 手寫辨識（註解版，2019-05-09）
 
 ```python
@@ -256,6 +268,19 @@ https://cs231n.github.io/convolutional-networks/
 卷積神經網絡與上一章中的普通神經網絡非常相似：它們由具有可學習的權重和偏見的神經元組成。每個神經元接收一些輸入，執行點積，並可選地跟隨其非線性。整個網絡仍然表示一個可區分的分數函數：從一端的原始圖像像素到另一端的類別分數。而且它們在最後一層（完全連接的）上仍然具有損失功能（例如SVM / Softmax），並且我們為學習常規神經網絡而開發的所有技巧/竅門仍然適用。
 
 那有什麼變化呢？ConvNet架構明確假設輸入是圖像，這使我們可以將某些屬性編碼到架構中。這些使轉發功能更有效地實現，並大大減少了網絡中的參數數量。
+
+## 結果
+
+SVM 手寫辨識程式印出測試集的辨識準確率（正確數除以測試總數），並對 0 到 9 的單張手寫數字圖片逐張預測、標出預測結果（預測正確為綠字、錯誤為紅字）；筆記未記錄實際跑出的準確率數值。
+
+## 小結
+
+本筆記整理 SVM 手寫辨識的完整流程（deskew、HOG、SVM 訓練與預測、準確率計算）與 Eigenface／Fisherface、CNN 的概念，程式碼見各則原文；物件偵測的深度學習方法見 thesis 組的 yolo-models.md。
+
+## 參考資料
+
+- 機器學習(2)--使用OPENCV SVM實作手寫辨識：http://arbu00.blogspot.com/2016/11/2-opencv-svm.html
+- 卷積神經網絡（cs231n）：https://cs231n.github.io/convolutional-networks/
 
 ## 研究流程圖、思維圖、時間表
 

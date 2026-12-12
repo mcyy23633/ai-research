@@ -1,5 +1,17 @@
 # OpenCV 基礎：讀寫影像、視窗、像素操作
 
+## 摘要
+
+本筆記收錄 2018–2024 年的 19 則 OpenCV 基礎學習筆記（Google Keep 搬遷，標籤 LV.2 [OpenCV]）：影像處理的三個層次（影像處理／電腦視覺／AI 深度學習）、OpenCV 介紹，以及讀寫影像與影片、視窗操作、像素存取與修改、影像加法、影像轉向、攝影機驅動的程式碼與說明。
+
+## 關鍵字
+
+OpenCV、影像處理、電腦視覺、CNN、像素操作、VideoCapture、影像加法、影像轉向
+
+## 背景
+
+本筆記為 Google Keep 搬遷的 OpenCV 基礎筆記（2018–2024，標籤 LV.2 [OpenCV]）。OpenCV（Open Source Computer Vision Library）是由英特爾公司發起並參與開發的跨平台電腦視覺庫，以 BSD 授權條款授權發行，可用於開發即時的圖像處理、電腦視覺以及圖型識別程式（見「OpenCV」一則）。影像處理是後續特徵偵測與深度學習影像辨識的基礎（見「影像處理領域的三個層次」一則）。
+
 ## 影像處理領域的三個層次（2020-05-15，編輯 2024-03-07）
 
 ### 影像處理 / 影像預處理
@@ -178,20 +190,20 @@ cv2.imwrite('output.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 90])
 cv2.imwrite('output.png', img, [cv2.IMWRITE_PNG_COMPRESSION, 5])
 ```
 
-### # 寫入不同圖檔格式
+### 寫入不同圖檔格式
 
 ```python
 cv2.imwrite('output.png', img)
 cv2.imwrite('output.tiff', img)
 ```
 
-### # 寫入圖檔
+### 寫入圖檔
 
 ```python
 cv2.imwrite('output.jpg', img)
 ```
 
-### # 讓視窗可以自由縮放大小
+### 讓視窗可以自由縮放大小
 
 ```python
 cv2.namedWindow('My Image', cv2.WINDOW_NORMAL)
@@ -201,20 +213,20 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-### # 關閉 'My Image' 視窗
+### 關閉 'My Image' 視窗
 
 ```python
 cv2.destroyWindow('My Image')
 ```
 
-### # 按下任意鍵則關閉所有視窗
+### 按下任意鍵則關閉所有視窗
 
 ```python
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-### # 顯示圖片
+### 顯示圖片
 
 ```python
 cv2.imshow('My Image', img)
@@ -274,6 +286,20 @@ cv2.destroyAllWindows()
 ## 我的語法筆記（2018-06-20）
 
 ☐ 輸入import
+
+## 結果
+
+筆記示範的基礎操作包括：讀寫影像與影片、視窗建立與關閉、像素存取與修改、影像加法（`cv2.add`／`cv2.addWeighted`）、影像轉向、攝影機驅動與影片儲存；筆記未記錄量化的執行結果或效能數據。
+
+## 小結
+
+本筆記整理 OpenCV 讀寫影像、視窗、像素操作與攝影機驅動的基礎用法，程式碼見各則原文；進階的特徵偵測、雙目測距與機器學習見同目錄的 opencv-features.md、opencv-stereo-vision.md、opencv-machine-learning.md。
+
+## 參考資料
+
+- OpenCV（維基百科）：https://zh.wikipedia.org/wiki/OpenCV
+- 影像處理技術——影像處理的目的是什麼？：https://www.ezonline.com.tw/blog/archives/2021/05/11/影像處理技術-影像處理的目的是什麼/
+- 影像轉向（YouTube）：https://www.youtube.com/watch?v=At-Fb3QI1RY
 
 ## 研究流程圖、思維圖、時間表
 

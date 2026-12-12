@@ -1,5 +1,17 @@
 # OpenCV 特徵偵測：角點、人臉、圓環、追蹤、blob
 
+## 摘要
+
+本筆記收錄 2018–2024 年的 9 則 OpenCV 特徵偵測學習筆記（Google Keep 搬遷，標籤 LV.2 [OpenCV]）：Harris 角點偵測、Haar 人臉與眼睛偵測、Hough 圓環偵測、meanShift／CamShift 追蹤、SimpleBlobDetector、侵蝕與膨脹、Canny 邊緣與常見的五大模糊。
+
+## 關鍵字
+
+Harris 角點、Haar 分類器、Hough 圓環、Mean Shift、CamShift、SimpleBlobDetector、Canny、侵蝕、膨脹
+
+## 背景
+
+本筆記為 Google Keep 搬遷的 OpenCV 特徵偵測筆記（2018–2024，標籤 LV.2 [OpenCV]）。特徵偵測屬於影像處理的中階層次：在有效的影像來源基礎上擷取邊緣、圓形、角點等特徵關鍵，再交由分類器判斷（見 opencv-basics.md「影像處理領域的三個層次」一則）。
+
 ## 侵蝕與膨脹（2019-06-11）
 
 https://blog.csdn.net/wangxuwen2/article/details/51895264
@@ -303,6 +315,20 @@ cv2.waitKey(0)
 ## Canny 視窗（2018-06-20）
 
 ☐ cv.imshow("Canny",dst)  新增一個叫Canny的外掛程式
+
+## 結果
+
+各方法程式的顯示結果記錄於各則原文：Harris 角點以紅色標記、Haar 人臉以藍框、眼睛以綠框標出、Hough 圓環畫綠色外圈與紅色圓心、SimpleBlobDetector 以紅色圓圈標出 blob。筆記未記錄量化的偵測準確率。
+
+## 小結
+
+本筆記整理 Harris 角點、Haar 人臉、Hough 圓環、Mean Shift／CamShift 追蹤與 blob 偵測等傳統特徵方法的程式碼與參數說明，完整程式碼見各則原文；雙目測距與機器學習見同目錄的 opencv-stereo-vision.md、opencv-machine-learning.md。
+
+## 參考資料
+
+- 侵蝕與膨脹（CSDN）：https://blog.csdn.net/wangxuwen2/article/details/51895264
+- Blob Detection Using OpenCV (Python, C++)（LearnOpenCV）：https://www.learnopencv.com/blob-detection-using-opencv-python-c/（見「偵測顏色圓形物體」與「使用顏色、大小、形狀來過濾候選blob」兩則）
+- Hough 圓環一則引用的 Yuen 等人方法，見該則程式註解（[Yuen90]）
 
 ## 研究流程圖、思維圖、時間表
 

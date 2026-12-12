@@ -2,6 +2,10 @@
 
 這裡是 2018–2024 年的電腦視覺研究筆記：部落格「DR工坊」的文章，加上 Google Keep 的 OpenCV 筆記。是現在 YOLO、人形機器人視覺的源頭。
 
+## 摘要
+
+本目錄收錄 2018–2024 年的電腦視覺研究筆記：部落格「DR工坊」的 MATLAB 與 Raspberry Pi 文章三篇，以及 Google Keep 搬遷的 OpenCV 筆記 55 則（索引見 opencv/README.md），是現在 YOLO 與人形機器人視覺的源頭。
+
 ## 部落格文章（2019–2020）
 
 原始部落格：[DR工坊](https://mcyy23633.blogspot.com/)

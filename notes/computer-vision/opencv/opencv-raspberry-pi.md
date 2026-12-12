@@ -1,5 +1,17 @@
 # OpenCV 與樹莓派：安裝、相機、USB 攝影機
 
+## 摘要
+
+本筆記收錄 2018–2024 年的 9 則 OpenCV 與樹莓派筆記（Google Keep 搬遷，標籤 LV.2 [OpenCV]）：樹莓派安裝 OpenCV、研究流程、USB 攝影頭錄影與拍照、免驅動 USB 攝影鏡頭與官方攝影頭（Sony IMX219）規格、TensorFlow 物件檢測教學，以及 Teachable Machine 網頁版影像辨識。
+
+## 關鍵字
+
+Raspberry Pi、OpenCV、相機模組、IMX219、USB 攝影機、Teachable Machine、TensorFlow、邊緣裝置
+
+## 背景
+
+本筆記為 Google Keep 搬遷的 OpenCV 與樹莓派筆記（2018–2024，標籤 LV.2 [OpenCV]）。樹莓派是邊緣視覺的實作平台：裝上 OpenCV 與攝影機，就能在裝置端做影像擷取與物件檢測；同一主題的完整安裝教學見 computer-vision/raspberry-pi-tensorflow-object-detection.md。
+
 ## 網頁版影像辨識（2024-05-02）
 
 https://teachablemachine.withgoogle.com/train/image
@@ -80,6 +92,22 @@ http://atceiling.blogspot.com/2017/02/raspberry-pi-opencv.html
 ```bash
 sudo apt-get install libopencv-dev
 ```
+
+## 結果
+
+筆記記錄的具體做法與規格：USB 攝影頭以 ffmpeg（`avconv`）錄影、以 `fswebcam` 拍照；免驅動 USB 鏡頭解析度 640×480；官方攝影頭為 800 萬像素 Sony IMX219，靜態圖片解析度 3280×2464，最大圖像傳輸速率 1080p30。筆記未記錄實測的安裝耗時或檢測速度數據。
+
+## 小結
+
+本筆記整理樹莓派上安裝 OpenCV、接攝影機、錄影拍照與跑物件檢測的流程與硬體規格，連結與指令見各則原文；樹莓派上的 TensorFlow 物件檢測完整教學見 computer-vision/raspberry-pi-tensorflow-object-detection.md。
+
+## 參考資料
+
+- Teachable Machine（影像模型訓練）：https://teachablemachine.withgoogle.com/train/image
+- Teachable Machine 模型：https://teachablemachine.withgoogle.com/models/zKASRpxIj/
+- EdjeElectronics：TensorFlow-Object-Detection-on-the-Raspberry-Pi，https://github.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi
+- 在 Raspberry Pi 上安裝 OpenCV 4（PyImageSearch）：https://www.pyimagesearch.com/2019/09/16/install-opencv-4-on-raspberry-pi-4-and-raspbian-buster/?fbclid=IwAR1FoBMdDCKHYIrQfEM37dlycL8Ek-iNyZHkCKPRxFaJ3ETwo5wOwqWqvg
+- 樹莓派安裝 OpenCV（atceiling）：http://atceiling.blogspot.com/2017/02/raspberry-pi-opencv.html
 
 ## 研究流程圖、思維圖、時間表
 

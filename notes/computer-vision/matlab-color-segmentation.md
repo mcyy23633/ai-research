@@ -7,6 +7,18 @@
 用膚色的 Cb、Cr 範圍做二值化，再用形態學處理清掉雜訊，
 最後用連通區域找出最大的那一塊，就是臉，畫上紅色虛線框。
 
+## 摘要
+
+本筆記記錄 2019-05-09 發表於部落格「DR工坊」的 MATLAB 顏色圖像分割範例：把彩色照片轉到 YCbCr 色彩空間，以膚色閾值（Y 0–256、Cb 100–127、Cr 138–170）做二值化，經 3×3 侵蝕、8×8 膨脹與填補孔洞的形態學處理，再以 `regionprops` 找出最大連通區域定位臉部，畫上紅色虛線框。
+
+## 關鍵字
+
+MATLAB、YCbCr、膚色分割、二值化、形態學處理、連通區域、regionprops、臉部定位
+
+## 背景
+
+本筆記為部落格「DR工坊」2019-05-09 的文章搬遷（見文首原文連結），內容為 Luo 原文。臉部定位是第一代人形機器人人臉偵測的傳統方法版（見「跟現在的關係」一節），以手工設定的膚色閾值特徵把目標從背景分出來。
+
 ![分割結果](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9Kfih1oclc824PzlGuQdxpGrsQBinRT2ytk4UtlNl5QQY0OBl6tQXW7YDRtrTKv7smL9NP7PPhq0jAz-zc63c2DMrgMroWsSwnCgH1MD2DAX4M-X255hMOOKy1-xlaDYKzYPU5MKVTLA/s1600/unnamed.png)
 
 *上圖：分割過程的四格結果。原圖：*
@@ -79,6 +91,18 @@ rectangle('Position',[stats(area_index).BoundingBox],'LineWidth',2,'LineStyle','
 
 - 臉部定位是第一代人形機器人人臉偵測的傳統方法版，現在用深度學習做同一件事。
 - YCbCr 膚色閾值這種手工特徵，後來都被學出來的特徵取代了，但思路沒變：先把目標從背景分出來。
+
+## 結果
+
+程式輸出四格分割過程圖（原圖、RGB 轉 YCbCr、二值化、形態處理）與一張處理結果圖：最大連通區域的中心點即臉部位置，原圖上以紅色虛線框標出該區域的 BoundingBox。
+
+## 小結
+
+本筆記以 YCbCr 膚色閾值、形態學處理與連通區域提取完成臉部區域分割，完整程式碼見「完整程式碼」一節；手工特徵的思路後來由深度學習學出來的特徵取代（見「跟現在的關係」）。
+
+## 參考資料
+
+- 部落格原文：（2019-05-09），https://mcyy23633.blogspot.com/2019/05/matlab.html
 
 ## 研究流程圖、思維圖、時間表
 
