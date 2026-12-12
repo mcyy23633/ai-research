@@ -359,6 +359,7 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **2025 年 7 月 9 日**：xAI 發表 Grok 4，主打推理能力，另外有 Grok 4 Heavy 多智能體版本。
 - **2025 年 8 月 7 日**：OpenAI 發表 GPT-5，統一系統加路由器，依問題難度自動決定要快答還是慢慢想，上下文 40 萬 token。
 - **2025 年 11 月 18 日**：Google 發表 Gemini 3 Pro，發表當天就直接進 Google 搜尋的 AI Mode，主打推理、多模態和 Agent 能力；11 月 24 日 Anthropic 的 Claude Opus 4.5 在 SWE-bench 拿到 80.9%。
+- **2026 年 12 月 11 日**：OpenAI 發表 GPT-6.3 Astra，新一代旗艦模型，新增「持續模式」（Persistent mode），可在單一任務上連續工作數小時甚至超過一天，並能直接理解聲音和影片；同日 GPT-5、o3 系列退役，價格與 GPT-6.2 Astra 相同。
 
 ### AI Agent 和 RAG
 
@@ -437,7 +438,7 @@ $$ w_q = \text{round}(w / s) \times s $$
 - NVIDIA (2025). NVIDIA Jetson AGX Thor Developer Kit — 產品說明與技術文件，見 NVIDIA 官網 Jetson 頁面。（邊緣 AI 硬體，非學術論文）
 - GR00T N1: An Open Foundation Model for Generalist Humanoid Robots. arXiv:2503.14734.（NVIDIA，2025，人形機器人基礎模型）
 - VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models. arXiv:2610.21306.（浙江大學，2026，機械手臂 VLA 模型）
-- 2025–2026 年新進展的來源：OpenAI GPT-5（2025-08-07）、Google Gemini 3（2025-11-18）、Anthropic Claude Opus 4（2025-05-22）、Meta Llama 4（2025-04-05）、xAI Grok 4（2025-07-09）、Figure 03 與 Helix 02、1X NEO 預購（2025-10-28）、NVIDIA GR00T 2（2026-11-09）、NVIDIA Alpamayo 2 Edge（2026-11-10 / 機器人版 2026-12-03）、Tesla Optimus Gen 3（2026-12-01）、Epoch AI 人形機器人生產統計（2026-12-02）、中國第 63 號出口管制公告（2026-11-30）、Wandercraft Atalante FDA 核准（2026-04-08），以上日期與事實以各廠商公告與報導為準。
+- 2025–2026 年新進展的來源：OpenAI GPT-5（2025-08-07）、Google Gemini 3（2025-11-18）、Anthropic Claude Opus 4（2025-05-22）、Meta Llama 4（2025-04-05）、xAI Grok 4（2025-07-09）、Figure 03 與 Helix 02、1X NEO 預購（2025-10-28）、NVIDIA GR00T 2（2026-11-09）、NVIDIA Alpamayo 2 Edge（2026-11-10 / 機器人版 2026-12-03）、Tesla Optimus Gen 3（2026-12-01）、Epoch AI 人形機器人生產統計（2026-12-02）、中國第 63 號出口管制公告（2026-11-30）、Wandercraft Atalante FDA 核准（2026-04-08）、OpenAI GPT-6.3 Astra（2026-12-11），以上日期與事實以各廠商公告與報導為準。
 
 ## 一句話總結
 
