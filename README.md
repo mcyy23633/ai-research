@@ -55,6 +55,7 @@ ai-research/
 │   ├── circuit-digital-logic.md  # 電路與數位邏輯：圖、真值表、公式
 │   ├── learning-roadmap.md    # 學習路線圖：下一階段的計畫
 │   ├── humanoid-gen1.md       # 第一代人形人工智能半成品的建造紀錄
+│   ├── exoskeleton-dual-mode.md  # 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理
 │   ├── computer-vision/       # 電腦視覺：MATLAB、樹莓派 TensorFlow、OpenCV 筆記
 │   │   ├── README.md          # 電腦視覺筆記索引
 │   │   ├── matlab-*.md        # MATLAB 追蹤、分割
@@ -98,6 +99,7 @@ ai-research/
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
+| [exoskeleton-dual-mode.md](notes/exoskeleton-dual-mode.md) | 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理 | 計畫階段 |
 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | [computer-vision/README.md](notes/computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | MATLAB 追蹤、分割、樹莓派 TensorFlow 物件檢測 |
 | [computer-vision/opencv/README.md](notes/computer-vision/opencv/README.md) | OpenCV 筆記 55 則（2018–2024） | 讀寫影像、特徵偵測、雙目測距、機器學習、樹莓派 |
@@ -111,6 +113,7 @@ ai-research/
 - [ ] AI 進化史第 5、6 段的插圖（2017–2022 語言模型時代、2023–現在的多模態／Agent／邊緣 AI）
 - [ ] 第一代人形機器人：確認是不是以 InMoov 為基礎、會動到什麼程度，照片待上傳
 - [ ] 第一個實驗候選：YOLO 船隻辨識 baseline
+- [ ] 雙模式外骨骼計畫：五階段做到全身，復健外骨骼加獨立人形 AI 助理
 
 ## 寫筆記的規則
 
