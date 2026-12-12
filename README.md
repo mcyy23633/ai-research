@@ -1,16 +1,38 @@
 # ai-research
 
-研究 AI 的筆記和實驗。這個儲存庫從最底層的電路開始，
-一路寫到 AI 的歷史、數學、論文和實驗，目標是把每個概念都留下來，
-以後回來看還能接得上。
+> 從電晶體到人形 AI 的研究筆記與實驗。
 
-## 從哪裡開始讀
+![內容](https://img.shields.io/badge/內容-AI%20研究筆記-blue)
+![語言](https://img.shields.io/badge/語言-繁體中文-green)
+![狀態](https://img.shields.io/badge/狀態-持續更新中-orange)
 
-建議照這個順序讀，剛好是從硬體到 AI 的順序：
+## 這是什麼
+
+這是我研究 AI 的筆記和實驗，目標是從最底層一路做到人形人工智能：
+
+- **底層**：電路結構、數位邏輯，從電晶體、邏輯閘到加法器、正反器。
+- **歷史**：AI 從 1950 年圖靈測試到現在的進化史，每個時期都有故事、程式碼、數學和論文。
+- **動手做**：第一代人形人工智能半成品的建造紀錄，以及未來的實驗。
+
+長遠目標是開發世界上最強的人形人工智能，能像人一樣行動、理解和做事。
+
+## 精選內容
+
+| 內容 | 一句話介紹 |
+| --- | --- |
+| [AI 的進化史](notes/ai-history.md) | 6 個時期：從圖靈測試、專家系統、類神經網路、深度學習、Transformer 到現在的多模態、Agent、邊緣 AI，每段都有範例程式碼、數學公式和論文出處 |
+| [電路結構與數位邏輯結構](notes/circuit-digital-logic.md) | 馮紐曼架構、邏輯閘、半加器、全加器、D 型正反器，5 張自己畫的 SVG 電路圖加真值表 |
+| [第一代人形人工智能](notes/humanoid-gen1.md) | 自己做的 3D 列印上半身人形機器人半成品：牛仔帽、胸前平板、人臉偵測已經在跑 |
+| [學習路線圖](notes/learning-roadmap.md) | 接下來的方向：YOLO 船隻辨識、Thor 邊緣部署、語言模型與 Agent |
+
+## 閱讀順序
+
+第一次進來，建議照這個順序讀，剛好是從硬體到 AI 的順序：
 
 1. [電路結構與數位邏輯結構](notes/circuit-digital-logic.md) — 電晶體、邏輯閘、加法器、正反器
 2. [AI 的進化史](notes/ai-history.md) — 從 1950 年圖靈測試到現在的多模態、Agent、邊緣 AI
-3. [學習路線圖](notes/learning-roadmap.md) — 接下來可以往哪裡走，例如 YOLO 船隻辨識、Thor 邊緣部署
+3. [第一代人形人工智能](notes/humanoid-gen1.md) — 動手做的半成品長什麼樣子、已經會什麼
+4. [學習路線圖](notes/learning-roadmap.md) — 接下來可以往哪裡走
 
 ## 結構
 
@@ -40,6 +62,12 @@ ai-research/
 | [circuit-digital-logic.md](notes/circuit-digital-logic.md) | 電路、邏輯閘、加法器、正反器 | 已完成，5 張圖都有 |
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
+
+## 進行中
+
+- [ ] AI 進化史第 5、6 段的插圖（2017–2022 語言模型時代、2023–現在的多模態／Agent／邊緣 AI）
+- [ ] 第一代人形機器人：確認是不是以 InMoov 為基礎、會動到什麼程度，照片待上傳
+- [ ] 第一個實驗候選：YOLO 船隻辨識 baseline
 
 ## 寫筆記的規則
 
