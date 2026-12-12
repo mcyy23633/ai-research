@@ -14,6 +14,7 @@
 | 5 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
 | 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
 | 7 | [raspberry-pi/README.md](raspberry-pi/README.md) | 樹莓派筆記（2017–2024） | 94 則：Docker、GPIO、Linux 指令、套件清單 |
+| 8 | [thesis/README.md](thesis/README.md) | 碩士論文筆記（2016–2024） | 91 則：YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
 
 ## 各篇筆記的內容
 
@@ -58,6 +59,11 @@
 
 - 2017–2024 年 Google Keep 搬遷過來的 94 則：Docker 安裝、系統設定、Pi 規格、GPIO 與周邊、AI 語音助理、Linux 指令、軟體套件清單
 - 樹莓派是人形機器人視覺與邊緣運算的起點
+
+### 碩士論文 — thesis/
+
+- 2016–2024 年 Google Keep 搬遷過來的 91 則：YOLO 模型架構與評估、AIS 船隻資料、TensorFlow 筆記、論文本文與架構、實驗設備、研究所歷程
+- 論文題目：基於 YOLO 模型之自動船舶監測系統
 
 ### 學習路線圖 — learning-roadmap.md
 
