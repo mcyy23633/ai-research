@@ -206,3 +206,64 @@ sudo raspi-config
 轉至高級選項>音頻並選擇所需的輸出設備。
 
 https://developers.google.com/assistant/sdk/guides/library/python/embed/audio
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["準備硬體"] --> B["連接硬體"]
+    B --> C["設定網路"]
+    C --> D["啟用 SSH"]
+    D --> E["設定音訊"]
+    E --> F["測試錄音與播放"]
+    F --> G{"錄音播放正常"}
+    G -->|否| H["檢查麥克風與揚聲器連接"]
+    H --> E
+    G -->|是| I["撰寫語音助理程式"]
+    I --> J["麥克風聆聽語音"]
+    J --> K["語音辨識為文字"]
+    K --> L{"聽到你好"}
+    L -->|是| M["語音打招呼回應"]
+    L -->|否| N["送交 OpenAI 產生回覆"]
+    N --> O["語音播出回覆"]
+    M --> J
+    O --> J
+```
+
+```mermaid
+mindmap
+  root((AI 語音助理))
+    硬體準備
+      樹莓派 3B
+      USB 麥克風
+      揚聲器
+      SD 卡與電源
+    網路設定
+      乙太網路
+      Wi-Fi 2.4GHz
+      SSH 遠端連線
+    音訊設定
+      arecord 錄音裝置
+      aplay 播放裝置
+      asoundrc 設定
+      alsamixer 音量
+    語音程式
+      speech_recognition
+      pyttsx3 語音合成
+      OpenAI 對話
+      小龍助理
+    參考連結
+      ChatGPT 教學
+      Google 助理 SDK
+```
+
+```mermaid
+timeline
+    title AI 語音助理開發順序
+    section 開發順序
+      階段一 : 連接硬體與設定網路
+      階段二 : 啟用 SSH 遠端存取
+      階段三 : 設定音訊與測試錄放音
+      階段四 : 撰寫語音辨識與對話程式
+      階段五 : 循環聆聽與語音回應
+```
