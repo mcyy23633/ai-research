@@ -204,3 +204,61 @@ sudo python i2clcdb.py
 連結：https://osoyoo.com/2016/06/01/drive-i2c-lcd-screen-with-raspberry-pi/
 
 Drive i2c LCD Screen with Raspberry Pi - osoyoo.com
+
+## 研究流程圖、思維圖、時間表
+
+```mermaid
+flowchart TD
+    A["選擇周邊裝置"] --> B{"裝置類型"}
+    B -->|GPIO| C["匯出 GPIO 腳位"]
+    C --> D["設定輸入或輸出方向"]
+    D --> E["寫入或讀取值"]
+    E --> F["解除匯出腳位"]
+    B -->|I2C LCD| G["啟用 I2C"]
+    G --> H["偵測 LCD 位址"]
+    H --> I["下載 LCD 驅動程式"]
+    I --> J["測試顯示畫面"]
+    B -->|馬達| K["L298N 接線"]
+    K --> L["序列埠傳送指令"]
+    L --> M["左右馬達 PWM 轉動"]
+    B -->|4G 模組| N["安裝 SIM7600G-H"]
+    N --> O["行動連網與 GNSS 定位"]
+    B -->|紅外線| P["製作紅外線遙控器"]
+```
+
+```mermaid
+mindmap
+  root((GPIO 與周邊))
+    GPIO 操作
+      sysfs 匯出腳位
+      方向設定
+      數值讀寫
+    馬達控制
+      L298N 控制板
+      左右馬達
+      PWM 速度
+      序列埠指令
+    顯示裝置
+      I2C LCD 16x2
+      OLED 狀態顯示
+    通訊模組
+      SIM7600G-H 4G
+      GNSS 定位
+    紅外線
+      紅外線遙控器
+    Arduino 工具鏈
+      Arduino IDE
+      avrdude 燒錄
+      fritzing 電路圖
+```
+
+```mermaid
+timeline
+    title GPIO 與周邊學習順序
+    section 學習順序
+      階段一 : GPIO 基本讀寫操作
+      階段二 : I2C LCD 連接與測試
+      階段三 : L298N 馬達控制
+      階段四 : 4G 模組與紅外線遙控
+      階段五 : Arduino 開發環境
+```
