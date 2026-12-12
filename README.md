@@ -76,6 +76,7 @@ ai-research/
 | [learning-roadmap.md](notes/learning-roadmap.md) | 學習路線圖 | 草稿，方向待確認 |
 | [humanoid-gen1.md](notes/humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
+| [computer-vision/README.md](notes/computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | MATLAB 追蹤、分割、樹莓派 TensorFlow 物件檢測 |
 | [ai-history-video.mp4](videos/ai-history-video.mp4) | AI 進化史 60 秒影片 | 已上傳，中文旁白 |
 | [ai-smart-glasses-2024-03.mp4](https://github.com/mcyy23633/ai-smart-glasses/blob/main/videos/ai-smart-glasses-2024-03.mp4) | AI 智慧型眼鏡 49 秒展示影片 | 已搬到 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) 儲存庫 |
 
