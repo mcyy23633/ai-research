@@ -12,6 +12,7 @@
 | 3 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
 | 5 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
+| 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
 
 ## 各篇筆記的內容
 
@@ -46,6 +47,11 @@
 - 插 SIM 卡獨立上網、打電話，影像辨識每秒 2–3 張
 - 想用 VR 手勢追蹤控制；螢幕的分光稜鏡還沒找到合適的
 - 新位置：[mcyy23633/ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses)
+
+### 電腦視覺 — computer-vision/
+
+- 2019–2020 年部落格「DR工坊」搬遷過來的三篇：MATLAB 影像物體追蹤、顏色的圖像分割、樹莓派 TensorFlow 物件檢測
+- 是現在 YOLO、人形機器人視覺的源頭
 
 ### 學習路線圖 — learning-roadmap.md
 
