@@ -9,8 +9,8 @@
 | --- | --- | --- | --- |
 | 1 | [circuit-digital-logic.md](circuit-digital-logic.md) | 電路結構與數位邏輯結構 | 已完成 |
 | 2 | [ai-history.md](ai-history.md) | AI 的進化史 | 已完成，第 5、6 段圖片待補 |
-| 3 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
-| 4 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
+| 3 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
+| 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
 
 ## 各篇筆記的內容
 
@@ -33,6 +33,12 @@
 | 5. 2017–2022 | 語言模型時代 | 待補 | 自注意力 | 注意力公式 | 有 |
 | 6. 2023–現在 | 多模態、Agent、邊緣 AI | 待補 | AI Agent | 餘弦相似度、量化 | 有 |
 
+### 第一代人形人工智能 — humanoid-gen1.md
+
+- 白色 3D 列印的上半身：頭加胸，戴牛仔帽，胸前有一塊平板螢幕
+- 人臉偵測已經在跑，筆電畫面上有綠框標出人臉
+- 照片已拍好待上傳；細節（是不是以 InMoov 為基礎、會動到什麼程度）待確認
+
 ### 學習路線圖 — learning-roadmap.md
 
 下一階段可以往哪裡走的草稿，包括 YOLO 船隻辨識和 Thor 邊緣部署的方向，
@@ -44,6 +50,7 @@
 
 - `01-1950s.webp`、`02-1960-1980.webp`、`03-1986-2011.webp`、`04-2012-2016.webp`：AI 進化史第 1–4 段的插圖
 - `circuit-structure.svg`、`logic-gates.svg`、`half-adder.svg`、`full-adder.svg`、`d-flip-flop.svg`：電路圖
+- `gen1-01-workshop.jpg`、`gen1-02-torso.jpg`、`gen1-03-head-electronics.jpg`：第一代人形機器人的照片，待上傳
 
 ## 新增一篇筆記的方法
 
