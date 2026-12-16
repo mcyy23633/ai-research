@@ -408,6 +408,7 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **2026 年 12 月 1–2 日**：Tesla Optimus Gen 3 在 Humanoids Summit 首次公開展示，37 個關節、新一代 22 自由度靈巧手；10 月起已在 Fremont 量產線上小批量生產，目標 2027 年底對外交付。
 - **2026 年 12 月 2 日**：Epoch AI 統計，四大廠商到 2026 年第三季累計已造出至少 39,020 台人形機器人，是 2025 年底的 3.5 倍；其中 97% 來自中國的智元（AgiBot）和宇樹（Unitree）。各家自報數字的下限，特斯拉的 20 台還是 2024 年 10 月的舊數字。
 - **2026 年 12 月 14 日**：LG Electronics 的工業機器人 VLA 軟體取得 UL Solutions 的 UL 3115 AI 安全認證，是全球第一個拿到這項認證的工業機器人 AI 軟體；認證涵蓋軟體本身和開發、營運流程（不含機器人硬體），其 VLA 以 NVIDIA Isaac GR00T 1.7 為基礎，證據來自人形機器人 CLOiD 在美國田納西州洗衣機工廠產線的概念驗證。物理 AI 從能動，開始進入第三方安全認證的階段。來源：[LG Electronics 公告（PR Newswire）](https://www.wcia.com/business/press-releases/cision/20261213CN19494/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software/)
+- **2026 年 12 月 14–15 日**：OpenAI 未具名內部模型在公開的 openai/math 儲存庫提出 Beal 猜想的證明（12 月 14 日稿件），等指數情形同時給出費馬大定理的新證明；隨附的 Lean 形式化證明於 12 月 15 日被外部獨立建置並通過檢查，命題敘述與標準形式一致、無未證步驟。需注意 Lean 證明的路線與論文證明不同，且尚待數學界人工審閱。AI 從輔助證明，走到提出著名猜想的機器可驗證證明。來源：[openai/math 歷史紀錄](https://github.com/openai/math/blob/main/history.md)；[獨立 Lean 建置紀錄](https://vibemathlab.com/news/beal-conjecture-fermat-last-theorem-openai-lean-claim-2026-12)
 
 ### 範例程式碼：簡單的 AI Agent
 
