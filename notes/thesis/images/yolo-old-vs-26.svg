@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="sans-serif">
+<rect width="1200" height="820" fill="#0b1220"/>
+<text x="600" y="55" fill="#fff" font-size="36" font-weight="bold" text-anchor="middle">舊 YOLOv3 / v4  vs  YOLO26n</text>
+<text x="600" y="88" fill="#9fb3c8" font-size="18" text-anchor="middle">船舶偵測：架構、速度、準確率、部署差異（自製對照圖）</text>
+<!-- left -->
+<rect x="40" y="115" width="540" height="560" rx="18" fill="#1c2433" stroke="#f59e0b" stroke-width="3"/>
+<text x="310" y="160" fill="#fbbf24" font-size="30" font-weight="bold" text-anchor="middle">舊版 YOLOv3 / v4（論文）</text>
+<g fill="#e5e7eb" font-size="21">
+<text x="75" y="215">• 錨框 Anchor：先猜很多框再刪</text>
+<text x="75" y="260">• Darknet 骨幹，模型較大</text>
+<text x="75" y="305">• 多尺度抓小物，但漏遠處小船</text>
+<text x="75" y="350">• 浪花易誤判，信心分數低</text>
+<text x="75" y="395">• 訓練／部署較慢，邊緣裝置吃力</text>
+<text x="75" y="440">• 實驗 A（10類）mAP 90.66%</text>
+<text x="75" y="485">• 實驗 B（6類） mAP 49.43%</text>
+<text x="75" y="530" fill="#9fb3c8" font-size="17">兩實驗類別與測試條件不同，不可直接混比</text>
+</g>
+<!-- sea left -->
+<rect x="75" y="555" width="470" height="85" rx="10" fill="#164e63"/>
+<rect x="110" y="580" width="90" height="35" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="300" y="590" width="55" height="25" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="310" y="632" fill="#bae6fd" font-size="16" text-anchor="middle">虛線框：漏檢／誤檢較多</text>
+<!-- right -->
+<rect x="620" y="115" width="540" height="560" rx="18" fill="#102a2a" stroke="#22d3ee" stroke-width="3"/>
+<text x="890" y="160" fill="#67e8f9" font-size="30" font-weight="bold" text-anchor="middle">最新 YOLO26n（重啟訓練）</text>
+<g fill="#e5e7eb" font-size="21">
+<text x="655" y="215">• 無錨框 Anchor-free：直接給準框</text>
+<text x="655" y="260">• 輕量骨幹＋注意力，模型小</text>
+<text x="655" y="305">• 小船抓得更好，誤檢較少</text>
+<text x="655" y="350">• PyTorch 訓練，清理壞標註後跳升</text>
+<text x="655" y="395">• ONNX→TensorRT，邊緣裝置可跑</text>
+<text x="655" y="440">• Epoch 9 mAP50 94.71%（訓練中）</text>
+<text x="655" y="485">• Precision 91.94%／Recall 89.49%</text>
+<text x="655" y="530" fill="#9fb3c8" font-size="17">最終數值以訓練完成 results.json 為準</text>
+</g>
+<rect x="655" y="555" width="470" height="85" rx="10" fill="#164e63"/>
+<rect x="690" y="578" width="95" height="38" fill="none" stroke="#22d3ee" stroke-width="4"/>
+<rect x="900" y="582" width="70" height="32" fill="none" stroke="#22d3ee" stroke-width="4"/>
+<text x="890" y="632" fill="#bae6fd" font-size="16" text-anchor="middle">實線框：框選更準、更穩</text>
+<!-- bars -->
+<text x="40" y="715" fill="#fff" font-size="20" font-weight="bold">mAP 對照（條件不同，僅示意）</text>
+<text x="40" y="750" fill="#fbbf24" font-size="17">舊 A 90.66%</text><rect x="180" y="735" width="453" height="18" fill="#f59e0b"/>
+<text x="40" y="785" fill="#fbbf24" font-size="17">舊 B 49.43%</text><rect x="180" y="770" width="247" height="18" fill="#b45309"/>
+<text x="700" y="750" fill="#67e8f9" font-size="17">YOLO26 epoch9 94.71%</text><rect x="700" y="758" width="474" height="18" fill="#22d3ee"/>
+</svg>
