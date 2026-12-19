@@ -46,3 +46,10 @@ flowchart TD
 - [ ] 邊緣運算即時推論
 - [ ] 雙目深度＋距離估計
 - [ ] 隱私：本地處理、不上傳人臉
+
+
+## 圖解
+
+![YOLO 船舶監測流程](images/pipeline.svg)
+
+![轉移人形機器人視覺](images/robot-vision.svg)
