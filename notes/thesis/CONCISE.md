@@ -113,6 +113,12 @@
 <p align="center"><img src="images/yolo-old-vs-26.svg" width="900" alt="舊 YOLOv3 v4 與 YOLO26 對照"></p>
 <p align="center"><b>圖：舊版 vs YOLO26</b> — 錨框→無錨框、模型變小、邊緣可跑；YOLO26 為 epoch 9 訓練中數值，最終以 results.json 為準</p>
 
+
+<p align="center"><img src="images/yolo-diff-table.svg" width="900" alt="論文版與YOLO26差異表"></p>
+<p align="center"><b>圖：差異表</b> — 架構／程式碼／速度／mAP／部署對照（YOLO26 epoch9訓練中）</p>
+<p align="center"><img src="images/yolo-code-diff-table.svg" width="900" alt="程式碼差異表"></p>
+<p align="center"><b>圖：程式碼差異表</b> — Darknet cfg vs Python model.train()</p>
+
 <p align="center"><img src="images/edge-deployment.svg" width="900" alt="邊緣部署"></p>
 <p align="center"><b>圖 4：邊緣部署</b> — 攝影機→邊緣推論→追蹤深度→規劃警示</p>
 
