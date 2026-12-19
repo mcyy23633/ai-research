@@ -2,6 +2,14 @@
 
 > YOLO 船舶自動監測 → 人形機器人視覺。作者／[已遮蔽]姓名已遮蔽。
 
+## 圖片
+
+![YOLO 船舶偵測示意](images/detection-example.svg)
+
+![訓練流程](images/training-loop.svg)
+
+![邊緣部署](images/edge-deployment.svg)
+
 ## 一張圖看懂
 
 ```mermaid
