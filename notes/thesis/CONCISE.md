@@ -13,6 +13,12 @@
 <p align="center"><b>圖 2：監測流程</b> — 收集→標註→訓練→推論→對照</p>
 <p align="center"><img src="images/photo-monitoring.svg" width="900" alt="論文照片：海面船舶監測與 AIS 對照"></p>
 <p align="center"><b>論文照片：海面監測</b> — 偵測框＋右上 AIS 地圖對照</p>
+<p align="center"><img src="images/photo-monitoring-2.svg" width="900" alt="論文照片：海面監測截圖"></p>
+<p align="center"><b>論文照片：監測截圖</b> — 海面偵測＋AIS 地圖</p>
+<p align="center"><img src="images/photo-monitoring-3.svg" width="900" alt="論文照片：海面監測截圖"></p>
+<p align="center"><b>論文照片：監測截圖</b> — 船舶框選＋地圖對照</p>
+<p align="center"><img src="images/photo-qgis-map.svg" width="900" alt="論文照片：QGIS 地圖"></p>
+<p align="center"><b>論文照片：QGIS 地圖</b> — 船舶位置地圖化</p>
 
 ## 重點
 
@@ -26,8 +32,16 @@
 
 <p align="center"><img src="images/photo-dataset.svg" width="900" alt="論文照片：船舶影像資料集"></p>
 <p align="center"><b>論文照片：影像資料集</b> — 標註訓練用的船舶影像</p>
+<p align="center"><img src="images/photo-neural.svg" width="900" alt="論文圖：神經網路"></p>
+<p align="center"><b>論文圖：神經網路</b> — 輸入→隱藏層→輸出</p>
+<p align="center"><img src="images/photo-cnn.svg" width="900" alt="論文圖：CNN 架構"></p>
+<p align="center"><b>論文圖：CNN 架構</b> — 卷積→池化→全連接</p>
 <p align="center"><img src="images/training-loop.svg" width="900" alt="訓練流程"></p>
 <p align="center"><b>圖 3：訓練流程</b> — 標註、訓練、評估、修正循環</p>
+<p align="center"><img src="images/photo-training-chart.svg" width="900" alt="論文照片：訓練曲線"></p>
+<p align="center"><b>論文照片：訓練曲線</b> — loss 下降過程</p>
+<p align="center"><img src="images/photo-eval-results.svg" width="900" alt="論文照片：評估結果"></p>
+<p align="center"><b>論文照片：評估結果</b> — 各類別 AP 與 mAP</p>
 
 ## 現代建議（2026 更新）
 
