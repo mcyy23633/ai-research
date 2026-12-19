@@ -379,6 +379,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **RAG（檢索增強生成）**：讓模型先查資料再回答，減少胡說八道的問題。
 - **AI Agent**：模型可以自己規劃步驟、呼叫工具、完成多步驟任務，例如查資料、寫程式、訂行程。
 - **工具呼叫**：模型學會在需要的時候呼叫搜尋、計算、API，而不是什麼都靠自己的記憶。
+- **2026 年 12 月 17 日**：Anthropic 發表 Claude Conjectures，數千個 Claude Agent 掃描公開基因體與蛋白質結構資料，產生約 230 萬條研究線索，經人工篩選公開 270 條生物學「猜想」，並提供最高 1 億美元補助讓外部科學家實驗驗證；Anthropic 自家實驗室已對其中 4 條取得初步證據，但也明言有些猜想可能為假或已被人知道。AI 從回答科學問題，走到大規模提出可驗證的科學猜想、再出資驗證。來源：[Nature 報導](https://www.nature.com/articles/d41586-026-04156-y)
+- **2026 年 12 月 18 日**：Anthropic 宣布擴大 Claude 用於 AI 研究的防護：下一代 Opus 模型起，公開模型將封鎖 LLM 預訓練研究（訓練資料、tokenizer、模型架構、最佳化器、規模擴展，所有模型尺寸皆然），封鎖會明示並自動退回較早的 Claude 模型；同時自 2026 年 11 月 Claude Fable 5.2 起，已調整公開模型的訓練方式，刻意放慢其在 LLM 研發上變強的速度，目標是不讓公開模型在這一領域大幅超越 Claude Opus 5.5。Anthropic 並延後下一次大型預訓練至少六週、測試新前沿模型用於能力研究前 14 天等待期，理由是防止演算法突破（compute multiplier）擴散、進展失控與遞迴自我改進。前沿實驗室把「限制自家公開模型幫忙造下一代模型」寫成政策。來源：[Anthropic 公告](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 
 ### 邊緣 AI
 
@@ -409,6 +411,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **2026 年 12 月 2 日**：Epoch AI 統計，四大廠商到 2026 年第三季累計已造出至少 39,020 台人形機器人，是 2025 年底的 3.5 倍；其中 97% 來自中國的智元（AgiBot）和宇樹（Unitree）。各家自報數字的下限，特斯拉的 20 台還是 2024 年 10 月的舊數字。
 - **2026 年 12 月 14 日**：LG Electronics 的工業機器人 VLA 軟體取得 UL Solutions 的 UL 3115 AI 安全認證，是全球第一個拿到這項認證的工業機器人 AI 軟體；認證涵蓋軟體本身和開發、營運流程（不含機器人硬體），其 VLA 以 NVIDIA Isaac GR00T 1.7 為基礎，證據來自人形機器人 CLOiD 在美國田納西州洗衣機工廠產線的概念驗證。物理 AI 從能動，開始進入第三方安全認證的階段。來源：[LG Electronics 公告（PR Newswire）](https://www.wcia.com/business/press-releases/cision/20261213CN19494/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software/)
 - **2026 年 12 月 14–15 日**：OpenAI 未具名內部模型在公開的 openai/math 儲存庫提出 Beal 猜想的證明（12 月 14 日稿件），等指數情形同時給出費馬大定理的新證明；隨附的 Lean 形式化證明於 12 月 15 日被外部獨立建置並通過檢查，命題敘述與標準形式一致、無未證步驟。需注意 Lean 證明的路線與論文證明不同，且尚待數學界人工審閱。AI 從輔助證明，走到提出著名猜想的機器可驗證證明。來源：[openai/math 歷史紀錄](https://github.com/openai/math/blob/main/history.md)；[獨立 Lean 建置紀錄](https://vibemathlab.com/news/beal-conjecture-fermat-last-theorem-openai-lean-claim-2026-12)
+- **2026 年 12 月 16 日**：Physical Intelligence 發表機器人基礎模型 π1（pi1），把機器人動作當作與影像、影片、語言同級的一級輸入（action-native），多模態理解骨幹約 80 億參數；公司稱其可執行的任務時程接近 7 分鐘，8 個月前的模型僅 39 秒，任務包含卸貨、烹飪、製作線束等長時程多步驟工作。π1 僅透過 API 向合作夥伴早期開放，未公開權重；同日 Reuters 報導該公司募資逾 15 億美元、估值 206 億美元（公司未在 π1 公告中確認融資條款）。機器人基礎模型的競爭焦點，從單步動作走向分鐘級的長時程自主任務。來源：[SiliconANGLE 報導](https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/)
+- **2026 年 12 月 18 日**：中國工業和信息化部等九部門對外發布《國家人形機器人產業標準體系建設指南（2026 版）》，提出到 2028 年建成系統科學、協調配套的人形機器人產業標準體系，完成至少 100 項關鍵標準，標準宣貫與實施推廣的企事業單位超過 200 家；體系涵蓋基礎共性、類腦與智算、肢體與部組件、整機與系統、應用、安全倫理六大領域，包含與人高頻接觸、持續交互場景的服務與交互要求，以及安全倫理全生命週期管理。指南為動態文件、隨技術迭代滾動更新。人形機器人的競爭從單點技術突破，正式進入國家級標準體系建設階段。來源：[新華社報導](https://www.xinhuanet.com/20261218/7f8d230ecdef470d923c4ab8d02ca38d/c.html)
 
 ### 範例程式碼：簡單的 AI Agent
 
