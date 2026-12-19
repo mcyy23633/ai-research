@@ -111,11 +111,11 @@
 | 安全 | 低信心不動作、本地推論保護隱私 |
 
 <p align="center"><img src="images/yolo-old-vs-26.svg" width="900" alt="舊 YOLOv3 v4 與 YOLO26 對照"></p>
-<p align="center"><b>圖：舊版 vs YOLO26</b> — 錨框→無錨框、模型變小、邊緣可跑；YOLO26 為 epoch 9 訓練中數值，最終以 results.json 為準</p>
+<p align="center"><b>圖：舊版 vs YOLO26</b> — 錨框→無錨框、模型變小、邊緣可跑；YOLO26 最終數值見文末 2026-12-20 重啟訓練結果</p>
 
 
 <p align="center"><img src="images/yolo-diff-table.svg" width="900" alt="論文版與YOLO26差異表"></p>
-<p align="center"><b>圖：差異表</b> — 架構／程式碼／速度／mAP／部署對照（YOLO26 epoch9訓練中）</p>
+<p align="center"><b>圖：差異表</b> — 架構／程式碼／速度／mAP／部署對照（YOLO26 最終結果見文末）</p>
 <p align="center"><img src="images/yolo-code-diff-table.svg" width="900" alt="程式碼差異表"></p>
 <p align="center"><b>圖：程式碼差異表</b> — Darknet cfg vs Python model.train()</p>
 
@@ -140,3 +140,105 @@
 | 資料 | [ais-data.md](ais-data.md) |
 | 範例 | [examples/](examples/) |
 | 完整版 | [README.md](README.md) |
+
+## YOLO26 重啟訓練結果（2026-12-20）
+
+> 論文影像辨識研究重啟：最新 YOLO26n，船隻標註資料清洗後全數訓練。敏感個資均未公開。
+
+### 總體數值（val 536 張、1,077 個實例）
+
+| 指標 | 數值 |
+|---|---|
+| mAP50 | **0.9716（97.16%）** |
+| mAP50-95 | **0.8055（80.55%）** |
+| Precision | **0.9338** |
+| Recall | **0.9243** |
+| F1（各類平均） | 0.9279 |
+| 模型 | YOLO26n，121 layers（fused） |
+| 參數 | 2,536,316（2.536M；fused 2,390,950） |
+| 模型大小 | best.pt 5,445,630 bytes（5.193 MiB） |
+| 運算量 | 5.4 GFLOPs |
+| val 速度（batch 16） | preprocess 0.151 ms、inference 1.028 ms、postprocess 0.459 ms／張 |
+| 實測 FPS（batch 1、120 張） | **52.89 FPS**，延遲 **18.91 ms／張**（含 Python 呼叫開銷） |
+| 信心分數（120 張、261 個偵測） | 平均 0.804、中位數 0.870、最低 0.251、最高 0.967 |
+| 訓練時間 | 100 epochs，約 1.37 小時（第一輪）；同 seed 重跑結果一致 |
+
+### 每類 AP／Precision／Recall／F1／漏檢誤檢
+
+| 類別 | val 圖片 | 實例 | AP50 | AP50-95 | Precision | Recall | F1 | TP | FP（誤檢） | FN（漏檢） |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ship_0 | 0 | 0 | — | — | — | — | — | 0 | 0 | 0 |
+| ship_1 | 231 | 513 | 0.9872 | 0.8635 | 0.9830 | 0.9532 | 0.9679 | 511 | 882 | 2 |
+| ship_2 | 37 | 112 | 0.9992 | 0.8460 | 0.9736 | 0.9896 | 0.9815 | 112 | 163 | 0 |
+| ship_3 | 35 | 60 | 0.9636 | 0.8274 | 0.8899 | 0.9500 | 0.9190 | 60 | 104 | 0 |
+| ship_4 | 161 | 314 | 0.9148 | 0.6736 | 0.8970 | 0.7764 | 0.8324 | 301 | 617 | 13 |
+| ship_5 | 72 | 78 | 0.9930 | 0.8171 | 0.9253 | 0.9522 | 0.9386 | 75 | 95 | 3 |
+
+註：TP／FP／FN 來自混淆矩陣（低信心門檻下統計，FP 含大量背景誤檢），與上表最佳門檻附近的 Precision 不可直接互算；比較時須註明門檻。ship_0 全資料僅 1 個框、val 無實例，無法評估。
+
+### 資料集來源與清洗
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | 本地歷年船隻標註資料盤點：影像 33,921、XML 303、TXT 13,247；影像-標註配對 5,985 組 |
+| 清洗規則 | 只保留 class 0–5、座標正規化 0–1、每行 5 欄的標註 |
+| 剔除 | 類別超出 0–5 共 1,676 組（混入 VOC 等其他類別）；座標非正規化（像素座標）730 組 |
+| 清洗後 | **3,579 組、7,321 個框** |
+| 類別框數 | ship_0: 1、ship_1: 3,657、ship_2: 705、ship_3: 538、ship_4: 1,857、ship_5: 563 |
+| 切分 | train 3,043／val 536（85/15，seed 42） |
+| 類別名 | 原始編號對照船型未驗證，公開版只用 ship_0–ship_5，不亂標船型名 |
+
+### 環境
+
+| 項目 | 版本／規格 |
+|---|---|
+| OS | Windows 11（10.0.26300） |
+| CPU／RAM | Ryzen 9 5900X／128 GB |
+| GPU | NVIDIA GeForce RTX 3080 10 GB（訓練時顯示 12,287 MiB） |
+| Python | 3.12.10（venv） |
+| PyTorch | 2.6.0+cu124，CUDA 12.4 |
+| Ultralytics | 8.4.245（YOLO26） |
+
+### 超參數
+
+| 參數 | 值 |
+|---|---|
+| model | yolo26n.pt 預訓練微調 |
+| epochs | 100 |
+| imgsz | 640 |
+| batch | 16 |
+| patience | 20 |
+| optimizer／lr | auto（Ultralytics 預設，初始 lr 約 0.001） |
+| seed | 42 |
+| cache | ram |
+| workers | 0 |
+| amp | True（混合精度） |
+| device | CUDA:0 |
+
+### 失敗案例與限制
+
+- ship_4 最弱：AP50-95 0.674、Recall 0.776、漏檢 13 個，為主要改進目標；ship_1／ship_4 背景誤檢最多。
+- ship_0 只有 1 個框，等同未訓練；類別嚴重不平衡（ship_1 佔約一半框數）。
+- val 與 train 同源切分，可能有同場景相似影像，mAP 97% 可能高估跨場景泛化；需獨立場景／時間切分測試集驗證。
+- 論文已知限制仍在：浪花誤判、遠處小船信心低、夜間雨霧逆光資料不足。
+- 單張圖信心分數不等於 mAP；低信心偵測不可直接觸發機器人動作。
+- 訓練曾被重開機中斷一次、資料污染（VOC 類別＋像素座標）剔除 2,406 組後才得到乾淨結果；資料清洗不可省略。
+
+### 重現步驟
+
+```bash
+python -m venv venv
+venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+venv/Scripts/python -m pip install ultralytics==8.4.245
+```
+
+```python
+from ultralytics import YOLO
+model = YOLO("yolo26n.pt")
+model.train(data="ship_clean.yaml", epochs=100, imgsz=640, batch=16,
+            device=0, patience=20, cache="ram", workers=0, amp=True, seed=42)
+metrics = model.val(data="ship_clean.yaml", device=0)
+print(metrics.box.map50, metrics.box.map, metrics.box.mp, metrics.box.mr)
+```
+
+`ship_clean.yaml`：train/val 路徑＋`names: {0: ship_0, 1: ship_1, 2: ship_2, 3: ship_3, 4: ship_4, 5: ship_5}`。標註格式每行 `class x_center y_center width height`（正規化 0–1）。

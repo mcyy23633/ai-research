@@ -61,3 +61,14 @@ flowchart LR
 - 矽基 Lv.1–21：機械 → 雲端 AI → 量子感測/通訊/運算/材料
 - 碳基 Bio-Lv.1–9：分子胞器 → 人類；量子生物（光合作用相干、酵素穿隧、鳥類導航）
 - 現階段主線仍是外骨骼 + Thor + XREAL 腦機介面雛形
+
+## YOLO26 船隻訓練實測（2026-12-20）
+
+- 資料清洗後 3,579 組（train 3,043／val 536，7,321 框，6 類，ship_0 僅 1 框無法評估）
+- **mAP50 0.9716、mAP50-95 0.8055、Precision 0.9338、Recall 0.9243、F1 0.9279**
+- 每類 AP50：ship_1 0.987、ship_2 0.999、ship_3 0.964、ship_4 0.915（最弱，Recall 0.776、漏檢 13）、ship_5 0.993
+- 模型 5.193 MiB、參數 2.536M、5.4 GFLOPs；val inference 1.03 ms／張（batch 16），batch 1 實測 52.89 FPS、延遲 18.91 ms／張
+- 信心分數平均 0.804／中位數 0.870（120 張、261 偵測）
+- 環境：RTX 3080、Python 3.12.10、PyTorch 2.6.0+cu124、Ultralytics 8.4.245；epochs 100、imgsz 640、batch 16、patience 20、seed 42、cache ram、amp
+- 完整數值、資料來源、失敗案例、限制與重現步驟見 [notes/thesis/CONCISE.md](thesis/CONCISE.md)
+- 下一步：ONNX → TensorRT FP16 邊緣部署量測、獨立場景測試集、補 ship_0／ship_4 與夜間雨霧資料、追蹤（ByteTrack）減少閃爍
