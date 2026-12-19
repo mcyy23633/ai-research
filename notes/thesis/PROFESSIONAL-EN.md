@@ -1,0 +1,71 @@
+# Automatic Ship Monitoring System Based on the YOLO Model
+
+## Professional Version (English)
+
+> Author and advisor names are masked. This version adds scientific/technical nomenclature, mathematical formulations, and a professional paper structure. Chinese version: [PROFESSIONAL.md](PROFESSIONAL.md); concise version: [CONCISE.md](CONCISE.md).
+
+### Abstract
+This study builds an automatic ship monitoring system based on YOLO (You Only Look Once), a real-time object detection Convolutional Neural Network (CNN), combined with the Automatic Identification System (AIS) for vessel identity cross-checking. Original experiments with YOLOv3 reached mAP@IoU=0.50 of 90.66% on 10 ship classes and 49.43% on 6 fine-grained classes. Retraining in 2026 with YOLO26n on a cleaned dataset (3,579 pairs, 7,321 boxes) achieved mAP50 97.16%, mAP50-95 80.55%, Precision 93.38%, Recall 92.43%, and 52.89 FPS.
+
+**Keywords**: YOLO; Convolutional Neural Network (CNN); object detection; AIS; mAP; edge computing; humanoid robot vision
+
+### 1. Introduction
+Traditional ship monitoring relies on human lookout and easily misses distant small vessels and night targets. This system detects vessel position and class from camera imagery automatically and cross-checks identity with AIS data to produce monitoring alerts. The same pipeline transfers to humanoid robot vision for recognizing people, objects, and obstacles.
+
+### 2. Nomenclature
+| Term | Definition |
+|---|---|
+| You Only Look Once (YOLO) | Real-time detector predicting boxes and classes in one forward pass |
+| Convolutional Neural Network (CNN) | Deep architecture of convolution, pooling, and fully connected layers |
+| Automatic Identification System (AIS) | Vessel broadcast system for identity, position, and heading |
+| Intersection over Union (IoU) | Overlap ratio between predicted and ground-truth boxes |
+| mean Average Precision (mAP) | Mean of per-class Average Precision |
+| Non-Maximum Suppression (NMS) | Removal of duplicate detection boxes |
+| Anchor-free detection | Direct box prediction without preset anchor boxes |
+| ByteTrack | Multi-object tracking across frames |
+| ONNX / TensorRT | Model exchange format / edge inference acceleration |
+
+### 3. Methodology
+Pipeline: image collection → annotation → data cleaning → training → validation → inference → AIS cross-check → alert.
+
+#### 3.1 Mathematical Formulation
+A bounding box is $b=(x,y,w,h)$ with confidence:
+$$C = P(\text{object}) \times \text{IoU}_{\text{pred}}^{\text{truth}}$$
+
+Intersection over Union:
+$$\text{IoU}=\frac{|B_p \cap B_g|}{|B_p \cup B_g|}$$
+
+Precision, Recall, and F1-score:
+$$\text{Precision}=\frac{TP}{TP+FP},\quad \text{Recall}=\frac{TP}{TP+FN},\quad F_1=\frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}$$
+
+Average Precision and mean Average Precision:
+$$AP=\int_0^1 P(R)\,dR,\quad mAP=\frac{1}{N}\sum_{i=1}^{N} AP_i$$
+
+Complete IoU (CIoU) box regression loss:
+$$\mathcal{L}_{CIoU}=1-\text{IoU}+\frac{\rho^2(b,b^{gt})}{c^2}+\alpha v$$
+
+Speed and latency:
+$$FPS=\frac{\text{frames}}{\text{seconds}},\quad \text{Latency (ms)}=\frac{1000}{FPS}$$
+
+#### 3.2 Training Configuration
+YOLO26n, Ultralytics 8.4.245, PyTorch 2.6.0+cu124, Python 3.12.10, NVIDIA GeForce RTX 3080; epochs=100, imgsz=640, batch=16, patience=20, cache=ram, automatic mixed precision (amp); train 3,043 / val 536, seed=42.
+
+### 4. Experimental Results
+| Experiment | Model | Classes | mAP50 | Precision | Recall |
+|---|---|---|---|---|---|
+| A (original thesis) | YOLOv3 | 10 | 90.66% | 0.91 | 0.84 |
+| B (original thesis) | YOLOv3/v4 era | 6 | 49.43% | 0.48 | 0.81 |
+| C (2026 retraining) | YOLO26n | 6 (ship_0-ship_5) | **97.16%** | **0.9338** | **0.9243** |
+
+Experiment C details: mAP50-95 80.55%, F1 0.9279, model size 5.193 MiB, 2,536,316 parameters, 5.4 GFLOPs, batch-1 measured 52.89 FPS (18.91 ms/frame latency). Class ship_0 has only 1 box in the full dataset and no validation instance, so it cannot be evaluated; ship_4 is weakest (AP50 0.915).
+
+### 5. Discussion and Limitations
+Waves may be misclassified as vessels; distant small ships yield lower confidence; class imbalance makes rare ship types unreliable; single-image confidence is not overall mAP. Video frames (9,086 retained) and archive annotations will be merged and deduplicated in the next round, keeping the validation set unchanged to prevent data leakage.
+
+### 6. Conclusion
+Modern YOLO26n outperforms the original thesis model in accuracy, speed, and model size. The ship monitoring pipeline transfers to humanoid robot vision and hospital environments for people, object, and obstacle recognition, deployed in real time via edge computing (ONNX to TensorRT, FP16).
+
+### References (selected)
+- Redmon, J. et al. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016.
+- Bochkovskiy, A. et al. YOLOv4: Optimal Speed and Accuracy of Object Detection. arXiv:2004.10934, 2020.
+- Ultralytics YOLO documentation, 2026.
