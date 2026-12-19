@@ -231,16 +231,15 @@ Bag-of-Specials：
 訓練出神經網路，會需要統計物件的平均精度AP(average precision)，mAP就是所有物件的平均平均值，如圖 17，將近50%的辨識率。
 關於圖 17中的數據說明如下，TP 是船舶模型判斷為船舶的統計量；FP 不是船舶且被模型判斷為船舶的統計量；FN 是船舶但被模型判為不是船舶的統計量。
 Precision為被判斷為船舶的統計量：
-Precision=TP+FP (1)
+Precision = TP / (TP + FP) (1)
 Recall為資料中為船舶的統計量：
-Recall=TP+FN (2)
+Recall = TP / (TP + FN) (2)
 依據Recall∈0,0.1,0.2,…,1，11個的地方的Precision的最大值的方程式如下：
-AP=1/11 ∑_{r∈{0,0.1,0.2,…,1}} [AP_r] (3)
-AP_r=1/11 ∑_{r∈{0,0.1,0.2,…,1)} P_"interp" (r) (4)
-P_"interp" (r)=(max)_{r̃≥r} p(r̃) (5)
+AP = (1/11) ∑_{r∈{0,0.1,0.2,…,1}} P_interp(r) (3)
+P_interp(r) = max_{r̃≥r} p(r̃) (4)
 
 IoU(intersection over union)為兩個船舶影像重疊(overlap)的面積比例：
-IoU=" Area of Overlap " /" Area of Union " (6)
+IoU = Area of Overlap / Area of Union (5)
 ```
 
 ### MAP(mean average precision)
