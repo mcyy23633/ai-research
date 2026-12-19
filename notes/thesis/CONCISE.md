@@ -2,8 +2,8 @@
 
 > YOLO 船舶自動監測 → 人形機器人視覺。作者／教授姓名已遮蔽。
 
-<p align="center"><img src="images/detection-example.svg" width="900" alt="YOLO 船舶偵測示意"></p>
-<p align="center"><b>圖 1：YOLO 船舶偵測示意</b> — 即時框選船舶＋信心分數</p>
+<p align="center"><img src="images/photo-detection.svg" width="900" alt="YOLO 船舶偵測示意"></p>
+<p align="center"><b>圖 1：論文照片 — YOLO 船舶偵測</b> — 即時框選船舶＋信心分數（EXIF 已移除）</p>
 
 ## 一張圖看懂
 
@@ -11,6 +11,8 @@
 
 <p align="center"><img src="images/pipeline.svg" width="900" alt="YOLO 船舶監測流程"></p>
 <p align="center"><b>圖 2：監測流程</b> — 收集→標註→訓練→推論→對照</p>
+<p align="center"><img src="images/photo-monitoring.svg" width="900" alt="論文照片：海面船舶監測與 AIS 對照"></p>
+<p align="center"><b>論文照片：海面監測</b> — 偵測框＋右上 AIS 地圖對照</p>
 
 ## 重點
 
@@ -22,6 +24,8 @@
 | 產出 | 船舶位置、類別、警示 |
 | 轉移 | 同管線換目標＝機器人看人／物／障礙 |
 
+<p align="center"><img src="images/photo-dataset.svg" width="900" alt="論文照片：船舶影像資料集"></p>
+<p align="center"><b>論文照片：影像資料集</b> — 標註訓練用的船舶影像</p>
 <p align="center"><img src="images/training-loop.svg" width="900" alt="訓練流程"></p>
 <p align="center"><b>圖 3：訓練流程</b> — 標註、訓練、評估、修正循環</p>
 
