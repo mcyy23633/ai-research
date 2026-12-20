@@ -2,6 +2,8 @@
 
 > 精簡版：YOLO 船舶自動監測 → 人形機器人視覺。作者／教授姓名已遮蔽。
 
+論文連結：https://hdl.handle.net/11296/stzf7g
+
 <p align="center"><img src="images/photo-detection.svg" width="900" alt="YOLO 船舶偵測示意"></p>
 <p align="center"><b>圖 1：論文照片 — YOLO 船舶偵測</b> — 即時框選船舶＋信心分數（EXIF 已移除）</p>
 

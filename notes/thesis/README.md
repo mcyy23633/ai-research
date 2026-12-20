@@ -2,6 +2,8 @@
 
 論文「自動船舶監測系統」相關的 Google Keep 筆記，共 91 則（2016–2024）。
 
+論文連結：https://hdl.handle.net/11296/stzf7g
+
 主題分五個檔案：
 
 - [yolo-models.md](yolo-models.md)：YOLO 模型架構、評估指標、資料增強腳本

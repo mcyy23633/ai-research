@@ -2,6 +2,8 @@
 
 ## 中文版
 
+論文連結：https://hdl.handle.net/11296/stzf7g
+
 > 作者／教授姓名已遮蔽。本文包含學名（scientific / technical nomenclature）、數學公式與論文結構；英文版見 [PAPER-EN.md](PAPER-EN.md)，精簡版見 [CONCISE.md](CONCISE.md)。
 
 ### 摘要（Abstract）

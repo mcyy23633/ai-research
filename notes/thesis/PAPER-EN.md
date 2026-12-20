@@ -2,6 +2,8 @@
 
 ## Automatic Ship Monitoring System (English)
 
+Thesis link：https://hdl.handle.net/11296/stzf7g
+
 > Author and advisor names are masked. This paper includes scientific/technical nomenclature, mathematical formulations, and a paper structure. Chinese version: [PAPER.md](PAPER.md); concise version: [CONCISE.md](CONCISE.md).
 
 ### Abstract
