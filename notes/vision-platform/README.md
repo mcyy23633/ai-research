@@ -31,6 +31,8 @@ Camera / video / image
 | `vision_platform.tracker` | Identity over time | `Tracker.update(detections) -> list[Track]` |
 | `vision_platform.decision` | Policy / safety gate | `DecisionPolicy.decide(tracks) -> Decision` |
 | `vision_platform.pipeline` | End-to-end orchestration | `VisionPipeline.process(frame) -> FrameResult` |
+| `vision_platform.port_data` | Kaohsiung port open-data parsing + YOLO match | `match_detection(...)` |
+| `vision_platform.screenshot` | Manual AIS comparison by screenshot analysis | `compare_screenshot(...)` |
 
 ## Quick start (no GPU, no model download)
 
@@ -82,3 +84,13 @@ Safety rule: low-confidence detections must not trigger physical action. The def
 ## License note
 
 This platform code is interface and glue code. Detector weights and third-party frameworks keep their own licenses; check them before commercial closed-source use (for example, Ultralytics YOLO is AGPL-3.0 unless commercially licensed).
+
+## YOLO26 + port open data (phase 1)
+
+Kaohsiung port open data (Open Government Data License v1, every 10 min):
+arrival forecast https://data.gov.tw/dataset/8157 and last-24h movements
+https://data.gov.tw/dataset/16826 . Match detections by time window +
+ship type; publish redacted results only. Commercial AIS maps forbid
+unauthorised scraping, so manual comparison uses screenshot analysis
+(read visible fields only, never commit screenshots/identifiers).
+See [docs/PORT-AIS.md](docs/PORT-AIS.md) and `examples/port_match.py`.

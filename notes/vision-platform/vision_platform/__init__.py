@@ -3,6 +3,8 @@
 from .decision import DecisionPolicy, ThresholdDecisionPolicy
 from .detector import Detector, FakeDetector, YoloDetector
 from .pipeline import VisionPipeline
+from .port_data import Match, PortRecord, match_detection, parse_port_data
+from .screenshot import ScreenshotObservation, compare_screenshot
 from .tracker import SimpleTracker, Tracker
 from .types import Decision, Detection, FrameResult, Track
 
@@ -13,6 +15,12 @@ __all__ = [
     "Detector",
     "FakeDetector",
     "FrameResult",
+    "Match",
+    "PortRecord",
+    "ScreenshotObservation",
+    "compare_screenshot",
+    "match_detection",
+    "parse_port_data",
     "SimpleTracker",
     "ThresholdDecisionPolicy",
     "Track",
