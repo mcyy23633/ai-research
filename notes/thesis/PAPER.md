@@ -4,6 +4,21 @@
 
 論文連結：https://hdl.handle.net/11296/stzf7g
 
+## 論文資訊
+
+| 項目 | 內容 |
+|---|---|
+| 題名 | 自動船舶監測系統 |
+| 英文題名 | Automatic Ship Monitoring System |
+| 論文連結 | https://hdl.handle.net/11296/stzf7g |
+| 學位 | 碩士論文 |
+| 年份 | 2023 |
+| 語言 | 中文 |
+| 研究主題 | YOLO 即時物件偵測、AIS 船舶自動識別、QGIS 地圖對照、船舶監測與警示 |
+| 關鍵詞 | YOLO；卷積神經網路 CNN；物件偵測；AIS；QGIS；mAP；邊緣運算；人形機器人視覺；萬能掃描；3D 建模；數位孿生 |
+| 作者／教授 | 已遮蔽 |
+
+
 > 作者／教授姓名已遮蔽。本文包含學名（scientific / technical nomenclature）、數學公式與論文結構；英文版見 [PAPER-EN.md](PAPER-EN.md)，精簡版見 [CONCISE.md](CONCISE.md)。
 
 ### 摘要（Abstract）

@@ -4,6 +4,21 @@
 
 Thesis link：https://hdl.handle.net/11296/stzf7g
 
+## Thesis Information
+
+| Item | Detail |
+|---|---|
+| Title | 自動船舶監測系統 |
+| English title | Automatic Ship Monitoring System |
+| Thesis link | https://hdl.handle.net/11296/stzf7g |
+| Degree | Master's thesis |
+| Year | 2023 |
+| Language | Chinese |
+| Research topics | YOLO real-time object detection, AIS vessel identification, QGIS map cross-checking, ship monitoring and alerts |
+| Keywords | YOLO; Convolutional Neural Network (CNN); object detection; AIS; QGIS; mAP; edge computing; humanoid robot vision; universal scan; 3D modeling; digital twin |
+| Author / advisor | Masked |
+
+
 > Author and advisor names are masked. This paper includes scientific/technical nomenclature, mathematical formulations, and a paper structure. Chinese version: [PAPER.md](PAPER.md); concise version: [CONCISE.md](CONCISE.md).
 
 ### Abstract
