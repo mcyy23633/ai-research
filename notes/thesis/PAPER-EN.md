@@ -59,6 +59,11 @@ YOLO26n, Ultralytics 8.4.245, PyTorch 2.6.0+cu124, Python 3.12.10, NVIDIA GeForc
 
 Experiment C details: mAP50-95 80.55%, F1 0.9279, model size 5.193 MiB, 2,536,316 parameters, 5.4 GFLOPs, batch-1 measured 52.89 FPS (18.91 ms/frame latency). Class ship_0 has only 1 box in the full dataset and no validation instance, so it cannot be evaluated; ship_4 is weakest (AP50 0.915).
 
+### 4.1 YOLOv4 Measured Baseline (2026-12-20, Experiment D)
+Zero-shot inference with locally archived YOLOv4 COCO pretrained weights (Darknet, 257,717,640 bytes, ~245.8 MiB) on the same validation set (536 images, 1,077 boxes, 6 classes collapsed to boat), OpenCV 4.10 DNN CPU, 416x416, conf=0.25, IoU=0.50: AP50 **88.20%**, Precision **0.7596**, Recall **0.9155**, F1 **0.8303**, TP=986, FP=312, FN=91, mean confidence 0.621, 3.14 FPS (319 ms/image, CPU). Note: COCO pretrained without ship fine-tuning, unlike Experiment C YOLO26n ship fine-tuned (97.16%, 5.193 MiB, 52.89 FPS GPU); conditions differ and must not be conflated. Value: old architecture already has usable recall zero-shot, but false positives (FP=312) and model size (~47x) lag clearly.
+
+**Recommendations**: (1) deploy YOLO26n edge build; keep YOLOv4 for history/teaching; (2) if v4 is required, fine-tune on ship data, calibrate conf threshold, accelerate with TensorRT FP16; (3) old Darknet CUDA binary outputs all zeros on RTX 3080 (suspected arch incompatibility); reproduce with OpenCV 4.x DNN or rebuild Darknet; OpenCV 5 removed readNetFromDarknet.
+
 ### 5. Discussion and Limitations
 Waves may be misclassified as vessels; distant small ships yield lower confidence; class imbalance makes rare ship types unreliable; single-image confidence is not overall mAP. Video frames (9,086 retained) and archive annotations will be merged and deduplicated in the next round, keeping the validation set unchanged to prevent data leakage.
 

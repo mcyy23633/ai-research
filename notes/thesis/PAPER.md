@@ -60,6 +60,11 @@ YOLO26n、Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、NVIDIA Ge
 
 實驗 C 細節：mAP50-95 80.55%、F1 0.9279、模型 5.193 MiB、參數 2,536,316、5.4 GFLOPs、batch-1 實測 52.89 FPS（延遲 18.91 ms/張）。ship_0 全資料僅 1 框、驗證集無實例，無法評估；ship_4 最弱（AP50 0.915）。
 
+### 4.1 YOLOv4 實測對照（2026-12-20，Experiment D）
+以本機保存之 YOLOv4 COCO 預訓練權重（Darknet，257,717,640 bytes，約 245.8 MiB）於同一驗證集（536 張、1,077 框，6 類合併為單一 boat 類）零樣本（zero-shot）推論，OpenCV 4.10 DNN CPU、輸入 416×416、conf=0.25、IoU=0.50：AP50 **88.20%**、Precision **0.7596**、Recall **0.9155**、F1 **0.8303**、TP=986、FP=312、FN=91、平均信心 0.621、3.14 FPS（延遲 319 ms/張，CPU）。注意：此為 COCO 預訓練未以船舶資料微調（fine-tuning），與實驗 C 之 YOLO26n 船舶微調（97.16%、5.193 MiB、52.89 FPS GPU）條件不同，不可直接混比；其價值在證明舊架構零樣本已有可用召回，但誤檢（FP=312）與模型大小（約 47 倍）明顯落後。
+
+**建議**：(1) 部署選 YOLO26n 邊緣版，YOLOv4 僅作歷史對照與教學；(2) 若必須用 v4，先以船舶資料微調並降 conf 門檻校準 Precision/Recall，再以 TensorRT FP16 加速；(3) 舊 Darknet CUDA 執行檔在 RTX 3080 上輸出全零（疑似架構不相容），重現請用 OpenCV 4.x DNN 或重編 Darknet；OpenCV 5 已移除 readNetFromDarknet。
+
 ### 5. 討論與限制（Discussion and Limitations）
 浪花可能誤判為船舶；遠處小船信心分數較低；類別不平衡（class imbalance）使稀有船型不可靠；單張圖信心分數不等於整體 mAP。影片抽幀 9,086 張與壓縮檔有效標註將於下一輪合併去重再訓，驗證集保持不變以防資料洩漏（data leakage）。
 

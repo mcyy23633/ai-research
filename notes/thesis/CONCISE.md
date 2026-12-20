@@ -242,3 +242,7 @@ print(metrics.box.map50, metrics.box.map, metrics.box.mp, metrics.box.mr)
 ```
 
 `ship_clean.yaml`：train/val 路徑＋`names: {0: ship_0, 1: ship_1, 2: ship_2, 3: ship_3, 4: ship_4, 5: ship_5}`。標註格式每行 `class x_center y_center width height`（正規化 0–1）。
+
+
+## YOLOv4 實測（2026-12-20）
+COCO 預訓練零樣本、val 536 張/1,077 框合併 boat、OpenCV4 CPU 416：AP50 **88.20%**、P 0.7596、R 0.9155、F1 0.8303、TP986/FP312/FN91、3.14 FPS、權重 245.8 MiB。未船舶微調，與 YOLO26n 微調 97.16%/5.193MiB/52.89FPS 條件不同。建議部署用 YOLO26n，v4 作對照教學；舊 Darknet CUDA 在 3080 全零，用 OpenCV4 重現。
