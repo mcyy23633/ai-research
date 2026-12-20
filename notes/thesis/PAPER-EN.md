@@ -1,6 +1,6 @@
-# Automatic Ship Monitoring System Based on the YOLO Model
+# 自動船舶監測系統
 
-## English
+## Automatic Ship Monitoring System (English)
 
 > Author and advisor names are masked. This paper includes scientific/technical nomenclature, mathematical formulations, and a paper structure. Chinese version: [PAPER.md](PAPER.md); concise version: [CONCISE.md](CONCISE.md).
 

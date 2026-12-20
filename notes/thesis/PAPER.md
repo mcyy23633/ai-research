@@ -1,6 +1,6 @@
 # 自動船舶監測系統
 
-## Automatic Ship Monitoring System Based on YOLO Model（中文）
+## 中文版
 
 > 作者／教授姓名已遮蔽。本文包含學名（scientific / technical nomenclature）、數學公式與論文結構；英文版見 [PAPER-EN.md](PAPER-EN.md)，精簡版見 [CONCISE.md](CONCISE.md)。
 
