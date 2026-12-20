@@ -73,6 +73,17 @@ Modern YOLO26n outperforms the original thesis model in accuracy, speed, and mod
 ### Extension: Universal Scan, 3D Modeling and Digital Twin
 Ship detection will not gain more data, so the main line moves to a general version: Universal Scan, built on the image-recognition app, recognizes all things (people, objects, ships, equipment, obstacles, environment) and builds 3D models of scanned targets (PLY point cloud, OBJ mesh, glTF scene), synchronized as a digital twin for both humans (QGIS map and info panel, phone location as observation point) and robots (structured JSON, obstacle and grasp inputs). Binding to this paper, pipeline, dual modes, metrics and honest limits: [../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md). Single-image 3D is an estimate; accurate modeling needs multi-view images or depth sensing; low confidence never triggers physical robot action.
 
+### Interactive Demo: Image Recognition App
+
+<p align="center"><img src="images/app-concept.svg" width="900" alt="Image recognition app concept: camera ship detection, ship info panel, QGIS map"></p>
+<p align="center"><i>Figure: target UI concept for the image recognition app (generated mockup, not a measured screenshot; ship name, identifiers and coordinates masked; values are layout illustration only).</i></p>
+
+Readers can experience this research directly: **[Open the Image Recognition App](https://muse.ai/s/ying-xiang-bian-shi-app-xdxs7alxevxtqxoxz/UIRwKhNxt2lHzsvPeSQOyo1KGzt1q6-vX6j6br0FPwI)**
+
+How to use: (1) open the link on a phone or desktop browser; (2) allow camera and location permissions (location feeds the QGIS mini-map showing your current position); (3) point the camera at people, everyday objects or ships for real-time boxes with class and confidence, with class filters and a confidence threshold; uploading a photo also works. When a ship is detected, the top-right panel shows ship analysis and information, the QGIS mini-map shows phone location and the estimated ship position, and GeoJSON can be exported for QGIS; screenshots support manual AIS comparison.
+
+Honest limits: in-app ship position is estimated from observation point (phone location) plus bearing and distance, and is labeled as an **estimate, not live AIS position**; commercial AIS maps are not scraped without authorization and are for manual screenshot comparison only. The app is an interactive demonstration of the paper pipeline (detect, track, decide, QGIS comparison); its demo model differs from the Experiment C YOLO26n ship fine-tuned model, and in-app confidence is not the paper mAP.
+
 ### References (selected)
 - Redmon, J. et al. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016.
 - Bochkovskiy, A. et al. YOLOv4: Optimal Speed and Accuracy of Object Detection. arXiv:2004.10934, 2020.

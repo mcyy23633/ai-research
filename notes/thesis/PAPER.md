@@ -74,6 +74,17 @@ YOLO26n、Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、NVIDIA Ge
 ### 7. 延伸：萬能掃描、3D 建模與數位孿生（Universal Scan, 3D Modeling and Digital Twin）
 船舶偵測之後不會有更多資料，主線轉移到比較通用的版本：以影像辨識 APP 為基礎的「萬能掃描」，對象擴到所有事物（人、物、船隻、設備、障礙與環境），偵測＋分割＋深度＋多視角重建，把掃描對象建立 3D 模型（點雲 PLY、網格 OBJ、場景 glTF），同步成數位孿生（digital twin），同時給人看（QGIS 地圖與資訊面板，手機定位為觀測點）與給機器人用（結構化 JSON、障礙與抓取輸入）。此延伸與本論文的綁定關係、管線、雙模式、驗證指標（分割 IoU、深度誤差、Chamfer distance、姿態誤差、孿生同步延遲）與誠實邊界，見 [../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md)。單張影像生成的 3D 只是估計，精確建模需多視角或深度感測；低信心不觸發機器人實體動作。
 
+### 8. 互動體驗：影像辨識 APP（Interactive Demo）
+
+<p align="center"><img src="images/app-concept.svg" width="900" alt="影像辨識 APP 概念示意：攝影機辨識船隻、右上角船隻資訊、QGIS 地圖"></p>
+<p align="center"><i>圖：影像辨識 APP 目標介面概念圖（生成示意，非實測截圖；船名、識別碼與座標已遮蔽，圖中數值僅為版面示意）。</i></p>
+
+看論文的人可以直接用 APP 體驗本研究：**[開啟影像辨識 APP](https://muse.ai/s/ying-xiang-bian-shi-app-xdxs7alxevxtqxoxz/UIRwKhNxt2lHzsvPeSQOyo1KGzt1q6-vX6j6br0FPwI)**
+
+使用方式：(1) 用手機或電腦瀏覽器開啟連結；(2) 允許攝影機與定位權限（定位供 QGIS 小窗顯示你的目前位置）；(3) 將鏡頭對準人、日常物件或船隻，即時畫框標示類別與信心值，可篩選類別、調整信心門檻；沒有攝影機時也可上傳照片辨識。偵測到船隻時，右上角顯示船隻分析與資訊面板，QGIS 地圖小窗顯示手機定位與估算船位，並可匯出 GeoJSON 供 QGIS 使用、以下載截圖做 AIS 人工對照。
+
+誠實邊界：APP 內船位由觀測點（手機定位）＋方位＋距離推算，明確標示為**估算位置，非 AIS 即時船位**；商業 AIS 地圖不做未授權爬蟲，僅供人工截圖對照。此 APP 為論文管線（偵測 → 追蹤 → 決策 → QGIS 對照）的互動展示，體驗用模型與論文實驗 C 之 YOLO26n 船舶微調模型不同，APP 信心值不等於論文 mAP。
+
 ### 參考文獻（References，節選）
 - Redmon, J. et al. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016.
 - Bochkovskiy, A. et al. YOLOv4: Optimal Speed and Accuracy of Object Detection. arXiv:2004.10934, 2020.

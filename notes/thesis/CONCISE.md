@@ -252,3 +252,11 @@ COCO 預訓練零樣本、val 536 張/1,077 框合併 boat、OpenCV4 CPU 416：A
 船舶資料到頂後轉通用版：影像辨識 APP 擴成「萬能掃描」，所有事物都辨識，
 掃描對象建立 3D 模型並同步數位孿生，給人看（QGIS＋資訊面板）也給機器人用。
 綁定規格：[../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md)
+
+
+## 互動體驗：影像辨識 APP
+
+<p align="center"><img src="images/app-concept.svg" width="900" alt="影像辨識 APP 概念示意"></p>
+<p align="center"><i>APP 目標介面概念圖（生成示意，非實測截圖；船名、識別碼與座標已遮蔽）。</i></p>
+
+直接體驗研究：**[開啟影像辨識 APP](https://muse.ai/s/ying-xiang-bian-shi-app-xdxs7alxevxtqxoxz/UIRwKhNxt2lHzsvPeSQOyo1KGzt1q6-vX6j6br0FPwI)** — 允許攝影機與定位，對準人、物件或船隻即時辨識（也可上傳照片）；右上角船隻資訊面板＋QGIS 小窗顯示手機定位與估算船位（估算，非 AIS 即時船位），可匯出 GeoJSON、截圖做 AIS 人工對照。APP 體驗模型與論文 YOLO26n 微調模型不同，信心值不等於 mAP。
