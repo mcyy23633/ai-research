@@ -20,7 +20,8 @@
 3. Person / object / hospital-equipment classes for humanoid vision.
 4. Thor edge deployment profile: ONNX -> TensorRT FP16, end-to-end latency budget.
 5. ROS / robot-controller sink consuming `FrameResult`.
-6. Versioned releases and changelog so other developers can pin an interface version.
+6. Universal Scan: all-object recognition + segmentation + depth + multi-view 3D reconstruction (PLY/OBJ/glTF) + digital-twin sync, dual human/robot modes. See UNIVERSAL-SCAN-3D-TWIN.md.
+7. Versioned releases and changelog so other developers can pin an interface version.
 
 ## Not claimed yet
 

@@ -7,7 +7,7 @@
 ### 摘要（Abstract）
 本研究以即時物件偵測（real-time object detection）之 YOLO（You Only Look Once）卷積神經網路（Convolutional Neural Network, CNN）為核心，結合船舶自動識別系統（Automatic Identification System, AIS），建構自動船舶監測系統。原始實驗以 YOLOv3 於 10 類船舶達 mAP@IoU=0.50 為 90.66%，6 類細分船型為 49.43%。2026 年以 YOLO26n 重新訓練（清洗後 3,579 組、7,321 框），達 mAP50 97.16%、mAP50-95 80.55%、Precision 93.38%、Recall 92.43%、52.89 FPS。
 
-**關鍵詞（Keywords）**：YOLO；卷積神經網路 CNN；物件偵測；AIS；mAP；邊緣運算（edge computing）；人形機器人視覺（humanoid robot vision）
+**關鍵詞（Keywords）**：YOLO；卷積神經網路 CNN；物件偵測；AIS；mAP；邊緣運算（edge computing）；人形機器人視覺（humanoid robot vision）；萬能掃描（universal scan）；3D 建模（3D modeling）；數位孿生（digital twin）
 
 ### 1. 緒論（Introduction）
 船舶監測傳統依賴人工瞭望，易漏看遠處小船與夜間目標。本研究以攝影機影像自動偵測船舶位置與類別，並以 AIS 資料對照船隻身分，產出監測與警示；同管線可轉移至人形機器人視覺，辨識人、物體與障礙。
@@ -69,7 +69,10 @@ YOLO26n、Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、NVIDIA Ge
 浪花可能誤判為船舶；遠處小船信心分數較低；類別不平衡（class imbalance）使稀有船型不可靠；單張圖信心分數不等於整體 mAP。影片抽幀 9,086 張與壓縮檔有效標註將於下一輪合併去重再訓，驗證集保持不變以防資料洩漏（data leakage）。
 
 ### 6. 結論（Conclusion）
-現代 YOLO26n 在準確率、速度與模型大小全面優於論文原始版本。船舶監測管線可轉移至人形機器人視覺（humanoid robot vision）與醫院場域之人、物、障礙辨識，配合邊緣運算（ONNX → TensorRT, FP16）即時部署。
+現代 YOLO26n 在準確率、速度與模型大小全面優於論文原始版本。船舶監測管線可轉移至人形機器人視覺（humanoid robot vision）；萬能掃描（universal scan）；3D 建模（3D modeling）；數位孿生（digital twin）與醫院場域之人、物、障礙辨識，配合邊緣運算（ONNX → TensorRT, FP16）即時部署。
+
+### 7. 延伸：萬能掃描、3D 建模與數位孿生（Universal Scan, 3D Modeling and Digital Twin）
+船舶偵測之後不會有更多資料，主線轉移到比較通用的版本：以影像辨識 APP 為基礎的「萬能掃描」，對象擴到所有事物（人、物、船隻、設備、障礙與環境），偵測＋分割＋深度＋多視角重建，把掃描對象建立 3D 模型（點雲 PLY、網格 OBJ、場景 glTF），同步成數位孿生（digital twin），同時給人看（QGIS 地圖與資訊面板，手機定位為觀測點）與給機器人用（結構化 JSON、障礙與抓取輸入）。此延伸與本論文的綁定關係、管線、雙模式、驗證指標（分割 IoU、深度誤差、Chamfer distance、姿態誤差、孿生同步延遲）與誠實邊界，見 [../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md)。單張影像生成的 3D 只是估計，精確建模需多視角或深度感測；低信心不觸發機器人實體動作。
 
 ### 參考文獻（References，節選）
 - Redmon, J. et al. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016.

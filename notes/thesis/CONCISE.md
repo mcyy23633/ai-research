@@ -246,3 +246,9 @@ print(metrics.box.map50, metrics.box.map, metrics.box.mp, metrics.box.mr)
 
 ## YOLOv4 實測（2026-12-20）
 COCO 預訓練零樣本、val 536 張/1,077 框合併 boat、OpenCV4 CPU 416：AP50 **88.20%**、P 0.7596、R 0.9155、F1 0.8303、TP986/FP312/FN91、3.14 FPS、權重 245.8 MiB。未船舶微調，與 YOLO26n 微調 97.16%/5.193MiB/52.89FPS 條件不同。建議部署用 YOLO26n，v4 作對照教學；舊 Darknet CUDA 在 3080 全零，用 OpenCV4 重現。
+
+## 延伸：萬能掃描 → 3D 建模與數位孿生
+
+船舶資料到頂後轉通用版：影像辨識 APP 擴成「萬能掃描」，所有事物都辨識，
+掃描對象建立 3D 模型並同步數位孿生，給人看（QGIS＋資訊面板）也給機器人用。
+綁定規格：[../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md)

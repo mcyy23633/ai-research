@@ -94,3 +94,11 @@ ship type; publish redacted results only. Commercial AIS maps forbid
 unauthorised scraping, so manual comparison uses screenshot analysis
 (read visible fields only, never commit screenshots/identifiers).
 See [docs/PORT-AIS.md](docs/PORT-AIS.md) and `examples/port_match.py`.
+
+## Universal Scan: 3D modeling and digital twin
+
+Bound to the thesis as its general-purpose extension: recognize all things,
+build 3D models of scanned targets, synchronize a digital twin for humans
+(QGIS + info panel) and robots (structured JSON). Ship detection is the first
+validated domain, not the endpoint. See
+[docs/UNIVERSAL-SCAN-3D-TWIN.md](docs/UNIVERSAL-SCAN-3D-TWIN.md).

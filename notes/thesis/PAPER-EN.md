@@ -70,6 +70,9 @@ Waves may be misclassified as vessels; distant small ships yield lower confidenc
 ### 6. Conclusion
 Modern YOLO26n outperforms the original thesis model in accuracy, speed, and model size. The ship monitoring pipeline transfers to humanoid robot vision and hospital environments for people, object, and obstacle recognition, deployed in real time via edge computing (ONNX to TensorRT, FP16).
 
+### Extension: Universal Scan, 3D Modeling and Digital Twin
+Ship detection will not gain more data, so the main line moves to a general version: Universal Scan, built on the image-recognition app, recognizes all things (people, objects, ships, equipment, obstacles, environment) and builds 3D models of scanned targets (PLY point cloud, OBJ mesh, glTF scene), synchronized as a digital twin for both humans (QGIS map and info panel, phone location as observation point) and robots (structured JSON, obstacle and grasp inputs). Binding to this paper, pipeline, dual modes, metrics and honest limits: [../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md](../vision-platform/docs/UNIVERSAL-SCAN-3D-TWIN.md). Single-image 3D is an estimate; accurate modeling needs multi-view images or depth sensing; low confidence never triggers physical robot action.
+
 ### References (selected)
 - Redmon, J. et al. You Only Look Once: Unified, Real-Time Object Detection. CVPR 2016.
 - Bochkovskiy, A. et al. YOLOv4: Optimal Speed and Accuracy of Object Detection. arXiv:2004.10934, 2020.
