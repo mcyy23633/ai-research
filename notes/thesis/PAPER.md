@@ -22,7 +22,7 @@
 > 作者／教授姓名已遮蔽。本文包含學名（scientific / technical nomenclature）、數學公式與論文結構；英文版見 [PAPER-EN.md](PAPER-EN.md)，精簡版見 [CONCISE.md](CONCISE.md)。
 
 ### 摘要（Abstract）
-本研究以即時物件偵測（real-time object detection）之 YOLO（You Only Look Once）卷積神經網路（Convolutional Neural Network, CNN）為核心，結合船舶自動識別系統（Automatic Identification System, AIS），建構自動船舶監測系統。原始實驗以 YOLOv3 於 10 類船舶達 mAP@IoU=0.50 為 90.66%，6 類細分船型為 49.43%。2026 年以 YOLO26n 重新訓練（清洗後 3,579 組、7,321 框），達 mAP50 97.16%、mAP50-95 80.55%、Precision 93.38%、Recall 92.43%、52.89 FPS。
+本研究以即時物件偵測（real-time object detection）之 YOLO（You Only Look Once）卷積神經網路（Convolutional Neural Network, CNN）為核心，結合船舶自動識別系統（Automatic Identification System, AIS），建構自動船舶監測系統。原始實驗以 YOLOv3 於 10 類船舶達 mAP@IoU=0.50 為 90.66%，6 類細分船型為 49.43%。2026 年以 YOLO26n 重新訓練（清洗後 3,579 組、7,321 框），達 mAP50 97.16%、mAP50-95 80.55%、Precision 93.38%、Recall 92.43%、52.89 FPS。下一輪加入影片抽幀偽標註（pseudo-labelling）擴充至 train 8,831／val 526，mAP50 97.09% 近持平，Recall 提升至 95.36%，最弱類 ship_4 的 Recall 由 77.64% 提升至 85.1%。
 
 **關鍵詞（Keywords）**：YOLO；卷積神經網路 CNN；物件偵測；AIS；mAP；邊緣運算（edge computing）；人形機器人視覺（humanoid robot vision）；萬能掃描（universal scan）；3D 建模（3D modeling）；數位孿生（digital twin）
 
@@ -74,6 +74,7 @@ YOLO26n、Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、NVIDIA Ge
 | A（論文原始） | YOLOv3 | 10 | 90.66% | 0.91 | 0.84 |
 | B（論文原始） | YOLOv3/v4 期 | 6 | 49.43% | 0.48 | 0.81 |
 | C（2026 重訓） | YOLO26n | 6 (ship_0–ship_5) | **97.16%** | **0.9338** | **0.9243** |
+| E（2026 影片偽標註擴充） | YOLO26n | 6 (ship_0–ship_5) | **97.09%** | **0.9385** | **0.9536** |
 
 實驗 C 細節：mAP50-95 80.55%、F1 0.9279、模型 5.193 MiB、參數 2,536,316、5.4 GFLOPs、batch-1 實測 52.89 FPS（延遲 18.91 ms/張）。ship_0 全資料僅 1 框、驗證集無實例，無法評估；ship_4 最弱（AP50 0.915）。
 
@@ -82,8 +83,25 @@ YOLO26n、Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、NVIDIA Ge
 
 **建議**：(1) 部署選 YOLO26n 邊緣版，YOLOv4 僅作歷史對照與教學；(2) 若必須用 v4，先以船舶資料微調並降 conf 門檻校準 Precision/Recall，再以 TensorRT FP16 加速；(3) 舊 Darknet CUDA 執行檔在 RTX 3080 上輸出全零（疑似架構不相容），重現請用 OpenCV 4.x DNN 或重編 Darknet；OpenCV 5 已移除 readNetFromDarknet。
 
+### 4.2 下一輪：影片偽標註擴充（2026-12-20，Experiment E）
+
+流程：70 支船舶影片抽幀保留 9,086 張，以實驗 C 模型偽標註（pseudo-labelling）5,844 張、10,786 框；與清洗標註合併去重後 dataset_next 為 train 8,831（清洗標註 3,023＋影片偽標註 5,808）／val 526。訓練設定與實驗 C 相同以利對照（YOLO26n、epochs 上限 100、imgsz=640、batch=16、patience=20、cache=ram、amp、workers=0、seed=42；Ultralytics 8.4.245、PyTorch 2.6.0+cu124、Python 3.12.10、RTX 3080）。訓練於 epoch 90 提前停止（early stopping），best epoch 為 70，耗時約 3.348 小時。
+
+| 指標 | 實驗 C（clean） | 實驗 E（dataset_next） | 差異 |
+|---|---:|---:|---:|
+| 訓練資料 | 3,043 張 | 8,831 張 | 約 2.9 倍 |
+| 驗證集 | 536 張 | 526 張 | 略不同，非完全同集 |
+| mAP50 | 97.16% | **97.09%** | -0.07 pp，幾乎持平 |
+| mAP50-95 | 80.55% | **81.11%** | +0.56 pp，框更準 |
+| Precision | 93.38% | **93.85%** | +0.47 pp，誤報略少 |
+| Recall | 92.43% | **95.36%** | +2.93 pp，漏檢明顯減少 |
+| F1 | 92.79% | **約 94.54%** | +1.75 pp |
+| FPS（batch 1） | 52.89 | 未測 | 不可直接比較 |
+
+每類 AP50：ship_1 0.986、ship_2 0.999、ship_3 0.963、ship_4 **0.926**（Recall **0.851**，優於實驗 C 的 AP50 0.915／Recall 0.776）、ship_5 0.980；ship_0 驗證集仍無樣本，無法評估，屬資料本身缺失而非模型問題。解讀：mAP50 已貼近 97% 天花板且偽標註帶噪聲、驗證集張數略不同，持平不代表退步；主要收穫是 Recall 與最弱類 ship_4 補強，對監測用途（少漏船）價值高於 mAP50 再增 0.1 pp。類別名維持 ship_0–ship_5，原始編號對照船型未驗證，不亂標船型名。
+
 ### 5. 討論與限制（Discussion and Limitations）
-浪花可能誤判為船舶；遠處小船信心分數較低；類別不平衡（class imbalance）使稀有船型不可靠；單張圖信心分數不等於整體 mAP。影片抽幀 9,086 張與壓縮檔有效標註將於下一輪合併去重再訓，驗證集保持不變以防資料洩漏（data leakage）。
+浪花可能誤判為船舶；遠處小船信心分數較低；類別不平衡（class imbalance）使稀有船型不可靠；單張圖信心分數不等於整體 mAP。實驗 E 已合併影片偽標註再訓；驗證集與實驗 C 略不同（526 vs 536 張），且偽標註含模型自身偏差，跨場景／時間切分的獨立測試集仍待建立，以防資料洩漏（data leakage）與高估泛化。
 
 ### 6. 結論（Conclusion）
 現代 YOLO26n 在準確率、速度與模型大小全面優於論文原始版本。船舶監測管線可轉移至人形機器人視覺（humanoid robot vision）；萬能掃描（universal scan）；3D 建模（3D modeling）；數位孿生（digital twin）與醫院場域之人、物、障礙辨識，配合邊緣運算（ONNX → TensorRT, FP16）即時部署。

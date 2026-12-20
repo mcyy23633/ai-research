@@ -22,7 +22,7 @@ Thesis link：https://hdl.handle.net/11296/stzf7g
 > Author and advisor names are masked. This paper includes scientific/technical nomenclature, mathematical formulations, and a paper structure. Chinese version: [PAPER.md](PAPER.md); concise version: [CONCISE.md](CONCISE.md).
 
 ### Abstract
-This study builds an automatic ship monitoring system based on YOLO (You Only Look Once), a real-time object detection Convolutional Neural Network (CNN), combined with the Automatic Identification System (AIS) for vessel identity cross-checking. Original experiments with YOLOv3 reached mAP@IoU=0.50 of 90.66% on 10 ship classes and 49.43% on 6 fine-grained classes. Retraining in 2026 with YOLO26n on a cleaned dataset (3,579 pairs, 7,321 boxes) achieved mAP50 97.16%, mAP50-95 80.55%, Precision 93.38%, Recall 92.43%, and 52.89 FPS.
+This study builds an automatic ship monitoring system based on YOLO (You Only Look Once), a real-time object detection Convolutional Neural Network (CNN), combined with the Automatic Identification System (AIS) for vessel identity cross-checking. Original experiments with YOLOv3 reached mAP@IoU=0.50 of 90.66% on 10 ship classes and 49.43% on 6 fine-grained classes. Retraining in 2026 with YOLO26n on a cleaned dataset (3,579 pairs, 7,321 boxes) achieved mAP50 97.16%, mAP50-95 80.55%, Precision 93.38%, Recall 92.43%, and 52.89 FPS. A follow-up round adding pseudo-labelled video frames (train 8,831 / val 526) kept mAP50 nearly flat at 97.09% while raising Recall to 95.36% and weakest-class ship_4 Recall from 77.64% to 85.1%.
 
 **Keywords**: YOLO; Convolutional Neural Network (CNN); object detection; AIS; mAP; edge computing; humanoid robot vision
 
@@ -73,6 +73,7 @@ YOLO26n, Ultralytics 8.4.245, PyTorch 2.6.0+cu124, Python 3.12.10, NVIDIA GeForc
 | A (original thesis) | YOLOv3 | 10 | 90.66% | 0.91 | 0.84 |
 | B (original thesis) | YOLOv3/v4 era | 6 | 49.43% | 0.48 | 0.81 |
 | C (2026 retraining) | YOLO26n | 6 (ship_0-ship_5) | **97.16%** | **0.9338** | **0.9243** |
+| E (2026 pseudo-labelled video expansion) | YOLO26n | 6 (ship_0-ship_5) | **97.09%** | **0.9385** | **0.9536** |
 
 Experiment C details: mAP50-95 80.55%, F1 0.9279, model size 5.193 MiB, 2,536,316 parameters, 5.4 GFLOPs, batch-1 measured 52.89 FPS (18.91 ms/frame latency). Class ship_0 has only 1 box in the full dataset and no validation instance, so it cannot be evaluated; ship_4 is weakest (AP50 0.915).
 
@@ -81,8 +82,25 @@ Zero-shot inference with locally archived YOLOv4 COCO pretrained weights (Darkne
 
 **Recommendations**: (1) deploy YOLO26n edge build; keep YOLOv4 for history/teaching; (2) if v4 is required, fine-tune on ship data, calibrate conf threshold, accelerate with TensorRT FP16; (3) old Darknet CUDA binary outputs all zeros on RTX 3080 (suspected arch incompatibility); reproduce with OpenCV 4.x DNN or rebuild Darknet; OpenCV 5 removed readNetFromDarknet.
 
+### 4.2 Follow-up: Pseudo-labelled Video Expansion (2026-12-20, Experiment E)
+
+Pipeline: 9,086 frames retained from 70 ship videos; the Experiment C model pseudo-labelled 5,844 frames with 10,786 boxes. After merging and deduplication, dataset_next contains train 8,831 (3,023 cleaned annotations + 5,808 pseudo-labelled video frames) / val 526. Training settings matched Experiment C for comparability (YOLO26n, up to 100 epochs, imgsz=640, batch=16, patience=20, cache=ram, amp, workers=0, seed=42; Ultralytics 8.4.245, PyTorch 2.6.0+cu124, Python 3.12.10, RTX 3080). Training early-stopped at epoch 90 with best epoch 70 after about 3.348 hours.
+
+| Metric | Experiment C (clean) | Experiment E (dataset_next) | Difference |
+|---|---:|---:|---:|
+| Training images | 3,043 | 8,831 | about 2.9x |
+| Validation images | 536 | 526 | slightly different set |
+| mAP50 | 97.16% | **97.09%** | -0.07 pp, nearly flat |
+| mAP50-95 | 80.55% | **81.11%** | +0.56 pp, tighter boxes |
+| Precision | 93.38% | **93.85%** | +0.47 pp, slightly fewer false positives |
+| Recall | 92.43% | **95.36%** | +2.93 pp, clearly fewer misses |
+| F1 | 92.79% | **about 94.54%** | +1.75 pp |
+| FPS (batch 1) | 52.89 | not measured | not directly comparable |
+
+Per-class AP50: ship_1 0.986, ship_2 0.999, ship_3 0.963, ship_4 **0.926** (Recall **0.851**, up from AP50 0.915 / Recall 0.776 in Experiment C), ship_5 0.980; ship_0 still has no validation instance and cannot be evaluated, which is a data gap rather than a model result. Interpretation: mAP50 is already near a 97% ceiling, pseudo-labels carry noise, and the validation set differs slightly, so flat mAP50 is not a regression; the real gain is Recall and the weakest class ship_4, which matters more for monitoring (missing fewer vessels) than another 0.1 pp of mAP50. Class names remain ship_0-ship_5 because the original ship-type mapping is unverified.
+
 ### 5. Discussion and Limitations
-Waves may be misclassified as vessels; distant small ships yield lower confidence; class imbalance makes rare ship types unreliable; single-image confidence is not overall mAP. Video frames (9,086 retained) and archive annotations will be merged and deduplicated in the next round, keeping the validation set unchanged to prevent data leakage.
+Waves may be misclassified as vessels; distant small ships yield lower confidence; class imbalance makes rare ship types unreliable; single-image confidence is not overall mAP. Experiment E has merged pseudo-labelled video frames; its validation set differs slightly from Experiment C (526 vs 536 images) and pseudo-labels carry model bias, so an independent scene/time-split test set is still needed to prevent data leakage and overestimated generalization.
 
 ### 6. Conclusion
 Modern YOLO26n outperforms the original thesis model in accuracy, speed, and model size. The ship monitoring pipeline transfers to humanoid robot vision and hospital environments for people, object, and obstacle recognition, deployed in real time via edge computing (ONNX to TensorRT, FP16).

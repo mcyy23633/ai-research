@@ -261,6 +261,23 @@ print(metrics.box.map50, metrics.box.map, metrics.box.mp, metrics.box.mr)
 `ship_clean.yaml`：train/val 路徑＋`names: {0: ship_0, 1: ship_1, 2: ship_2, 3: ship_3, 4: ship_4, 5: ship_5}`。標註格式每行 `class x_center y_center width height`（正規化 0–1）。
 
 
+## YOLO26 下一輪：影片偽標註擴充結果（2026-12-20，Experiment E）
+
+> 70 支船舶影片抽幀保留 9,086 張，實驗 C 模型偽標註 5,844 張／10,786 框；合併去重後 train 8,831（清洗標註 3,023＋影片偽標註 5,808）／val 526。設定同上一輪（YOLO26n、epochs 上限 100、imgsz 640、batch 16、patience 20、cache ram、amp、workers 0、seed 42），epoch 90 提前停止、best epoch 70、約 3.348 小時。敏感個資均未公開；類別名維持 ship_0–ship_5。
+
+| 指標 | 上一輪（clean） | 這一輪（dataset_next） | 差異 |
+|---|---:|---:|---:|
+| 訓練資料 | 3,043 張 | 8,831 張 | 約 2.9 倍 |
+| 驗證集 | 536 張 | 526 張 | 略不同，非完全同集 |
+| mAP50 | 97.16% | **97.09%** | -0.07 pp，幾乎持平 |
+| mAP50-95 | 80.55% | **81.11%** | +0.56 pp，框更準 |
+| Precision | 93.38% | **93.85%** | +0.47 pp |
+| Recall | 92.43% | **95.36%** | +2.93 pp，漏檢明顯減少 |
+| F1 | 92.79% | **約 94.54%** | +1.75 pp |
+| FPS（batch 1） | 52.89 | 未測 | 不可直接比較 |
+
+每類 AP50：ship_1 0.986、ship_2 0.999、ship_3 0.963、ship_4 **0.926**（Recall **0.851**，上一輪 AP50 0.915／Recall 0.776，最弱類補起來了）、ship_5 0.980；ship_0 驗證集仍無樣本、無法評估。mAP50 持平主因是已貼近 97% 天花板、偽標註帶噪聲、驗證集略不同；主要收穫在 Recall 與 ship_4，對監測少漏船更有價值。
+
 ## YOLOv4 實測（2026-12-20）
 COCO 預訓練零樣本、val 536 張/1,077 框合併 boat、OpenCV4 CPU 416：AP50 **88.20%**、P 0.7596、R 0.9155、F1 0.8303、TP986/FP312/FN91、3.14 FPS、權重 245.8 MiB。未船舶微調，與 YOLO26n 微調 97.16%/5.193MiB/52.89FPS 條件不同。建議部署用 YOLO26n，v4 作對照教學；舊 Darknet CUDA 在 3080 全零，用 OpenCV4 重現。
 
