@@ -117,15 +117,22 @@
 - 只辨識「是不是船」較準；細分船型更難。
 - AIS 對照可補足船隻身分，但自動交互分析仍待完成。
 
-## 現代建議（2026 更新）
+## 現代建議（2026-12-21 每週查核）
 
-| 面向 | 建議 |
+> 查核結論：現行主線維持 **YOLO26n**（本研究已實測，見文末），不回退 YOLO11；下一步比的是 YOLO26s 的精度／延遲取捨與邊緣量化損失，不是換架構。官方 COCO 數值（YOLO26n 40.9、YOLO26s 48.6 mAP50-95）只作型號排序參考，不可與本研究船舶 mAP 混比。
+
+| 面向 | 建議（2026-12-21） |
 |---|---|
-| 模型 | 新一代 YOLO（YOLO11 以後）小／中型號，比 mAP、FPS、大小 |
-| 任務 | 偵測＋追蹤減少閃爍；分割／pose 選配 |
-| 資料 | 半自動標註＋人工校正；切分防洩漏；補夜間雨霧逆光 |
-| 邊緣部署 | ONNX → TensorRT／OpenVINO／CoreML；FP16 優先 |
-| 安全 | 低信心不動作、本地推論保護隱私 |
+| 模型 | YOLO26n 為邊緣基準（NMS-free、移除 DFL、ProgLoss＋STAL 顧小目標）；延遲有餘裕再測 YOLO26s，同資料集比 mAP／FPS／模型大小 |
+| 版本 | 訓練基準鎖定 Ultralytics 8.4.245 保重現性；較新修訂版（如 8.4.251 的 LiteRT INT8 NPU 匯出、TensorRT 11 INT8 信心分數修正）先在獨立環境驗證再升級，不覆蓋基準 |
+| 任務 | 偵測＋追蹤減少閃爍；分割／pose／depth 為 YOLO26 同家族選配，依機器人需求加，不全開 |
+| 資料 | 半自動標註＋人工校正；以場景／時間切分防洩漏；補夜間、雨霧、逆光與遠處小船 |
+| Jetson 邊緣 | JetPack 7.2.2（CUDA 13.2.2、TensorRT 11.4.1、DeepStream 9.1）為現行基線；`.engine` 須在目標 GPU＋同 TensorRT 版本上建置，不可跨機搬用，換 JetPack 就重建 |
+| 量化順序 | 先 FP16（`quantize=16`）；INT8 僅在延遲／功耗需要時做，須用至少約 500 張具代表性的部署場景影像校準，並以 INT8 引擎自身 F1 曲線重選信心門檻——官方文件指出 YOLO26n–l INT8 約掉 1.7–2.9 mAP，且 n 版 INT8 引擎未必更小 |
+| 手機／其他邊緣 | Android 走 LiteRT INT8（靜態圖＋校準）、Apple 走 CoreML、Intel 走 OpenVINO；先以目標裝置實測延遲與 mAP 再定版 |
+| 安全 | 低信心不觸發動作、本地推論保護隱私、量化後重新驗證漏檢率（尤其最弱類別） |
+
+來源（2026-12-21 查核）：[Ultralytics YOLO26](https://www.ultralytics.com/yolo/yolo26)｜[TensorRT 匯出文件](https://docs.ultralytics.com/integrations/tensorrt)｜[YOLO26 on Jetson](https://docs.ultralytics.com/guides/nvidia-jetson)｜[NVIDIA JetPack 下載與版本](https://developer.nvidia.com/embedded/jetpack/downloads)
 
 <p align="center"><img src="images/yolo-old-vs-26.svg" width="900" alt="舊 YOLOv3 v4 與 YOLO26 對照"></p>
 <p align="center"><b>圖：舊版 vs YOLO26</b> — 錨框→無錨框、模型變小、邊緣可跑；YOLO26 最終數值見文末 2026-12-20 重啟訓練結果</p>
