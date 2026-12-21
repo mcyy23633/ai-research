@@ -13,15 +13,25 @@
 - Runnable quick start without GPU or model download.
 - Tests for tracking identity and the low-confidence safety gate.
 
+## v0.2 (done)
+
+- ByteTrack-style tracker adapter behind the same `Tracker` interface
+  (`vision_platform.bytetrack`, two-stage high/low-confidence association).
+- Person / object classes for humanoid vision (`PERSON_OBJECT_CLASSES`
+  COCO allowlist in `vision_platform.thor_profile`).
+- Thor edge deployment profile: TensorRT FP16 contract, end-to-end latency
+  budget, export command, and hardware validation checklist. Profile and
+  checklist only: not yet validated on physical Thor hardware.
+  See BYTETRACK-THOR.md.
+
 ## Next
 
-1. ByteTrack tracker adapter behind the same `Tracker` interface.
-2. Depth/context cross-check adapter (the humanoid equivalent of AIS cross-check).
-3. Person / object / hospital-equipment classes for humanoid vision.
-4. Thor edge deployment profile: ONNX -> TensorRT FP16, end-to-end latency budget.
-5. ROS / robot-controller sink consuming `FrameResult`.
-6. Universal Scan: all-object recognition + segmentation + depth + multi-view 3D reconstruction (PLY/OBJ/glTF) + digital-twin sync, dual human/robot modes. See UNIVERSAL-SCAN-3D-TWIN.md.
-7. Versioned releases and changelog so other developers can pin an interface version.
+1. Depth/context cross-check adapter (the humanoid equivalent of AIS cross-check).
+2. Hospital-equipment classes beyond the COCO person/object allowlist.
+3. Thor hardware validation run once the device is in hand.
+4. ROS / robot-controller sink consuming `FrameResult`.
+5. Universal Scan: all-object recognition + segmentation + depth + multi-view 3D reconstruction (PLY/OBJ/glTF) + digital-twin sync, dual human/robot modes. See UNIVERSAL-SCAN-3D-TWIN.md.
+6. Versioned releases and changelog so other developers can pin an interface version.
 
 ## Not claimed yet
 

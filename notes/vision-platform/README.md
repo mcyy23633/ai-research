@@ -33,6 +33,8 @@ Camera / video / image
 | `vision_platform.pipeline` | End-to-end orchestration | `VisionPipeline.process(frame) -> FrameResult` |
 | `vision_platform.port_data` | Kaohsiung port open-data parsing + YOLO match | `match_detection(...)` |
 | `vision_platform.screenshot` | Manual AIS comparison by screenshot analysis | `compare_screenshot(...)` |
+| `vision_platform.bytetrack` | ByteTrack-style two-stage association for person/object tracking | `ByteTrackTracker.update(detections) -> list[Track]` |
+| `vision_platform.thor_profile` | Jetson AGX Thor deployment contract (FP16 TensorRT, latency budget) | `ThorVisionProfile` |
 
 ## Quick start (no GPU, no model download)
 
@@ -49,11 +51,11 @@ The quick start uses a deterministic fake detector so the interface can be teste
 Install Ultralytics in your own environment, then:
 
 ```python
-from vision_platform import VisionPipeline, YoloDetector, SimpleTracker, ThresholdDecisionPolicy
+from vision_platform import VisionPipeline, YoloDetector, ByteTrackTracker, ThresholdDecisionPolicy
 
 pipeline = VisionPipeline(
     detector=YoloDetector("best.pt", confidence=0.35),
-    tracker=SimpleTracker(),
+    tracker=ByteTrackTracker(),
     policy=ThresholdDecisionPolicy(min_confidence=0.5),
 )
 result = pipeline.process("frame.jpg")
@@ -79,6 +81,7 @@ Safety rule: low-confidence detections must not trigger physical action. The def
 
 - [API and interface contract](docs/API.md)
 - [Roadmap to platform level](docs/ROADMAP.md)
+- [ByteTrack person/object tracking + Thor deployment profile](docs/BYTETRACK-THOR.md)
 - Thesis notes: `../thesis/CONCISE.md`, `../thesis/PAPER.md`, `../thesis/PAPER-EN.md`
 
 ## License note
