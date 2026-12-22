@@ -16,6 +16,7 @@
 | 7 | [raspberry-pi/README.md](raspberry-pi/README.md) | 樹莓派筆記（2017–2024） | 94 則：Docker、GPIO、Linux 指令、套件清單 |
 | 8 | [thesis/README.md](thesis/README.md) | 碩士論文筆記（2016–2024） | 91 則：YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
 | 9 | [exoskeleton-dual-mode.md](exoskeleton-dual-mode.md) | 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理 | 計畫階段 |
+| 10 | [vla-wam-so-arm101-thor.md](vla-wam-so-arm101-thor.md) | 從 VLA 到 WAM：SO-ARM101、Jetson AGX Thor 與人形 AI 的模型路線 | 研究筆記（2026-12-22） |
 
 ## 各篇筆記的內容
 
