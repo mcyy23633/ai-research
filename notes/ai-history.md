@@ -371,6 +371,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 - **2025 年 8 月 7 日**：OpenAI 發表 GPT-5，統一系統加路由器，依問題難度自動決定要快答還是慢慢想，上下文 40 萬 token。
 - **2025 年 11 月 18 日**：Google 發表 Gemini 3 Pro，發表當天就直接進 Google 搜尋的 AI Mode，主打推理、多模態和 Agent 能力；11 月 24 日 Anthropic 的 Claude Opus 4.5 在 SWE-bench 拿到 80.9%。
 - **2026 年 12 月 11 日**：OpenAI 發表 GPT-6.3 Astra，新一代旗艦模型，新增「持續模式」（Persistent mode），可在單一任務上連續工作數小時甚至超過一天，並能直接理解聲音和影片；同日 GPT-5、o3 系列退役，價格與 GPT-6.2 Astra 相同。
+- **2026 年 12 月 21 日**：Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6，價格與前代相同（Opus 每百萬 token 輸入 4 美元、輸出 20 美元；Sonnet 2／10 美元），Sonnet 5.6 成為免費版預設模型；Anthropic 自評 Opus 5.6 在 FrontierCode 2.0 Main 拿到 57.6%、Sonnet 5.6 拿到 52.1%，高於 GPT-6.3 Astra 的 44.1%，並同步推出可把文字、照片或草圖做成可精修 3D 模型的 Claude 3D Builds。Anthropic 表示曾延後 Opus 5.6 的公開發布以強化生物、資安、密碼學與 LLM 預訓練研究等高風險領域的防護。前沿模型發布開始與「先補防護、再公開」綁在一起。來源：[Anthropic 公告](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+- **2026 年 12 月 21 日**：OpenAI 推出 Voyager 計畫，只讓少數受邀企業與研究組織提前使用尚未公開的前沿模型，首個模型為 GPT-Ada；OpenAI 稱其在晶片設計、GPU kernel 最佳化、軟體工程、機器人控制與物理工程等任務上優於 GPT-6.3 Astra（皆為 OpenAI 自報、未經獨立驗證），並將其資安能力評為 Critical、生物／化學與 AI 自我改進能力評為 High，未公布價格與一般公開日期。前沿 AI 的取得方式，從公開發布進一步分出「邀請制先行」的一層。來源：[TrustTheBench 整理 OpenAI 公告與系統卡](https://trustthebench.com/news/openai-voyager-gpt-ada)
 
 ### AI Agent 和 RAG
 
