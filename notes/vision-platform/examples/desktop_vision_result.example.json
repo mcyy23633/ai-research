@@ -1,0 +1,80 @@
+{
+  "stage": "integration-demo/stage1-desktop-vision",
+  "generated_at": "2026-12-23T08:40:29.827701+00:00",
+  "source": "ship-photo (1280x720, redacted filename)",
+  "model": "yolo11n.onnx (onnxruntime, cloud verify)",
+  "tracker": "bytetrack",
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "image_size": [
+        1280,
+        720
+      ],
+      "detections": [
+        {
+          "label": "boat",
+          "class_id": 8,
+          "confidence": 0.5776,
+          "bbox_xyxy": [
+            545.6,
+            278.6,
+            648.5,
+            360.8
+          ],
+          "center_xy": [
+            597.1,
+            319.7
+          ],
+          "center_normalized": [
+            0.4665,
+            0.4441
+          ],
+          "track_id": null
+        },
+        {
+          "label": "boat",
+          "class_id": 8,
+          "confidence": 0.5625,
+          "bbox_xyxy": [
+            277.5,
+            279.7,
+            424.9,
+            403.4
+          ],
+          "center_xy": [
+            351.2,
+            341.5
+          ],
+          "center_normalized": [
+            0.2744,
+            0.4744
+          ],
+          "track_id": null
+        },
+        {
+          "label": "boat",
+          "class_id": 8,
+          "confidence": 0.5181,
+          "bbox_xyxy": [
+            0.5,
+            355.2,
+            194.8,
+            712.5
+          ],
+          "center_xy": [
+            97.7,
+            533.8
+          ],
+          "center_normalized": [
+            0.0763,
+            0.7414
+          ],
+          "track_id": null
+        }
+      ]
+    }
+  ],
+  "note": "雲端替代驗證：真實 YOLO11n 偵測（ONNX），單張照片無追蹤，track_id 為 null。正式版 desktop_vision.py 用 ultralytics+ByteTrack。"
+}

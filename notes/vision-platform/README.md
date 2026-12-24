@@ -82,6 +82,7 @@ Safety rule: low-confidence detections must not trigger physical action. The def
 - [API and interface contract](docs/API.md)
 - [Roadmap to platform level](docs/ROADMAP.md)
 - [ByteTrack person/object tracking + Thor deployment profile](docs/BYTETRACK-THOR.md)
+- [Desktop vision stage 1: YOLO + ByteTrack coordinate JSON](docs/DESKTOP-VISION.md) (`examples/desktop_vision.py`)
 - Thesis notes: `../thesis/CONCISE.md`, `../thesis/PAPER.md`, `../thesis/PAPER-EN.md`
 
 ## License note
