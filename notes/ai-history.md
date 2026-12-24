@@ -418,6 +418,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 
 - **2026 年 12 月 22 日**：Figure AI 公布真實世界強化學習設施 The Loop，400 台人形機器人在模擬家庭廚房站點全天候練習洗碗與裝載洗碗機；每 5 分鐘全機隊上傳成功與失敗經驗，用來微調公司最大的模型，再把更新後的政策無線推送回全機隊，並可把機隊分組、平行測試不同學習演算法與獎勵設計。Figure 稱這是同類設施中規模最大者，但未公布成功率、破損率或人工介入數據。人形機器人的學習，從單機示範與模擬，走到數百台真機共享經驗的機隊級強化學習。來源：[Figure AI 公告](https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale)
 
+- **2026 年 12 月 22–23 日**：迴圈式（looped / latent-recurrent）架構同週出現在旗艦與邊緣兩端。12 月 22 日 NVIDIA 發表 Nemotron-Labs Dory2.0 4B，共享的 24 層區塊可依請求執行 1–4 次，同一組 40 億參數權重涵蓋四種推論算力預算；NVIDIA 自測 13 項基準平均由 1 次迴圈的 43.3 升至 4 次的 58.6，且輸出 token 更少（廠商自測、待獨立複驗）。12 月 23 日 Z.ai 在 Hugging Face 公開 GLM-5.4 權重（約 7,540 億參數、MXFP8 約 780 GB、自訂授權），78 層實體層中間 28 層執行兩次，每 token 實際執行 106 層；其「媲美 2T–3T 參數模型」為廠商宣稱，未經獨立驗證。模型智慧的擴展方式，從堆參數與拉長推理文字，新增一條「同一組權重重複執行、用推論算力換深度」的路線，對邊緣裝置尤其重要：記憶體不變，難題才多想幾圈。來源：[NVIDIA Nemotron 研究頁](https://research.nvidia.com/labs/nemotron/dory2.0/)；[GLM-5.4 權重與 config 解析](https://flaviocopes.com/glm-5-4/)
+
 ### 範例程式碼：簡單的 AI Agent
 
 Agent 的核心是「判斷要不要用工具」：看到需要計算的請求，就呼叫計算工具，而不是自己硬算。
