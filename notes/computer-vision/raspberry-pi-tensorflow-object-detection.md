@@ -1,14 +1,14 @@
 # 【Raspberry Pi 4】TensorFlow 物件檢測 API 安裝教學
 
-**原文日期：2020-04-06。原文：[【Raspberry Pi 4】【python】【openCV】【TensorFlow】對象檢測API安裝教學](https://mcyy23633.blogspot.com/2020/04/raspberry-pi-4pythonopencvtensorflowapi.html)**
-**來源：部落格「DR工坊」搬遷。原文主要翻譯自 EdjeElectronics 的教學：[TensorFlow-Object-Detection-on-the-Raspberry-Pi](https://github.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi)，步驟和圖片出處以該專案為準。**
+**原文日期：2020-04-06。原文：【Raspberry Pi 4】【python】【openCV】【TensorFlow】對象檢測API安裝教學**
+**來源：早期筆記整理。原文主要翻譯自 EdjeElectronics 的教學：[TensorFlow-Object-Detection-on-the-Raspberry-Pi](https://github.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi)，步驟和圖片出處以該專案為準。**
 
 在 Raspberry Pi 上裝 TensorFlow 物件檢測 API，用 SSDLite-MobileNet 模型跑即時物件檢測。
 當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。
 
 ## 摘要
 
-本筆記記錄 2020-04-06 發表於部落格「DR工坊」的 Raspberry Pi 4 TensorFlow 物件檢測 API 安裝教學：在 Raspberry Pi 上安裝 TensorFlow 與 OpenCV、編譯 Protobuf、設置 PYTHONPATH，下載 SSDLite-MobileNet 模型跑即時物件檢測；當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。
+本筆記記錄 2020-04-06 早期發表的 Raspberry Pi 4 TensorFlow 物件檢測 API 安裝教學：在 Raspberry Pi 上安裝 TensorFlow 與 OpenCV、編譯 Protobuf、設置 PYTHONPATH，下載 SSDLite-MobileNet 模型跑即時物件檢測；當年在 Raspberry Pi 3 上可以跑到 1 FPS 以上。
 
 ## 關鍵字
 
@@ -16,7 +16,7 @@ Raspberry Pi、TensorFlow、物件檢測 API、SSDLite-MobileNet、OpenCV、Prot
 
 ## 背景
 
-本筆記為部落格「DR工坊」2020-04-06 的文章搬遷（見文首原文連結），原文主要翻譯自 EdjeElectronics 的教學，步驟和圖片出處以該專案為準。這是 2020 年在邊緣裝置上跑物件檢測的紀錄，跟現在的 YOLO、Jetson Thor 路線是同一件事（見「跟現在的關係」一節）。
+本筆記為早期筆記整理（2020-04-06 文章），原文主要翻譯自 EdjeElectronics 的教學，步驟和圖片出處以該專案為準。這是 2020 年在邊緣裝置上跑物件檢測的紀錄，跟現在的 YOLO、Jetson Thor 路線是同一件事（見「跟現在的關係」一節）。
 
 ## 1. 更新 Raspberry Pi
 
@@ -129,7 +129,7 @@ python3 Object_detection_picamera.py --usbcam
 
 ## 參考資料
 
-- 部落格原文：對象檢測API安裝教學（2020-04-06），https://mcyy23633.blogspot.com/2020/04/raspberry-pi-4pythonopencvtensorflowapi.html
+- 原文：對象檢測API安裝教學（2020-04-06）
 - EdjeElectronics：TensorFlow-Object-Detection-on-the-Raspberry-Pi，https://github.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi
 - SSDLite-MobileNet 模型：http://download.tensorflow.org/models/object_detection/ssdlite_mobilenet_v2_coco_2018_05_09.tar.gz
 - 檢測腳本：https://raw.githubusercontent.com/EdjeElectronics/TensorFlow-Object-Detection-on-the-Raspberry-Pi/master/Object_detection_picamera.py
@@ -179,6 +179,6 @@ mindmap
 timeline
     title Raspberry Pi TensorFlow 物件檢測
     section 2020 年
-      2020-04-06 : 部落格原文發表
+      2020-04-06 : 早期發表
       2020-04-06 : SSDLite-MobileNet 即時檢測教學
 ```

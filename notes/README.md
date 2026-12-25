@@ -12,7 +12,7 @@
 | 3 | [humanoid-gen1.md](humanoid-gen1.md) | 第一代人形人工智能半成品 | 半成品，照片和進度已記錄，細節待確認 |
 | 4 | [learning-roadmap.md](learning-roadmap.md) | 學習路線圖 | 草稿 |
 | 5 | [ai-smart-glasses.md](https://github.com/mcyy23633/ai-smart-glasses/blob/main/notes/ai-smart-glasses.md) | AI 智慧型眼鏡 | 已搬到獨立儲存庫 [ai-smart-glasses](https://github.com/mcyy23633/ai-smart-glasses) |
-| 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 部落格搬遷） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
+| 6 | [computer-vision/README.md](computer-vision/README.md) | 電腦視覺（2019–2020 早期筆記整理） | 3 篇：MATLAB 追蹤、分割、樹莓派 TensorFlow |
 | 7 | [raspberry-pi/README.md](raspberry-pi/README.md) | 樹莓派筆記（2017–2024） | 94 則：Docker、GPIO、Linux 指令、套件清單 |
 | 8 | [thesis/README.md](thesis/README.md) | 碩士論文筆記（2016–2024） | 91 則：YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
 | 9 | [exoskeleton-dual-mode.md](exoskeleton-dual-mode.md) | 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理 | 計畫階段 |
@@ -54,7 +54,7 @@
 
 ### 電腦視覺 — computer-vision/
 
-- 2019–2020 年部落格「DR工坊」搬遷過來的三篇：MATLAB 影像物體追蹤、顏色的圖像分割、樹莓派 TensorFlow 物件檢測
+- 2019–2020 年早期筆記整理的三篇：MATLAB 影像物體追蹤、顏色的圖像分割、樹莓派 TensorFlow 物件檢測
 - 是現在 YOLO、人形機器人視覺的源頭
 
 ### 樹莓派 — raspberry-pi/

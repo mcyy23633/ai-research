@@ -1,7 +1,7 @@
 # 【MATLAB】顏色的圖像分割
 
-**原文日期：2019-05-09。原文：[【初階】【MATLAB】【顏色的圖像分割】【使用範例】](https://mcyy23633.blogspot.com/2019/05/matlab.html)**
-**來源：部落格「DR工坊」搬遷，內容為 Luo 原文。**
+**原文日期：2019-05-09。原文：【初階】【MATLAB】【顏色的圖像分割】【使用範例】**
+**來源：早期筆記整理，內容為 Location 原文。**
 
 把一張彩色照片裡的臉部區域分割出來：RGB 轉 YCbCr，
 用膚色的 Cb、Cr 範圍做二值化，再用形態學處理清掉雜訊，
@@ -9,7 +9,7 @@
 
 ## 摘要
 
-本筆記記錄 2019-05-09 發表於部落格「DR工坊」的 MATLAB 顏色圖像分割範例：把彩色照片轉到 YCbCr 色彩空間，以膚色閾值（Y 0–256、Cb 100–127、Cr 138–170）做二值化，經 3×3 侵蝕、8×8 膨脹與填補孔洞的形態學處理，再以 `regionprops` 找出最大連通區域定位臉部，畫上紅色虛線框。
+本筆記記錄 2019-05-09 早期發表的 MATLAB 顏色圖像分割範例：把彩色照片轉到 YCbCr 色彩空間，以膚色閾值（Y 0–256、Cb 100–127、Cr 138–170）做二值化，經 3×3 侵蝕、8×8 膨脹與填補孔洞的形態學處理，再以 `regionprops` 找出最大連通區域定位臉部，畫上紅色虛線框。
 
 ## 關鍵字
 
@@ -17,7 +17,7 @@ MATLAB、YCbCr、膚色分割、二值化、形態學處理、連通區域、reg
 
 ## 背景
 
-本筆記為部落格「DR工坊」2019-05-09 的文章搬遷（見文首原文連結），內容為 Luo 原文。臉部定位是第一代人形機器人人臉偵測的傳統方法版（見「跟現在的關係」一節），以手工設定的膚色閾值特徵把目標從背景分出來。
+本筆記為早期筆記整理（2019-05-09 文章），內容為 Location 原文。臉部定位是第一代人形機器人人臉偵測的傳統方法版（見「跟現在的關係」一節），以手工設定的膚色閾值特徵把目標從背景分出來。
 
 ![分割結果](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9Kfih1oclc824PzlGuQdxpGrsQBinRT2ytk4UtlNl5QQY0OBl6tQXW7YDRtrTKv7smL9NP7PPhq0jAz-zc63c2DMrgMroWsSwnCgH1MD2DAX4M-X255hMOOKy1-xlaDYKzYPU5MKVTLA/s1600/unnamed.png)
 
@@ -102,7 +102,7 @@ rectangle('Position',[stats(area_index).BoundingBox],'LineWidth',2,'LineStyle','
 
 ## 參考資料
 
-- 部落格原文：（2019-05-09），https://mcyy23633.blogspot.com/2019/05/matlab.html
+- 原文：（2019-05-09）
 
 ## 研究流程圖、思維圖、時間表
 
@@ -144,6 +144,6 @@ mindmap
 timeline
     title MATLAB 顏色圖像分割
     section 2019 年
-      2019-05-09 : 部落格原文發表
+      2019-05-09 : 早期發表
       2019-05-09 : RGB 轉 YCbCr 膚色分割範例
 ```
