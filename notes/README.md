@@ -17,6 +17,7 @@
 | 8 | [thesis/README.md](thesis/README.md) | 碩士論文筆記（2016–2024） | 91 則：YOLO 模型、AIS 資料、TensorFlow、論文寫作 |
 | 9 | [exoskeleton-dual-mode.md](exoskeleton-dual-mode.md) | 雙模式外骨骼計畫：穿戴式復健外骨骼／獨立人形 AI 助理 | 計畫階段 |
 | 10 | [vla-wam-so-arm101-thor.md](vla-wam-so-arm101-thor.md) | 從 VLA 到 WAM：SO-ARM101、Jetson AGX Thor 與人形 AI 的模型路線 | 研究筆記（2026-12-22） |
+| 11 | [thor-aika-integration-2026-12-26-evening.md](thor-aika-integration-2026-12-26-evening.md) | Thor 本地 AI 助理模式、DeepStream、Nemotron／Kokoro sidecar、GR00T／Cosmos、VRChat 探索與訓練計畫 | 研究紀錄（2026-12-26） |
 
 ## 各篇筆記的內容
 
