@@ -8,6 +8,10 @@
 
 雲端助理向本地助理提問，本地助理以語音與字幕回答，畫面同時顯示 3D 角色、完整對話紀錄、效能與裝置 HUD、滑鼠／按鍵紀錄，以及右下角思考狀態面板。
 
+
+https://github.com/user-attachments/assets/feadcc46-354c-4360-b5e7-52d39aed93bf
+
+
 - 影片檔案：[cloud-brain-interaction-10s-20261226.mp4](../videos/cloud-brain-interaction-10s-20261226.mp4)
 - 時長：10.5 秒；1280×720，24 fps，H.264 + AAC
 - 檔案大小：393,682 bytes
