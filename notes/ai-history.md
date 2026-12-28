@@ -420,6 +420,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 
 - **2026 年 12 月 22–23 日**：迴圈式（looped / latent-recurrent）架構同週出現在旗艦與邊緣兩端。12 月 22 日 NVIDIA 發表 Nemotron-Labs Dory2.0 4B，共享的 24 層區塊可依請求執行 1–4 次，同一組 40 億參數權重涵蓋四種推論算力預算；NVIDIA 自測 13 項基準平均由 1 次迴圈的 43.3 升至 4 次的 58.6，且輸出 token 更少（廠商自測、待獨立複驗）。12 月 23 日 Z.ai 在 Hugging Face 公開 GLM-5.4 權重（約 7,540 億參數、MXFP8 約 780 GB、自訂授權），78 層實體層中間 28 層執行兩次，每 token 實際執行 106 層；其「媲美 2T–3T 參數模型」為廠商宣稱，未經獨立驗證。模型智慧的擴展方式，從堆參數與拉長推理文字，新增一條「同一組權重重複執行、用推論算力換深度」的路線，對邊緣裝置尤其重要：記憶體不變，難題才多想幾圈。來源：[NVIDIA Nemotron 研究頁](https://research.nvidia.com/labs/nemotron/dory2.0/)；[GLM-5.4 權重與 config 解析](https://flaviocopes.com/glm-5-4/)
 
+- **2026 年 12 月 28 日**：中國《人工智慧法》草案提交全國人大常委會一讀，是中國第一部進入立法程序的單行 AI 專法。草案共 6 章 81 條，涵蓋 AI 發展、治理與國際合作，提出分級分類監管、對關鍵 AI 的特別規定，以及未履行安全義務造成安全風險或嚴重損害的法律責任；此時僅為一讀，尚未通過，草案全文與罰則細節未公布。AI 治理從部門規章與出口管制，走向國家級綜合立法的階段。來源：[TechNode 報導（引 Reuters／新華社）](https://technode.global/2026/12/28/china-draft-ai-law-first-review/)
+
 ### 範例程式碼：簡單的 AI Agent
 
 Agent 的核心是「判斷要不要用工具」：看到需要計算的請求，就呼叫計算工具，而不是自己硬算。
