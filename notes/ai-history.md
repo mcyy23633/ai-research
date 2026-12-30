@@ -422,6 +422,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 
 - **2026 年 12 月 28 日**：中國《人工智慧法》草案提交全國人大常委會一讀，是中國第一部進入立法程序的單行 AI 專法。草案共 6 章 81 條，涵蓋 AI 發展、治理與國際合作，提出分級分類監管、對關鍵 AI 的特別規定，以及未履行安全義務造成安全風險或嚴重損害的法律責任；此時僅為一讀，尚未通過，草案全文與罰則細節未公布。AI 治理從部門規章與出口管制，走向國家級綜合立法的階段。來源：[TechNode 報導（引 Reuters／新華社）](https://technode.global/2026/12/28/china-draft-ai-law-first-review/)
 
+- **2026 年 12 月 29 日**：1X 宣布家用人形機器人 NEO 開始首批交付，首批對象為舊金山灣區員工親友中的預購者，開發者階段預計 2027 年開始，一般家庭交付時間尚未公布，出貨台數亦未公開。1X 同時表示已把真人遠端操控的 Expert Mode 移出核心產品、停止 VLA 計畫，改以蒸餾後的 1X World Model 在 NEO 頭部的 NVIDIA Thor 上完全機載運行，並以 4 Hz 重新擷取環境、持續更新動作軌跡；任務成功率仍取決於任務複雜度與環境，未公布成功率。人形機器人從預購與展示，走到真正進入家庭、且不再靠真人遠端接管的階段。來源：[Interesting Engineering 報導](https://interestingengineering.com/ai-robotics/1x-neo-humanoid-robot-first-delivery)
+
 ### 範例程式碼：簡單的 AI Agent
 
 Agent 的核心是「判斷要不要用工具」：看到需要計算的請求，就呼叫計算工具，而不是自己硬算。
