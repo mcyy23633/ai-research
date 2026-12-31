@@ -424,6 +424,8 @@ $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right
 
 - **2026 年 12 月 29 日**：1X 宣布家用人形機器人 NEO 開始首批交付，首批對象為舊金山灣區員工親友中的預購者，開發者階段預計 2027 年開始，一般家庭交付時間尚未公布，出貨台數亦未公開。1X 同時表示已把真人遠端操控的 Expert Mode 移出核心產品、停止 VLA 計畫，改以蒸餾後的 1X World Model 在 NEO 頭部的 NVIDIA Thor 上完全機載運行，並以 4 Hz 重新擷取環境、持續更新動作軌跡；任務成功率仍取決於任務複雜度與環境，未公布成功率。人形機器人從預購與展示，走到真正進入家庭、且不再靠真人遠端接管的階段。來源：[Interesting Engineering 報導](https://interestingengineering.com/ai-robotics/1x-neo-humanoid-robot-first-delivery)
 
+- **2026 年 12 月 29 日**：OpenBMB 開源 MiniCPM-o 5.5 的程式碼、模型權重與部署指南（API 先於 12 月 23 日釋出），授權為 Apache-2.0。團隊稱其為首個原生全雙工全模態代理模型：35B-A3B MoE 架構（總參數約 350 億、每 token 啟用約 30 億），能同時看即時影像、聽音訊、說話、推理並呼叫工具，使用者可中途打斷或改變指令；官方提供 BF16 與 GGUF／AWQ／GPTQ 量化權重。效能數字為團隊自報，尚未經獨立驗證。全雙工互動從「輪流對話」走向「邊感知、邊說話、邊做事」，且以開源權重釋出，讓邊緣裝置上的即時代理人成為可自行部署的選項。來源：[OpenBMB MiniCPM-o GitHub](https://github.com/OpenBMB/MiniCPM-o)
+
 ### 範例程式碼：簡單的 AI Agent
 
 Agent 的核心是「判斷要不要用工具」：看到需要計算的請求，就呼叫計算工具，而不是自己硬算。
