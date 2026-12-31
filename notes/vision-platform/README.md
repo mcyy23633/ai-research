@@ -83,6 +83,7 @@ Safety rule: low-confidence detections must not trigger physical action. The def
 - [Roadmap to platform level](docs/ROADMAP.md)
 - [ByteTrack person/object tracking + Thor deployment profile](docs/BYTETRACK-THOR.md)
 - [Desktop vision stage 1: YOLO + ByteTrack coordinate JSON](docs/DESKTOP-VISION.md) (`examples/desktop_vision.py`)
+- [Merged-round dataset audit and rebuild, 2026-12-31](docs/MERGED-ROUND-2026-12-31.md) — leakage audit, restored classes, human-only val/test
 - Thesis notes: `../thesis/CONCISE.md`, `../thesis/PAPER.md`, `../thesis/PAPER-EN.md`
 
 ## License note
