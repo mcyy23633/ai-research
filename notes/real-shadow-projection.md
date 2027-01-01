@@ -139,6 +139,13 @@ $$V_B = \frac{B \cdot p \cdot d}{\ln(A \cdot p \cdot d) - \ln\left(\ln\left(1 + 
 
 - PPT 整合版：已完成「實影投影-研究簡報-四圖分析整合版-20270101.pptx」，18 頁，每頁示意圖並標「圖：概念示意，非實測」，整合四圖分析、定義、正確光路、四面體座標、帕邢物理、觸控矩陣時序、鬼點校準、電路隔離、材料預算、安全、驗證五步、待澄清與作者聲明。另有修訂版與改良版簡報、論文草稿（實驗階段，尚未投稿）。
 - 影片：[實影投影小段概念影片（15 秒）](../videos/real-shadow-projection-20270101.mp4)，嵌入版（960×540，約 1.1 MB）[real-shadow-projection-20270101-embed.mp4](../videos/real-shadow-projection-20270101-embed.mp4)。內容為麵包板雷射分光、XY 交叉 P1 電漿像素、四面體 4 點、像素矩陣手觸、Arduino 同一台電腦；影片為概念示意，非實測紀錄。作者：Location。
+
+
+
+https://github.com/user-attachments/assets/a5e3da4c-a818-437c-bd70-5fb9c9dde63f
+
+
+
 - 外部 AI 反駁誠實列入：連續波雷射幾乎不能電離空氣、雷射光束本身是否為導電路徑待驗證、手碰高壓電漿量測電阻的安全與訊號有效性待驗證；先驗證定址＋耦合＋判定邏輯，再談電漿像素與真人觸碰。
 
 
