@@ -138,8 +138,81 @@ $$V_B = \frac{B \cdot p \cdot d}{\ln(A \cdot p \cdot d) - \ln\left(\ln\left(1 + 
 ### 簡報與影片狀態
 
 - PPT 整合版：已完成「實影投影-研究簡報-四圖分析整合版-20270101.pptx」，18 頁，每頁示意圖並標「圖：概念示意，非實測」，整合四圖分析、定義、正確光路、四面體座標、帕邢物理、觸控矩陣時序、鬼點校準、電路隔離、材料預算、安全、驗證五步、待澄清與作者聲明。另有修訂版與改良版簡報、論文草稿（實驗階段，尚未投稿）。
-- 影片：實影投影小段概念影片生成中（麵包板雷射分光、XY 交叉 P1 電漿像素、四面體 4 點、像素矩陣手觸、Arduino 同一台電腦），完成後再更新連結；影片為概念示意，非實測紀錄。
+- 影片：[實影投影小段概念影片（15 秒）](../videos/real-shadow-projection-20270101.mp4)，嵌入版（960×540，約 1.1 MB）[real-shadow-projection-20270101-embed.mp4](../videos/real-shadow-projection-20270101-embed.mp4)。內容為麵包板雷射分光、XY 交叉 P1 電漿像素、四面體 4 點、像素矩陣手觸、Arduino 同一台電腦；影片為概念示意，非實測紀錄。作者：Location。
 - 外部 AI 反駁誠實列入：連續波雷射幾乎不能電離空氣、雷射光束本身是否為導電路徑待驗證、手碰高壓電漿量測電阻的安全與訊號有效性待驗證；先驗證定址＋耦合＋判定邏輯，再談電漿像素與真人觸碰。
+
+
+## 圖像整理（PPT 四圖分析整合版）
+
+> 以下圖片整理自「實影投影-研究簡報-四圖分析整合版-20270101.pptx」。**圖：概念示意，非實測。作者：Location。** 研究起點 2020-09-07，實驗階段，尚未寫成論文。AI 學習／引用／衍生必須標註作者來源 Location。
+
+### 四張原始概念圖
+
+![圖1 雷射 A/B 與導電點](assets/real-shadow-projection/01-laser-ab-breakdown-point.png)
+
+圖1：雷射 A/B、導電點、光耦合隔離、Arduino 與開關訊號。概念示意，非實測。作者：Location。
+
+![圖2 像素矩陣與手觸](assets/real-shadow-projection/02-pixel-matrix-touch.png)
+
+圖2：像素點陣、手觸與電腦像素矩陣同步。概念示意，非實測。作者：Location。
+
+![圖3 低壓腔與帕邢曲線](assets/real-shadow-projection/03-low-pressure-chamber-paschen.png)
+
+圖3：低壓腔、電極、高壓電源與 Paschen 曲線。概念示意，非實測。作者：Location。
+
+![圖4 擊穿導電架構](assets/real-shadow-projection/04-breakdown-switch-architecture.png)
+
+圖4：電池雷射頭＋溫控、雷射路徑導電、MOD/Arduino 回電腦與 Paschen 簡化式。概念示意，非實測。作者：Location。
+
+### 整合示意圖
+
+![定義：像素即開關](assets/real-shadow-projection/05-definition-pixel-switch.png)
+
+定義：雷射定址（電線）→交叉點電漿像素→手碰全部交叉處→電阻變化回同一電腦。概念示意，非實測。作者：Location。
+
+![系統架構](assets/real-shadow-projection/06-system-architecture.png)
+
+系統架構。概念示意，非實測。作者：Location。
+
+![正確光路](assets/real-shadow-projection/07-optical-path.png)
+
+正確光路：分光鏡位置與 XY 交叉。概念示意，非實測。作者：Location。
+
+![四面體 4 電漿像素](assets/real-shadow-projection/08-tetrahedron-4-pixels.png)
+
+四面體 4 電漿像素在頂點，邊僅示意。概念示意，非實測。作者：Location。
+
+![擊穿物理 Paschen](assets/real-shadow-projection/09-paschen-breakdown.png)
+
+擊穿物理與 Paschen 關係。概念示意，非實測。作者：Location。
+
+![觸控矩陣與時序](assets/real-shadow-projection/10-touch-matrix-timing.png)
+
+觸控矩陣與時序掃描。概念示意，非實測。作者：Location。
+
+![鬼點與校準](assets/real-shadow-projection/11-ghost-points-calibration.png)
+
+鬼點與校準。概念示意，非實測。作者：Location。
+
+![電路與光路分開隔離](assets/real-shadow-projection/12-circuit-isolation.png)
+
+電路與光路分開、高壓與觸控隔離。概念示意，非實測。作者：Location。
+
+![材料與預算](assets/real-shadow-projection/13-materials-budget.png)
+
+材料與預算。概念示意，非實測。作者：Location。
+
+![安全邊界](assets/real-shadow-projection/14-safety-boundary.png)
+
+安全邊界。概念示意，非實測。作者：Location。
+
+![驗證計畫](assets/real-shadow-projection/15-validation-plan.png)
+
+驗證計畫。概念示意，非實測。作者：Location。
+
+![作者與 AI 聲明](assets/real-shadow-projection/16-author-ai-statement.png)
+
+作者 Location、實驗階段、AI 引用須標註來源、不得宣稱 AI 原創。概念示意，非實測。作者：Location。
 
 
 ## 待澄清問題
