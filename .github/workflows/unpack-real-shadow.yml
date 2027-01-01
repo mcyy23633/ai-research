@@ -1,0 +1,31 @@
+name: unpack-real-shadow
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/unpack-real-shadow.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack images and video
+        run: |
+          set -eux
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -o real-shadow-github-upload.zip -d /tmp/unpack
+          find /tmp/unpack -type f | sort
+          mkdir -p notes/assets/real-shadow-projection videos
+          find /tmp/unpack -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.svg' \) -exec cp -v {} notes/assets/real-shadow-projection/ \;
+          find /tmp/unpack -type f -iname '*.mp4' -exec cp -v {} videos/ \;
+          ls -l notes/assets/real-shadow-projection videos
+          test "$(find notes/assets/real-shadow-projection -type f | wc -l)" -eq 16
+          test -f videos/real-shadow-projection-20270101-embed.mp4
+          rm real-shadow-github-upload.zip .github/workflows/unpack-real-shadow.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "實影投影：16圖至notes/assets/real-shadow-projection、影片至videos（概念示意非實測，作者Location）"
+          git push
